@@ -48,6 +48,7 @@ next-env.d.ts
 /data/document-artifacts/
 /data/knowledge-verification/
 /data/knowledge-browser-fixture.json
+/data/evaluation-source-documents/
 
 # Local inspection output; regenerated from the source documents when needed.
 /data/chunk-previews/
