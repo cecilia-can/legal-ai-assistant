@@ -9,6 +9,12 @@ function citationLocation(result: RetrievalResult) {
   return `${result.documentTitle}｜${result.sectionPath ?? "未标注章节"}｜${pages}`;
 }
 
+function templateStatus(result: RetrievalResult) {
+  const fields = [...new Set((result.templatePlaceholders ?? []).map((placeholder) => placeholder.label).filter(Boolean))];
+  const detail = fields.length ? `：${fields.join("、")}` : "";
+  return `模板状态：以下字段未填写${detail}。不得据此推断具体金额、比例、日期或责任内容。`;
+}
+
 export function buildRagContext(results: RetrievalResult[]): RagContext | null {
   if (!results.length) return null;
   const config = getRetrievalConfig();
@@ -20,9 +26,10 @@ export function buildRagContext(results: RetrievalResult[]): RagContext | null {
     if (available <= 0) break;
     const number = sources.length + 1;
     const source = `[来源${number}] ${citationLocation(result)}`;
-    const text = result.text.slice(0, Math.max(0, Math.min(config.maxChunkCharacters, available - source.length - 1)));
+    const status = result.templatePlaceholders?.length ? `\n${templateStatus(result)}` : "";
+    const text = result.text.slice(0, Math.max(0, Math.min(config.maxChunkCharacters, available - source.length - status.length - 1)));
     if (!text.trim()) continue;
-    const block = `${source}\n${text}`;
+    const block = `${source}${status}\n${text}`;
     blocks.push(block);
     sources.push({ number, chunkId: result.chunkId, knowledgeBaseId: result.knowledgeBaseId, documentId: result.documentId, documentTitle: result.documentTitle, sectionPath: result.sectionPath, pageFrom: result.pageFrom, pageTo: result.pageTo, text });
     usedCharacters += block.length;

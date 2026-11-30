@@ -9,8 +9,9 @@ import { getJailbreakRejectionMessage, isLatestUserJailbreak } from "@/lib/ai/ja
 import { AiConfigError, AiServiceError, createChatCompletionStream, extractDeltaText, extractUsageFromChunk } from "@/lib/ai/client";
 import { requireApiSession } from "@/lib/auth/require-api-session";
 import { buildRagContext } from "@/lib/rag/context";
-import { isRagEnabled } from "@/lib/rag/config";
-import { retrieveRelevantChunks } from "@/lib/rag/retrieval";
+import { getRetrievalConfig, isRagEnabled } from "@/lib/rag/config";
+import { verifyEvidenceSupport } from "@/lib/rag/evidence-verifier";
+import { retrieveWithDiagnostics } from "@/lib/rag/retrieval";
 import { isConversationMemoryEnabled, isConversationMemoryRecallEnabled } from "@/lib/memory/config";
 import { buildConversationRecallContext, retrieveConversationRecall } from "@/lib/memory/recall";
 import { enqueueMemoryCompaction, getConversationMemory, processMemoryCompactionTask } from "@/lib/memory/service";
@@ -23,6 +24,7 @@ export const maxDuration = 120;
 const FIRST_TOKEN_TIMEOUT_MS = 15_000;
 const IDLE_STREAM_TIMEOUT_MS = 30_000;
 const TOTAL_STREAM_TIMEOUT_MS = 90_000;
+const INSUFFICIENT_RAG_EVIDENCE_MESSAGE = "当前知识库没有足以支持回答的可靠资料。请补充更具体的法律问题、法条编号或上传相关材料后再试。";
 
 function parseNonEmptyString(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
@@ -116,7 +118,34 @@ export async function POST(request: Request) {
   let ragSources: ChatSource[] = [];
   if (isRagEnabled()) {
     try {
-      const evidence = buildRagContext(await retrieveRelevantChunks({ userId: session.userId, query: latestUser.content }));
+      const retrievalConfig = getRetrievalConfig();
+      const retrieval = await retrieveWithDiagnostics({
+        userId: session.userId,
+        query: latestUser.content,
+        ...(retrievalConfig.evidenceVerifierEnabled ? { evidenceCandidateLimit: retrievalConfig.candidatePool } : {}),
+      });
+      if (retrieval.diagnostics.confidence.decision === "insufficient-evidence") {
+        await completeChatRun({ runId: run.id, content: INSUFFICIENT_RAG_EVIDENCE_MESSAGE });
+        return sseResponse(async (controller) => {
+          const encoder = new TextEncoder();
+          controller.enqueue(encoder.encode(encodeSseEvent({ type: "token", text: INSUFFICIENT_RAG_EVIDENCE_MESSAGE })));
+          controller.enqueue(encoder.encode(encodeSseEvent({ type: "done" })));
+          controller.close();
+        }, run.id);
+      }
+      if (retrievalConfig.evidenceVerifierEnabled) {
+        const verification = await verifyEvidenceSupport(latestUser.content, retrieval.evidenceCandidates, retrievalConfig);
+        if (verification.decision !== "supported") {
+          await completeChatRun({ runId: run.id, content: INSUFFICIENT_RAG_EVIDENCE_MESSAGE });
+          return sseResponse(async (controller) => {
+            const encoder = new TextEncoder();
+            controller.enqueue(encoder.encode(encodeSseEvent({ type: "token", text: INSUFFICIENT_RAG_EVIDENCE_MESSAGE })));
+            controller.enqueue(encoder.encode(encodeSseEvent({ type: "done" })));
+            controller.close();
+          }, run.id);
+        }
+      }
+      const evidence = buildRagContext(retrieval.results);
       ragContext = evidence?.content;
       ragSources = evidence?.sources ?? [];
     } catch (error) {

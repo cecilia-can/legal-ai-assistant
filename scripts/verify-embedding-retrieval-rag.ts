@@ -9,6 +9,8 @@ function result(overrides: Partial<RetrievalResult> = {}): RetrievalResult {
     chunkId: "chunk-1",
     documentId: "document-1",
     knowledgeBaseId: "knowledge-base-1",
+    sourceIdentifier: "source-1",
+    ordinal: 1,
     documentTitle: "民法典示例",
     category: "法规",
     text: "第一条示例内容。",

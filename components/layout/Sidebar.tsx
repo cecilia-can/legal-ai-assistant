@@ -50,6 +50,7 @@ export function Sidebar({ children, onNewChat, onClose, onCollapse }: SidebarPro
       </div>
       <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
       <Link href="/knowledge-bases" className="mx-4 mb-3 rounded-lg border border-border px-3 py-2 text-center text-sm text-muted hover:border-primary/40 hover:text-primary">知识库管理</Link>
+      <Link href="/retrieval-debug" className="mx-4 mb-3 rounded-lg border border-border px-3 py-2 text-center text-sm text-muted hover:border-primary/40 hover:text-primary">检索调试</Link>
       <UserMenu />
     </aside>
   );

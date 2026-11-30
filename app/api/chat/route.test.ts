@@ -5,15 +5,17 @@ const mocks = vi.hoisted(() => ({
   stream: vi.fn(), finish: vi.fn(), complete: vi.fn(), createRun: vi.fn(),
   memoryEnabled: vi.fn(), recallEnabled: vi.fn(),
   ragEnabled: vi.fn(), retrieve: vi.fn(), ragContext: vi.fn(),
+  retrievalConfig: vi.fn(), verifyEvidence: vi.fn(),
 }));
 
 vi.mock("@/lib/api/api-response", () => ({ jsonError: (message: string, status: number) => Response.json({ message }, { status }) }));
 vi.mock("@/lib/auth/require-api-session", () => ({ requireApiSession: async () => ({ userId: "u1" }) }));
 vi.mock("@/lib/ai/rateLimit", () => ({ checkChatRateLimit: () => ({ allowed: true }), recordChatTokenUsage: () => ({ allowed: true }) }));
 vi.mock("@/lib/ai/jailbreak", () => ({ isLatestUserJailbreak: () => false, getJailbreakRejectionMessage: () => "" }));
-vi.mock("@/lib/rag/config", () => ({ isRagEnabled: mocks.ragEnabled }));
+vi.mock("@/lib/rag/config", () => ({ isRagEnabled: mocks.ragEnabled, getRetrievalConfig: mocks.retrievalConfig }));
 vi.mock("@/lib/rag/context", () => ({ buildRagContext: mocks.ragContext }));
-vi.mock("@/lib/rag/retrieval", () => ({ retrieveRelevantChunks: mocks.retrieve }));
+vi.mock("@/lib/rag/retrieval", () => ({ retrieveWithDiagnostics: mocks.retrieve }));
+vi.mock("@/lib/rag/evidence-verifier", () => ({ verifyEvidenceSupport: mocks.verifyEvidence }));
 vi.mock("@/lib/ai/chatUsageLog", () => ({ logChatCompletion: vi.fn(), logJailbreakBlocked: vi.fn() }));
 vi.mock("@/lib/memory/config", () => ({
   isConversationMemoryEnabled: mocks.memoryEnabled,
@@ -68,12 +70,15 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.memoryEnabled.mockReturnValue(true);
   mocks.ragEnabled.mockReturnValue(false);
+  mocks.retrievalConfig.mockReturnValue({ evidenceVerifierEnabled: false });
+  mocks.verifyEvidence.mockResolvedValue({ decision: "supported" });
   mocks.recallEnabled.mockReturnValue(false);
   mocks.memory.mockResolvedValue(null);
   mocks.enqueue.mockResolvedValue({ queued: false });
   mocks.process.mockResolvedValue("completed");
   mocks.createRun.mockResolvedValue({ kind: "created", run: { id: "run1" } });
   mocks.history.mockResolvedValue(records(["劳动合同法适用吗？"]));
+  mocks.retrieve.mockResolvedValue({ results: [], diagnostics: { confidence: { decision: "accepted" } } });
   mocks.stream.mockImplementation(async () => ({
     async *[Symbol.asyncIterator]() {
       yield { choices: [{ delta: { content: "收到" }, finish_reason: "stop" }] };
@@ -86,9 +91,45 @@ describe("POST /api/chat memory integration", () => {
   it("将本次检索来源快照与完成的回答一起保存", async () => {
     const source = { number: 1, chunkId: "chunk-1", knowledgeBaseId: "kb-1", documentId: "doc-1", documentTitle: "劳动合同法", sectionPath: "第九条", pageFrom: 1, pageTo: 1, text: "第九条 不得扣押证件。" };
     mocks.ragEnabled.mockReturnValue(true);
-    mocks.retrieve.mockResolvedValue([{ chunkId: "chunk-1" }]);
+    mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "chunk-1" }], diagnostics: { confidence: { decision: "accepted" } } });
     mocks.ragContext.mockReturnValue({ content: "[来源1] 劳动合同法\n第九条 不得扣押证件。", sourceCount: 1, sources: [source] });
     await chat();
+    expect(mocks.complete).toHaveBeenCalledWith({ runId: "run1", content: "收到", sources: [source] });
+  });
+
+  it("证据不足时不调用模型且不保存来源", async () => {
+    mocks.ragEnabled.mockReturnValue(true);
+    mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "weak" }], diagnostics: { confidence: { decision: "insufficient-evidence", reason: "below-evidence-threshold" } } });
+    const { response, body } = await chat();
+    expect(response.status).toBe(200);
+    expect(body).toContain("没有足以支持回答的可靠资料");
+    expect(mocks.stream).not.toHaveBeenCalled();
+    expect(mocks.complete).toHaveBeenCalledWith(expect.objectContaining({ runId: "run1", content: expect.stringContaining("可靠资料") }));
+    expect(mocks.ragContext).not.toHaveBeenCalled();
+  });
+
+  it("启用通用核验后，核验不足时不调用回答模型", async () => {
+    mocks.ragEnabled.mockReturnValue(true);
+    mocks.retrievalConfig.mockReturnValue({ evidenceVerifierEnabled: true, evidenceVerifierMaxCandidates: 3, evidenceVerifierMaxCandidateCharacters: 1600 });
+    mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "generic", documentTitle: "民法典", sectionPath: "一般规定", text: "申请材料" }], diagnostics: { confidence: { decision: "accepted" } } });
+    mocks.verifyEvidence.mockResolvedValue({ decision: "insufficient-evidence", reason: "missing-specialised-rule" });
+    const { response, body } = await chat();
+    expect(response.status).toBe(200);
+    expect(body).toContain("没有足以支持回答的可靠资料");
+    expect(mocks.verifyEvidence).toHaveBeenCalled();
+    expect(mocks.stream).not.toHaveBeenCalled();
+    expect(mocks.ragContext).not.toHaveBeenCalled();
+  });
+
+  it("启用通用核验且核验支持时继续正常生成", async () => {
+    const source = { number: 1, chunkId: "chunk-1", knowledgeBaseId: "kb-1", documentId: "doc-1", documentTitle: "劳动合同法", sectionPath: "第九条", pageFrom: 1, pageTo: 1, text: "第九条 不得扣押证件。" };
+    mocks.ragEnabled.mockReturnValue(true);
+    mocks.retrievalConfig.mockReturnValue({ evidenceVerifierEnabled: true, evidenceVerifierMaxCandidates: 3, evidenceVerifierMaxCandidateCharacters: 1600 });
+    mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "chunk-1", documentTitle: "劳动合同法", sectionPath: "第九条", text: "第九条 不得扣押证件。" }], diagnostics: { confidence: { decision: "accepted" } } });
+    mocks.ragContext.mockReturnValue({ content: "[来源1] 劳动合同法", sourceCount: 1, sources: [source] });
+    await chat();
+    expect(mocks.verifyEvidence).toHaveBeenCalled();
+    expect(mocks.stream).toHaveBeenCalled();
     expect(mocks.complete).toHaveBeenCalledWith({ runId: "run1", content: "收到", sources: [source] });
   });
 

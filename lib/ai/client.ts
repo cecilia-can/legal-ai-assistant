@@ -214,6 +214,47 @@ export async function createStructuredMemoryCompletion(
   throw lastError ?? new AiServiceError("摘要模型调用失败。");
 }
 
+/**
+ * Executes a small non-streaming JSON task against the configured chat
+ * provider. Callers must validate the returned string against their own
+ * schema and decide whether an invalid response should fail closed.
+ */
+export async function createStructuredJsonCompletion(
+  messages: ModelMessage[],
+  maxTokens = 700,
+): Promise<string> {
+  let lastError: AiServiceError | null = null;
+  for (const usedJsonMode of [true, false]) {
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        const client = createOpenAiClient();
+        const response = await client.chat.completions.create({
+          model: getModelName(),
+          messages,
+          max_tokens: maxTokens,
+          temperature: 0,
+          ...(usedJsonMode ? { response_format: { type: "json_object" as const } } : {}),
+        });
+        const content = response.choices[0]?.message.content;
+        if (content?.trim()) return content;
+        lastError = new AiServiceError("核验模型未返回内容。");
+        break;
+      } catch (error) {
+        if (error instanceof AiConfigError) throw error;
+        const serviceError = toAiServiceError(error);
+        lastError = serviceError;
+        if (attempt < 2 && isRetryableStatus(serviceError.status)) {
+          await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * (attempt + 1) * 2));
+          continue;
+        }
+        if (usedJsonMode && (serviceError.status === 400 || serviceError.status === 422)) break;
+        throw serviceError;
+      }
+    }
+  }
+  throw lastError ?? new AiServiceError("核验模型不可用。");
+}
+
 export function extractDeltaText(
   chunk: OpenAI.Chat.Completions.ChatCompletionChunk,
 ): string {
