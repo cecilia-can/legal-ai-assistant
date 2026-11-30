@@ -66,6 +66,16 @@ async function chat() {
   return { response, body: await response.text() };
 }
 
+async function chatThenAbort() {
+  const controller = new AbortController();
+  const response = await POST(new Request("http://localhost/api/chat", {
+    method: "POST", headers: { "content-type": "application/json" }, signal: controller.signal,
+    body: JSON.stringify({ conversationId: "c1", content: "请继续", clientRequestId: crypto.randomUUID() }),
+  }));
+  controller.abort();
+  return { response, body: await response.text() };
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.memoryEnabled.mockReturnValue(true);
@@ -139,6 +149,49 @@ describe("POST /api/chat memory integration", () => {
     expect(body).toContain("收到");
     expect(body).toContain('"type":"done"');
     expect(mocks.stream.mock.calls[0][0].at(-1)).toMatchObject({ content: "劳动合同法适用吗？" });
+  });
+
+  it("上游流异常时持久化失败终态并发送结构化错误事件", async () => {
+    mocks.stream.mockImplementation(async () => ({
+      async *[Symbol.asyncIterator]() {
+        yield { choices: [{ delta: { content: "部分内容" }, finish_reason: null }] };
+        throw new Error("upstream disconnected");
+      },
+    }));
+
+    const { body } = await chat();
+    expect(body).toContain("部分内容");
+    expect(body).toContain('"type":"error"');
+    expect(body).not.toContain('"type":"done"');
+    expect(mocks.finish).toHaveBeenCalledWith(expect.objectContaining({
+      runId: "run1", status: "failed", content: "部分内容", failureReason: "UPSTREAM_ERROR",
+    }));
+  });
+
+  it("客户端取消时持久化取消终态并发送 cancelled 事件", async () => {
+    const { body } = await chatThenAbort();
+    expect(body).toContain('"type":"cancelled"');
+    expect(body).not.toContain('"type":"done"');
+    expect(mocks.finish).toHaveBeenCalledWith(expect.objectContaining({
+      runId: "run1", status: "cancelled",
+    }));
+  });
+
+  it("上游超时时持久化超时原因并发送结构化错误事件", async () => {
+    mocks.stream.mockImplementation(async () => ({
+      async *[Symbol.asyncIterator]() {
+        const error = new Error("timeout");
+        error.name = "APIConnectionTimeoutError";
+        throw error;
+      },
+    }));
+
+    const { body } = await chat();
+    expect(body).toContain('"code":"UPSTREAM_TIMEOUT"');
+    expect(body).not.toContain('"type":"done"');
+    expect(mocks.finish).toHaveBeenCalledWith(expect.objectContaining({
+      runId: "run1", status: "failed", failureReason: "UPSTREAM_TIMEOUT",
+    }));
   });
 
   it("uses corrected memory and recent messages for a long conversation", async () => {
