@@ -49,6 +49,10 @@ next-env.d.ts
 /data/knowledge-verification/
 /data/knowledge-browser-fixture.json
 
+# Local inspection output; regenerated from the source documents when needed.
+/data/chunk-previews/
+/tmp/
+
 # python虚拟环境
 /.venv/
 
