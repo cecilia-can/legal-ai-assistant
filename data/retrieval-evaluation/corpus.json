@@ -1,0 +1,31 @@
+{
+  "version": "synthetic-v1",
+  "documents": [
+    {
+      "sourceIdentifier": "eval:sample-regulation:v1",
+      "title": "示例条例（虚构）",
+      "category": "法规",
+      "chunks": [
+        { "sectionPath": "第一章 / 第十二条", "article": "第十二条", "text": "第十二条 管理方应当在事项发生后十日内向相对方发出书面通知。" },
+        { "sectionPath": "第一章 / 第十三条", "article": "第十三条", "text": "第十三条 相对方可以在收到通知后五日内提出异议。" }
+      ]
+    },
+    {
+      "sourceIdentifier": "eval:sample-case:v1",
+      "title": "示例交付争议案（虚构）",
+      "category": "案例",
+      "chunks": [
+        { "sectionPath": "事实", "text": "双方争议是否已经交付设备，交付清单未签字。" },
+        { "sectionPath": "法院观点", "text": "主张已经交付的一方应就交付事实提供证据。现有清单缺少签收记录，仍需结合其他证据判断。" }
+      ]
+    },
+    {
+      "sourceIdentifier": "eval:sample-contract:v1",
+      "title": "示例设备采购合同（虚构）",
+      "category": "合同模板",
+      "chunks": [
+        { "sectionPath": "第五条 / 违约责任", "text": "逾期交付的违约金按日计算，累计金额以合同价款的百分之五为上限。" }
+      ]
+    }
+  ]
+}

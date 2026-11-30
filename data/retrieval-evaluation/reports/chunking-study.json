@@ -1,0 +1,52 @@
+{
+  "note": "仅比较结构单元长度与重叠成本；未重新生成向量，不代表检索质量。",
+  "corpusUnits": 5,
+  "corpusMaxCharacters": 42,
+  "scenarios": [
+    {
+      "name": "现行长度",
+      "max": 1800,
+      "overlap": 0,
+      "corpus": {
+        "count": 5,
+        "maxCharacters": 42,
+        "duplicateCharacters": 0
+      },
+      "longSyntheticClause": {
+        "count": 1,
+        "maxCharacters": 1249,
+        "duplicateCharacters": 0
+      }
+    },
+    {
+      "name": "较短切片",
+      "max": 900,
+      "overlap": 0,
+      "corpus": {
+        "count": 5,
+        "maxCharacters": 42,
+        "duplicateCharacters": 0
+      },
+      "longSyntheticClause": {
+        "count": 2,
+        "maxCharacters": 892,
+        "duplicateCharacters": 0
+      }
+    },
+    {
+      "name": "较短切片含重叠",
+      "max": 900,
+      "overlap": 120,
+      "corpus": {
+        "count": 5,
+        "maxCharacters": 42,
+        "duplicateCharacters": 0
+      },
+      "longSyntheticClause": {
+        "count": 2,
+        "maxCharacters": 892,
+        "duplicateCharacters": 120
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "version": "real-buy-sale-contract-draft-v1",
+  "description": "基于当前16份真实资料生成的首版检索评测草案，仅评价检索依据命中；须经人工抽查标签后才可作为正式质量结论。",
+  "cases": [
+    { "id": "cc-509-full-performance", "kind": "statute", "query": "买卖合同当事人应当怎样履行合同义务？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百零九条", "article": "第五百零九条" }] },
+    { "id": "cc-510-unclear-terms", "kind": "statute", "query": "买卖合同对质量、价款或者履行地点约定不明确，首先如何处理？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百一十条", "article": "第五百一十条" }] },
+    { "id": "cc-511-delivery-place", "kind": "statute", "query": "合同履行地点约定不明确且不能补充协议时，交付不动产和其他标的分别在哪里履行？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百一十一条", "article": "第五百一十一条" }] },
+    { "id": "cc-563-termination", "kind": "statute", "query": "一方迟延履行主要债务，经催告后在合理期限内仍未履行，另一方可以主张什么？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百六十三条", "article": "第五百六十三条" }] },
+    { "id": "cc-577-breach-liability", "kind": "statute", "query": "合同一方不履行合同义务或者履行不符合约定，应当承担哪些违约责任？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百七十七条", "article": "第五百七十七条" }] },
+    { "id": "cc-578-anticipatory-breach", "kind": "statute", "query": "履行期限届满前一方明确表示不履行主要债务，守约方能否提前主张违约责任？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百七十八条", "article": "第五百七十八条" }] },
+    { "id": "cc-584-loss-compensation", "kind": "statute", "query": "买卖合同违约造成损失时，损失赔偿范围如何确定？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百八十四条", "article": "第五百八十四条" }], "supplementalExpected": [{ "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05", "sectionContains": "第六十条", "article": "第六十条" }] },
+    { "id": "cc-585-liquidated-damages", "kind": "statute", "query": "约定的违约金低于或者过分高于实际损失，法院可以如何处理？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百八十五条", "article": "第五百八十五条" }], "supplementalExpected": [{ "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05", "sectionContains": "第六十五条", "article": "第六十五条" }] },
+    { "id": "cc-610-delivery", "kind": "statute", "query": "出卖人交付标的物时，应当同时交付哪些相关资料？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第六百一十条", "article": "第六百一十条" }] },
+    { "id": "cc-611-delivery-place", "kind": "statute", "query": "买卖合同没有约定交付地点或者约定不明确，标的物如何交付？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第六百一十一条", "article": "第六百一十一条" }] },
+    { "id": "interpretation-60-substitute-transaction", "kind": "statute", "query": "合同解除后已实施替代交易，如何计算可得利益损失？", "expected": [{ "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05", "sectionContains": "第六十条", "article": "第六十条" }] },
+    { "id": "interpretation-65-reduce-liquidated-damages", "kind": "statute", "query": "请求减少过高违约金时，人民法院会考虑哪些因素？", "expected": [{ "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05", "sectionContains": "第六十五条", "article": "第六十五条" }], "supplementalExpected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百八十五条", "article": "第五百八十五条" }] },
+    { "id": "case-guiyang-payment-place", "kind": "case", "query": "买受人拖欠货款时，给付货币义务的合同履行地通常如何认定？", "expected": [{ "sourceIdentifier": "case-guiyang-electric-v-guizhou-tech", "sectionContains": "裁判理由" }], "supplementalExpected": [{ "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10", "sectionContains": "第十八条", "article": "第十八条" }] },
+    { "id": "case-machinery-delivery-place", "kind": "case", "query": "合同只写了收货地，没有明确写合同履行地，能否据此确定诉讼管辖？", "expected": [{ "sourceIdentifier": "case-machinery-v-construction", "sectionContains": "裁判理由" }], "supplementalExpected": [{ "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10", "sectionContains": "第十八条", "article": "第十八条" }] },
+    { "id": "case-chang-prevailing-party-venue", "kind": "case", "query": "买卖合同约定由守约方所在地法院管辖，这种约定是否明确有效？", "expected": [{ "sourceIdentifier": "case-chang-v-hua", "sectionContains": "裁判要旨" }] },
+    { "id": "guiding-17-disclosure-defect", "kind": "case", "query": "卖方交付的车辆在交付前维修过但未充分告知，法院如何评价其告知义务？", "expected": [{ "sourceIdentifier": "guiding-case-17", "sectionContains": "裁判理由" }] },
+    { "id": "guiding-23-expired-food", "kind": "case", "query": "消费者明知食品过期仍购买并索赔，是否当然丧失主张价款十倍赔偿的权利？", "expected": [{ "sourceIdentifier": "guiding-case-23", "sectionContains": "裁判理由" }] },
+    { "id": "guiding-107-fundamental-breach", "kind": "case", "query": "国际货物买卖中仅有一项质量指标不符合约定时，如何分析是否构成根本违约？", "expected": [{ "sourceIdentifier": "guiding-case-107", "sectionContains": "裁判理由" }] },
+    { "id": "template-industrial-inspection", "kind": "contract", "query": "工业品买卖合同模板中，检验标准、方法、地点和期限应填写在哪一条？", "expected": [{ "sourceIdentifier": "industrial-sale-contract:gf-2000-0101", "sectionContains": "第十条检验标准" }] },
+    { "id": "template-industrial-breach", "kind": "contract", "query": "工业品买卖合同模板中，违约责任条款在哪里填写？", "expected": [{ "sourceIdentifier": "industrial-sale-contract:gf-2000-0101", "sectionContains": "第十五条违约责任" }] },
+    { "id": "template-industrial-dispute", "kind": "contract", "query": "工业品买卖合同模板中，仲裁或者向法院起诉的争议解决方式在哪一条？", "expected": [{ "sourceIdentifier": "industrial-sale-contract:gf-2000-0101", "sectionContains": "第十六条合同争议" }] },
+    { "id": "template-presale-payment", "kind": "contract", "query": "共有产权保障住房预售合同中，购房款应解入哪个账户以及支付方式在哪里约定？", "expected": [{ "sourceIdentifier": "sh-coownership-housing-presale-contract", "sectionContains": "第七条乙方应将房价款" }] },
+    { "id": "template-presale-registration-breach", "kind": "contract", "query": "共有产权保障住房预售合同中，因甲方原因未按期取得小产证的违约金如何约定？", "expected": [{ "sourceIdentifier": "sh-coownership-housing-presale-contract", "sectionContains": "第十六条因甲方原因" }] },
+    { "id": "no-answer-moon-mining", "kind": "no-answer", "query": "月球采矿许可证的申请条件是什么？", "expected": [] },
+    { "id": "no-answer-criminal-detention", "kind": "no-answer", "query": "刑事拘留最长可以持续多少天？", "expected": [] }
+  ]
+}

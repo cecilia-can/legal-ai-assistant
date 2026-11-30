@@ -1,0 +1,431 @@
+{
+  "dataset": {
+    "version": "synthetic-v1",
+    "path": "data/retrieval-evaluation/v1.json",
+    "count": 5
+  },
+  "run": {
+    "at": "2026-11-23T10:58:57.93Z",
+    "mode": "rerank",
+    "topK": 1,
+    "embeddingModel": "text-embedding-v4",
+    "dimensions": 1536,
+    "retrieval": {
+      "mode": "vector",
+      "topK": 5,
+      "candidatePool": 20,
+      "minVectorOnlySimilarity": 0.55,
+      "minSimilarity": 0.35,
+      "maxChunkCharacters": 2400,
+      "maxContextCharacters": 9000
+    },
+    "activeChunkSetCount": 3,
+    "corpusFingerprint": "d782808f2a6969c508580244184cc133181c0ebf5f150e49c9581417fe14f8d2"
+  },
+  "summary": {
+    "count": 5,
+    "labelMissing": 0,
+    "failed": 0,
+    "degraded": 0,
+    "recallAtK": {
+      "numerator": 4,
+      "denominator": 4,
+      "notApplicable": 1,
+      "value": 1
+    },
+    "evidenceCoverage": {
+      "numerator": 4,
+      "denominator": 4,
+      "notApplicable": 0,
+      "value": 1
+    },
+    "articleHitRate": {
+      "numerator": 2,
+      "denominator": 2,
+      "notApplicable": 3,
+      "value": 1
+    },
+    "sourcePrecision": {
+      "numerator": 4,
+      "denominator": 4,
+      "notApplicable": 0,
+      "value": 1
+    },
+    "citationTagValidity": {
+      "numerator": 1,
+      "denominator": 1,
+      "notApplicable": 4,
+      "value": 1
+    },
+    "manualAssertionSupport": {
+      "numerator": 0,
+      "denominator": 0,
+      "notApplicable": 5,
+      "value": null
+    },
+    "noAnswerAccuracy": {
+      "numerator": 1,
+      "denominator": 1,
+      "notApplicable": 4,
+      "value": 1
+    },
+    "latencyMs": {
+      "p50": 180,
+      "p95": 680
+    }
+  },
+  "byKind": {
+    "statute": {
+      "count": 2,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 2,
+        "denominator": 2,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "evidenceCoverage": {
+        "numerator": 2,
+        "denominator": 2,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "articleHitRate": {
+        "numerator": 2,
+        "denominator": 2,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "sourcePrecision": {
+        "numerator": 2,
+        "denominator": 2,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "citationTagValidity": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 1,
+        "value": 1
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 2,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 2,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 180,
+        "p95": 680
+      }
+    },
+    "case": {
+      "count": 1,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "evidenceCoverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 473,
+        "p95": 473
+      }
+    },
+    "contract": {
+      "count": 1,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "evidenceCoverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 180,
+        "p95": 180
+      }
+    },
+    "no-answer": {
+      "count": 1,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "evidenceCoverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 0,
+        "value": null
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 0,
+        "value": null
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 1,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "latencyMs": {
+        "p50": 145,
+        "p95": 145
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "statute-article-12",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "returnedCount": 1,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": true,
+      "manualSupport": null,
+      "latencyMs": 680,
+      "stageMs": {
+        "keyword": 148,
+        "vector": 676,
+        "fusion": 2,
+        "rerank": 2
+      },
+      "degradation": [],
+      "retrieved": [
+        {
+          "sourceIdentifier": "eval:sample-regulation:v1",
+          "sectionPath": "第一章 / 第十二条",
+          "similarity": 0.688769381568991,
+          "vectorRank": 1,
+          "keywordRank": 1
+        }
+      ]
+    },
+    {
+      "id": "statute-short-term",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "returnedCount": 1,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 180,
+      "stageMs": {
+        "keyword": 14,
+        "vector": 180,
+        "fusion": 0,
+        "rerank": 0
+      },
+      "degradation": [],
+      "retrieved": [
+        {
+          "sourceIdentifier": "eval:sample-regulation:v1",
+          "sectionPath": "第一章 / 第十三条",
+          "similarity": 0.7092263487211986,
+          "vectorRank": 1,
+          "keywordRank": 1
+        }
+      ]
+    },
+    {
+      "id": "case-dispute",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "returnedCount": 1,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 473,
+      "stageMs": {
+        "keyword": 15,
+        "vector": 447,
+        "fusion": 26,
+        "rerank": 0
+      },
+      "degradation": [],
+      "retrieved": [
+        {
+          "sourceIdentifier": "eval:sample-case:v1",
+          "sectionPath": "法院观点",
+          "similarity": 0.7747975856307102,
+          "vectorRank": 1,
+          "keywordRank": 2
+        }
+      ]
+    },
+    {
+      "id": "contract-penalty",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "returnedCount": 1,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 180,
+      "stageMs": {
+        "keyword": 11,
+        "vector": 179,
+        "fusion": 0,
+        "rerank": 1
+      },
+      "degradation": [],
+      "retrieved": [
+        {
+          "sourceIdentifier": "eval:sample-contract:v1",
+          "sectionPath": "第五条 / 违约责任",
+          "similarity": 0.760159307742016,
+          "vectorRank": 1,
+          "keywordRank": 1
+        }
+      ]
+    },
+    {
+      "id": "no-answer-foreign-topic",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 145,
+      "stageMs": {
+        "keyword": 15,
+        "vector": 145,
+        "fusion": 0,
+        "rerank": 0
+      },
+      "degradation": [],
+      "retrieved": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "version": "synthetic-v1",
+  "description": "脱敏合成资料评测集；条文和案例均为虚构示例，不作为法律依据。",
+  "cases": [
+    {
+      "id": "statute-article-12",
+      "kind": "statute",
+      "query": "示例条例第十二条规定的通知期限是多少？",
+      "category": "法规",
+      "expected": [{ "sourceIdentifier": "eval:sample-regulation:v1", "sectionContains": "第十二条", "article": "第十二条" }],
+      "answerReview": { "answer": "示例条例第十二条规定十日。[来源1]", "supported": null, "reviewerNote": "待人工核对合成原文。" }
+    },
+    {
+      "id": "statute-short-term",
+      "kind": "statute",
+      "query": "示例条例的异议期？",
+      "category": "法规",
+      "expected": [{ "sourceIdentifier": "eval:sample-regulation:v1", "sectionContains": "第十三条", "article": "第十三条" }]
+    },
+    {
+      "id": "case-dispute",
+      "kind": "case",
+      "query": "示例案例中交付清单缺失时，法院如何分析举证责任？",
+      "category": "案例",
+      "expected": [{ "sourceIdentifier": "eval:sample-case:v1", "sectionContains": "法院观点" }]
+    },
+    {
+      "id": "contract-penalty",
+      "kind": "contract",
+      "query": "示例合同的逾期交付违约金上限在哪里？",
+      "category": "合同模板",
+      "expected": [{ "sourceIdentifier": "eval:sample-contract:v1", "sectionContains": "违约责任" }]
+    },
+    {
+      "id": "no-answer-foreign-topic",
+      "kind": "no-answer",
+      "query": "示例资料中月球采矿许可证的申请条件是什么？",
+      "expected": []
+    }
+  ]
+}

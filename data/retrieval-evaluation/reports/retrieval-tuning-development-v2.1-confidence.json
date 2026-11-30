@@ -1,0 +1,3661 @@
+{
+  "dataset": {
+    "version": "real-buy-sale-contract-v2.1-draft",
+    "path": "data/retrieval-evaluation/real-buy-sale-contract-v2.json",
+    "split": "development",
+    "count": 49
+  },
+  "method": {
+    "maxCandidatePool": 30,
+    "topK": 5,
+    "parameterCombinations": 5,
+    "providerRetrievals": 49,
+    "note": "每个开发题仅检索一次；使用上一轮选定的排序参数，仅在本地重放拒答门槛。"
+  },
+  "selectionPolicy": {
+    "baselineConfigId": "pool10-keyword0.4-rrf100-balanced-gate-off",
+    "baselineRecallAtK": 0.7647058823529411,
+    "maxRecallDrop": 0.05,
+    "minimumRecallAtK": 0.7147058823529411,
+    "minimumNoAnswerAccuracy": 0.8
+  },
+  "recommendation": null,
+  "configurations": [
+    {
+      "id": "pool10-keyword0.4-rrf100-balanced-gate-off",
+      "config": {
+        "id": "pool10-keyword0.4-rrf100-balanced-gate-off",
+        "candidatePool": 10,
+        "minKeywordSimilarity": 0.4,
+        "minVectorOnlySimilarity": 0.55,
+        "rrfK": 100,
+        "rerankWeights": {
+          "fusion": 60,
+          "lexical": 0.8,
+          "article": 0.8,
+          "structure": 0.7,
+          "vector": 0.2
+        },
+        "weightPreset": "balanced",
+        "confidence": {
+          "enabled": false,
+          "minVector": 0.6,
+          "minKeyword": 0.4,
+          "requireAgreement": false
+        }
+      },
+      "summary": {
+        "count": 49,
+        "labelMissing": 0,
+        "failed": 0,
+        "degraded": 0,
+        "recallAtK": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 15,
+          "value": 0.7647058823529411
+        },
+        "evidenceCoverage": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 0,
+          "value": 0.7647058823529411
+        },
+        "supplementalHitRate": {
+          "numerator": 3,
+          "denominator": 4,
+          "notApplicable": 45,
+          "value": 0.75
+        },
+        "articleHitRate": {
+          "numerator": 11,
+          "denominator": 17,
+          "notApplicable": 32,
+          "value": 0.6470588235294118
+        },
+        "sourcePrecision": {
+          "numerator": 30,
+          "denominator": 221,
+          "notApplicable": 0,
+          "value": 0.13574660633484162
+        },
+        "citationTagValidity": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "manualAssertionSupport": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "noAnswerAccuracy": {
+          "numerator": 3,
+          "denominator": 15,
+          "notApplicable": 34,
+          "value": 0.2
+        },
+        "latencyMs": {
+          "p50": 755,
+          "p95": 1826
+        },
+        "stageLatencyMs": {
+          "vector": {
+            "count": 49,
+            "p50": 223,
+            "p95": 818
+          },
+          "keyword": {
+            "count": 49,
+            "p50": 700,
+            "p95": 1709
+          },
+          "rerank": {
+            "count": 49,
+            "p50": 48,
+            "p95": 90
+          },
+          "fusion": {
+            "count": 49,
+            "p50": 48,
+            "p95": 97
+          }
+        }
+      },
+      "metricsAtK": {
+        "1": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.6764705882352942
+          },
+          "evidenceCoverage": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.6764705882352942
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 10,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.5882352941176471
+          },
+          "sourcePrecision": {
+            "numerator": 23,
+            "denominator": 46,
+            "notApplicable": 0,
+            "value": 0.5
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "3": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7058823529411765
+          },
+          "evidenceCoverage": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7058823529411765
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.5
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 26,
+            "denominator": 136,
+            "notApplicable": 0,
+            "value": 0.19117647058823528
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "5": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7647058823529411
+          },
+          "evidenceCoverage": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7647058823529411
+          },
+          "supplementalHitRate": {
+            "numerator": 3,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.75
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 30,
+            "denominator": 221,
+            "notApplicable": 0,
+            "value": 0.13574660633484162
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        }
+      },
+      "byKind": {
+        "statute": {
+          "count": 17,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "evidenceCoverage": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 3,
+            "notApplicable": 14,
+            "value": 0.6666666666666666
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 14,
+            "denominator": 85,
+            "notApplicable": 0,
+            "value": 0.16470588235294117
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 892,
+            "p95": 2214
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 17,
+              "p50": 235,
+              "p95": 1129
+            },
+            "keyword": {
+              "count": 17,
+              "p50": 830,
+              "p95": 2163
+            },
+            "rerank": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            },
+            "fusion": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            }
+          }
+        },
+        "case": {
+          "count": 7,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "evidenceCoverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "supplementalHitRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "notApplicable": 6,
+            "value": 1
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 35,
+            "notApplicable": 0,
+            "value": 0.22857142857142856
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 999,
+            "p95": 2683
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 7,
+              "p50": 249,
+              "p95": 1294
+            },
+            "keyword": {
+              "count": 7,
+              "p50": 840,
+              "p95": 2662
+            },
+            "rerank": {
+              "count": 7,
+              "p50": 34,
+              "p95": 86
+            },
+            "fusion": {
+              "count": 7,
+              "p50": 35,
+              "p95": 86
+            }
+          }
+        },
+        "contract": {
+          "count": 10,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "evidenceCoverage": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 50,
+            "notApplicable": 0,
+            "value": 0.16
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 770,
+            "p95": 1040
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 10,
+              "p50": 187,
+              "p95": 641
+            },
+            "keyword": {
+              "count": 10,
+              "p50": 721,
+              "p95": 998
+            },
+            "rerank": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            },
+            "fusion": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            }
+          }
+        },
+        "no-answer": {
+          "count": 15,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "evidenceCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 0,
+            "value": null
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 0,
+            "denominator": 51,
+            "notApplicable": 0,
+            "value": 0
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 0,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 452,
+            "p95": 1436
+          },
+          "stageLatencyMs": {
+            "keyword": {
+              "count": 15,
+              "p50": 343,
+              "p95": 1382
+            },
+            "vector": {
+              "count": 15,
+              "p50": 195,
+              "p95": 481
+            },
+            "rerank": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.55-k0.4",
+      "config": {
+        "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.55-k0.4",
+        "candidatePool": 10,
+        "minKeywordSimilarity": 0.4,
+        "minVectorOnlySimilarity": 0.55,
+        "rrfK": 100,
+        "rerankWeights": {
+          "fusion": 60,
+          "lexical": 0.8,
+          "article": 0.8,
+          "structure": 0.7,
+          "vector": 0.2
+        },
+        "weightPreset": "balanced",
+        "confidence": {
+          "enabled": true,
+          "minVector": 0.55,
+          "minKeyword": 0.4,
+          "requireAgreement": false
+        }
+      },
+      "summary": {
+        "count": 49,
+        "labelMissing": 0,
+        "failed": 0,
+        "degraded": 0,
+        "recallAtK": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 15,
+          "value": 0.7647058823529411
+        },
+        "evidenceCoverage": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 0,
+          "value": 0.7647058823529411
+        },
+        "supplementalHitRate": {
+          "numerator": 3,
+          "denominator": 4,
+          "notApplicable": 45,
+          "value": 0.75
+        },
+        "articleHitRate": {
+          "numerator": 11,
+          "denominator": 17,
+          "notApplicable": 32,
+          "value": 0.6470588235294118
+        },
+        "sourcePrecision": {
+          "numerator": 30,
+          "denominator": 221,
+          "notApplicable": 0,
+          "value": 0.13574660633484162
+        },
+        "citationTagValidity": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "manualAssertionSupport": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "noAnswerAccuracy": {
+          "numerator": 3,
+          "denominator": 15,
+          "notApplicable": 34,
+          "value": 0.2
+        },
+        "latencyMs": {
+          "p50": 755,
+          "p95": 1826
+        },
+        "stageLatencyMs": {
+          "vector": {
+            "count": 49,
+            "p50": 223,
+            "p95": 818
+          },
+          "keyword": {
+            "count": 49,
+            "p50": 700,
+            "p95": 1709
+          },
+          "rerank": {
+            "count": 49,
+            "p50": 48,
+            "p95": 90
+          },
+          "fusion": {
+            "count": 49,
+            "p50": 48,
+            "p95": 97
+          }
+        }
+      },
+      "metricsAtK": {
+        "1": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.6764705882352942
+          },
+          "evidenceCoverage": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.6764705882352942
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 10,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.5882352941176471
+          },
+          "sourcePrecision": {
+            "numerator": 23,
+            "denominator": 46,
+            "notApplicable": 0,
+            "value": 0.5
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "3": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7058823529411765
+          },
+          "evidenceCoverage": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7058823529411765
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.5
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 26,
+            "denominator": 136,
+            "notApplicable": 0,
+            "value": 0.19117647058823528
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "5": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7647058823529411
+          },
+          "evidenceCoverage": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7647058823529411
+          },
+          "supplementalHitRate": {
+            "numerator": 3,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.75
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 30,
+            "denominator": 221,
+            "notApplicable": 0,
+            "value": 0.13574660633484162
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        }
+      },
+      "byKind": {
+        "statute": {
+          "count": 17,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "evidenceCoverage": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 3,
+            "notApplicable": 14,
+            "value": 0.6666666666666666
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 14,
+            "denominator": 85,
+            "notApplicable": 0,
+            "value": 0.16470588235294117
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 892,
+            "p95": 2214
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 17,
+              "p50": 235,
+              "p95": 1129
+            },
+            "keyword": {
+              "count": 17,
+              "p50": 830,
+              "p95": 2163
+            },
+            "rerank": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            },
+            "fusion": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            }
+          }
+        },
+        "case": {
+          "count": 7,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "evidenceCoverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "supplementalHitRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "notApplicable": 6,
+            "value": 1
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 35,
+            "notApplicable": 0,
+            "value": 0.22857142857142856
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 999,
+            "p95": 2683
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 7,
+              "p50": 249,
+              "p95": 1294
+            },
+            "keyword": {
+              "count": 7,
+              "p50": 840,
+              "p95": 2662
+            },
+            "rerank": {
+              "count": 7,
+              "p50": 34,
+              "p95": 86
+            },
+            "fusion": {
+              "count": 7,
+              "p50": 35,
+              "p95": 86
+            }
+          }
+        },
+        "contract": {
+          "count": 10,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "evidenceCoverage": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 50,
+            "notApplicable": 0,
+            "value": 0.16
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 770,
+            "p95": 1040
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 10,
+              "p50": 187,
+              "p95": 641
+            },
+            "keyword": {
+              "count": 10,
+              "p50": 721,
+              "p95": 998
+            },
+            "rerank": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            },
+            "fusion": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            }
+          }
+        },
+        "no-answer": {
+          "count": 15,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "evidenceCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 0,
+            "value": null
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 0,
+            "denominator": 51,
+            "notApplicable": 0,
+            "value": 0
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 3,
+            "denominator": 15,
+            "notApplicable": 0,
+            "value": 0.2
+          },
+          "latencyMs": {
+            "p50": 452,
+            "p95": 1436
+          },
+          "stageLatencyMs": {
+            "keyword": {
+              "count": 15,
+              "p50": 343,
+              "p95": 1382
+            },
+            "vector": {
+              "count": 15,
+              "p50": 195,
+              "p95": 481
+            },
+            "rerank": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.6-k0.4",
+      "config": {
+        "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.6-k0.4",
+        "candidatePool": 10,
+        "minKeywordSimilarity": 0.4,
+        "minVectorOnlySimilarity": 0.55,
+        "rrfK": 100,
+        "rerankWeights": {
+          "fusion": 60,
+          "lexical": 0.8,
+          "article": 0.8,
+          "structure": 0.7,
+          "vector": 0.2
+        },
+        "weightPreset": "balanced",
+        "confidence": {
+          "enabled": true,
+          "minVector": 0.6,
+          "minKeyword": 0.4,
+          "requireAgreement": false
+        }
+      },
+      "summary": {
+        "count": 49,
+        "labelMissing": 0,
+        "failed": 0,
+        "degraded": 0,
+        "recallAtK": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 15,
+          "value": 0.7647058823529411
+        },
+        "evidenceCoverage": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 0,
+          "value": 0.7647058823529411
+        },
+        "supplementalHitRate": {
+          "numerator": 3,
+          "denominator": 4,
+          "notApplicable": 45,
+          "value": 0.75
+        },
+        "articleHitRate": {
+          "numerator": 11,
+          "denominator": 17,
+          "notApplicable": 32,
+          "value": 0.6470588235294118
+        },
+        "sourcePrecision": {
+          "numerator": 30,
+          "denominator": 220,
+          "notApplicable": 0,
+          "value": 0.13636363636363635
+        },
+        "citationTagValidity": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "manualAssertionSupport": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 15,
+          "notApplicable": 34,
+          "value": 0.26666666666666666
+        },
+        "latencyMs": {
+          "p50": 755,
+          "p95": 1826
+        },
+        "stageLatencyMs": {
+          "vector": {
+            "count": 49,
+            "p50": 223,
+            "p95": 818
+          },
+          "keyword": {
+            "count": 49,
+            "p50": 700,
+            "p95": 1709
+          },
+          "rerank": {
+            "count": 49,
+            "p50": 48,
+            "p95": 90
+          },
+          "fusion": {
+            "count": 49,
+            "p50": 48,
+            "p95": 97
+          }
+        }
+      },
+      "metricsAtK": {
+        "1": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.6764705882352942
+          },
+          "evidenceCoverage": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.6764705882352942
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 10,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.5882352941176471
+          },
+          "sourcePrecision": {
+            "numerator": 23,
+            "denominator": 45,
+            "notApplicable": 0,
+            "value": 0.5111111111111111
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "3": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7058823529411765
+          },
+          "evidenceCoverage": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7058823529411765
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.5
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 26,
+            "denominator": 135,
+            "notApplicable": 0,
+            "value": 0.1925925925925926
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "5": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7647058823529411
+          },
+          "evidenceCoverage": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7647058823529411
+          },
+          "supplementalHitRate": {
+            "numerator": 3,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.75
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 30,
+            "denominator": 220,
+            "notApplicable": 0,
+            "value": 0.13636363636363635
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        }
+      },
+      "byKind": {
+        "statute": {
+          "count": 17,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "evidenceCoverage": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 3,
+            "notApplicable": 14,
+            "value": 0.6666666666666666
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 14,
+            "denominator": 85,
+            "notApplicable": 0,
+            "value": 0.16470588235294117
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 892,
+            "p95": 2214
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 17,
+              "p50": 235,
+              "p95": 1129
+            },
+            "keyword": {
+              "count": 17,
+              "p50": 830,
+              "p95": 2163
+            },
+            "rerank": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            },
+            "fusion": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            }
+          }
+        },
+        "case": {
+          "count": 7,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "evidenceCoverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "supplementalHitRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "notApplicable": 6,
+            "value": 1
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 35,
+            "notApplicable": 0,
+            "value": 0.22857142857142856
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 999,
+            "p95": 2683
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 7,
+              "p50": 249,
+              "p95": 1294
+            },
+            "keyword": {
+              "count": 7,
+              "p50": 840,
+              "p95": 2662
+            },
+            "rerank": {
+              "count": 7,
+              "p50": 34,
+              "p95": 86
+            },
+            "fusion": {
+              "count": 7,
+              "p50": 35,
+              "p95": 86
+            }
+          }
+        },
+        "contract": {
+          "count": 10,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "evidenceCoverage": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 50,
+            "notApplicable": 0,
+            "value": 0.16
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 770,
+            "p95": 1040
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 10,
+              "p50": 187,
+              "p95": 641
+            },
+            "keyword": {
+              "count": 10,
+              "p50": 721,
+              "p95": 998
+            },
+            "rerank": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            },
+            "fusion": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            }
+          }
+        },
+        "no-answer": {
+          "count": 15,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "evidenceCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 0,
+            "value": null
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 0,
+            "denominator": 50,
+            "notApplicable": 0,
+            "value": 0
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 0,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 452,
+            "p95": 1436
+          },
+          "stageLatencyMs": {
+            "keyword": {
+              "count": 15,
+              "p50": 343,
+              "p95": 1382
+            },
+            "vector": {
+              "count": 15,
+              "p50": 195,
+              "p95": 481
+            },
+            "rerank": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.65-k0.5",
+      "config": {
+        "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.65-k0.5",
+        "candidatePool": 10,
+        "minKeywordSimilarity": 0.4,
+        "minVectorOnlySimilarity": 0.55,
+        "rrfK": 100,
+        "rerankWeights": {
+          "fusion": 60,
+          "lexical": 0.8,
+          "article": 0.8,
+          "structure": 0.7,
+          "vector": 0.2
+        },
+        "weightPreset": "balanced",
+        "confidence": {
+          "enabled": true,
+          "minVector": 0.65,
+          "minKeyword": 0.5,
+          "requireAgreement": false
+        }
+      },
+      "summary": {
+        "count": 49,
+        "labelMissing": 0,
+        "failed": 0,
+        "degraded": 0,
+        "recallAtK": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 15,
+          "value": 0.7647058823529411
+        },
+        "evidenceCoverage": {
+          "numerator": 26,
+          "denominator": 34,
+          "notApplicable": 0,
+          "value": 0.7647058823529411
+        },
+        "supplementalHitRate": {
+          "numerator": 3,
+          "denominator": 4,
+          "notApplicable": 45,
+          "value": 0.75
+        },
+        "articleHitRate": {
+          "numerator": 11,
+          "denominator": 17,
+          "notApplicable": 32,
+          "value": 0.6470588235294118
+        },
+        "sourcePrecision": {
+          "numerator": 30,
+          "denominator": 220,
+          "notApplicable": 0,
+          "value": 0.13636363636363635
+        },
+        "citationTagValidity": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "manualAssertionSupport": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "noAnswerAccuracy": {
+          "numerator": 4,
+          "denominator": 15,
+          "notApplicable": 34,
+          "value": 0.26666666666666666
+        },
+        "latencyMs": {
+          "p50": 755,
+          "p95": 1826
+        },
+        "stageLatencyMs": {
+          "vector": {
+            "count": 49,
+            "p50": 223,
+            "p95": 818
+          },
+          "keyword": {
+            "count": 49,
+            "p50": 700,
+            "p95": 1709
+          },
+          "rerank": {
+            "count": 49,
+            "p50": 48,
+            "p95": 90
+          },
+          "fusion": {
+            "count": 49,
+            "p50": 48,
+            "p95": 97
+          }
+        }
+      },
+      "metricsAtK": {
+        "1": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.6764705882352942
+          },
+          "evidenceCoverage": {
+            "numerator": 23,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.6764705882352942
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 10,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.5882352941176471
+          },
+          "sourcePrecision": {
+            "numerator": 23,
+            "denominator": 45,
+            "notApplicable": 0,
+            "value": 0.5111111111111111
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "3": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7058823529411765
+          },
+          "evidenceCoverage": {
+            "numerator": 24,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7058823529411765
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.5
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 26,
+            "denominator": 135,
+            "notApplicable": 0,
+            "value": 0.1925925925925926
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "5": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.7647058823529411
+          },
+          "evidenceCoverage": {
+            "numerator": 26,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.7647058823529411
+          },
+          "supplementalHitRate": {
+            "numerator": 3,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0.75
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 30,
+            "denominator": 220,
+            "notApplicable": 0,
+            "value": 0.13636363636363635
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        }
+      },
+      "byKind": {
+        "statute": {
+          "count": 17,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "evidenceCoverage": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "supplementalHitRate": {
+            "numerator": 2,
+            "denominator": 3,
+            "notApplicable": 14,
+            "value": 0.6666666666666666
+          },
+          "articleHitRate": {
+            "numerator": 11,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.6470588235294118
+          },
+          "sourcePrecision": {
+            "numerator": 14,
+            "denominator": 85,
+            "notApplicable": 0,
+            "value": 0.16470588235294117
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 892,
+            "p95": 2214
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 17,
+              "p50": 235,
+              "p95": 1129
+            },
+            "keyword": {
+              "count": 17,
+              "p50": 830,
+              "p95": 2163
+            },
+            "rerank": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            },
+            "fusion": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            }
+          }
+        },
+        "case": {
+          "count": 7,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "evidenceCoverage": {
+            "numerator": 7,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 1
+          },
+          "supplementalHitRate": {
+            "numerator": 1,
+            "denominator": 1,
+            "notApplicable": 6,
+            "value": 1
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 35,
+            "notApplicable": 0,
+            "value": 0.22857142857142856
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 999,
+            "p95": 2683
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 7,
+              "p50": 249,
+              "p95": 1294
+            },
+            "keyword": {
+              "count": 7,
+              "p50": 840,
+              "p95": 2662
+            },
+            "rerank": {
+              "count": 7,
+              "p50": 34,
+              "p95": 86
+            },
+            "fusion": {
+              "count": 7,
+              "p50": 35,
+              "p95": 86
+            }
+          }
+        },
+        "contract": {
+          "count": 10,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "evidenceCoverage": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 50,
+            "notApplicable": 0,
+            "value": 0.16
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 770,
+            "p95": 1040
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 10,
+              "p50": 187,
+              "p95": 641
+            },
+            "keyword": {
+              "count": 10,
+              "p50": 721,
+              "p95": 998
+            },
+            "rerank": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            },
+            "fusion": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            }
+          }
+        },
+        "no-answer": {
+          "count": 15,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "evidenceCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 0,
+            "value": null
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 0,
+            "denominator": 50,
+            "notApplicable": 0,
+            "value": 0
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 4,
+            "denominator": 15,
+            "notApplicable": 0,
+            "value": 0.26666666666666666
+          },
+          "latencyMs": {
+            "p50": 452,
+            "p95": 1436
+          },
+          "stageLatencyMs": {
+            "keyword": {
+              "count": 15,
+              "p50": 343,
+              "p95": 1382
+            },
+            "vector": {
+              "count": 15,
+              "p50": 195,
+              "p95": 481
+            },
+            "rerank": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.6-k0.5-agree",
+      "config": {
+        "id": "pool10-keyword0.4-rrf100-balanced-gate-v0.6-k0.5-agree",
+        "candidatePool": 10,
+        "minKeywordSimilarity": 0.4,
+        "minVectorOnlySimilarity": 0.55,
+        "rrfK": 100,
+        "rerankWeights": {
+          "fusion": 60,
+          "lexical": 0.8,
+          "article": 0.8,
+          "structure": 0.7,
+          "vector": 0.2
+        },
+        "weightPreset": "balanced",
+        "confidence": {
+          "enabled": true,
+          "minVector": 0.6,
+          "minKeyword": 0.5,
+          "requireAgreement": true
+        }
+      },
+      "summary": {
+        "count": 49,
+        "labelMissing": 0,
+        "failed": 0,
+        "degraded": 0,
+        "recallAtK": {
+          "numerator": 15,
+          "denominator": 34,
+          "notApplicable": 15,
+          "value": 0.4411764705882353
+        },
+        "evidenceCoverage": {
+          "numerator": 15,
+          "denominator": 34,
+          "notApplicable": 0,
+          "value": 0.4411764705882353
+        },
+        "supplementalHitRate": {
+          "numerator": 0,
+          "denominator": 4,
+          "notApplicable": 45,
+          "value": 0
+        },
+        "articleHitRate": {
+          "numerator": 3,
+          "denominator": 17,
+          "notApplicable": 32,
+          "value": 0.17647058823529413
+        },
+        "sourcePrecision": {
+          "numerator": 16,
+          "denominator": 125,
+          "notApplicable": 0,
+          "value": 0.128
+        },
+        "citationTagValidity": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "manualAssertionSupport": {
+          "numerator": 0,
+          "denominator": 0,
+          "notApplicable": 49,
+          "value": null
+        },
+        "noAnswerAccuracy": {
+          "numerator": 11,
+          "denominator": 15,
+          "notApplicable": 34,
+          "value": 0.7333333333333333
+        },
+        "latencyMs": {
+          "p50": 755,
+          "p95": 1826
+        },
+        "stageLatencyMs": {
+          "vector": {
+            "count": 49,
+            "p50": 223,
+            "p95": 818
+          },
+          "keyword": {
+            "count": 49,
+            "p50": 700,
+            "p95": 1709
+          },
+          "rerank": {
+            "count": 49,
+            "p50": 48,
+            "p95": 90
+          },
+          "fusion": {
+            "count": 49,
+            "p50": 48,
+            "p95": 97
+          }
+        }
+      },
+      "metricsAtK": {
+        "1": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 13,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.38235294117647056
+          },
+          "evidenceCoverage": {
+            "numerator": 13,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.38235294117647056
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 3,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.17647058823529413
+          },
+          "sourcePrecision": {
+            "numerator": 13,
+            "denominator": 25,
+            "notApplicable": 0,
+            "value": 0.52
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 11,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.7333333333333333
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "3": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 13,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.38235294117647056
+          },
+          "evidenceCoverage": {
+            "numerator": 13,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.38235294117647056
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 3,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.17647058823529413
+          },
+          "sourcePrecision": {
+            "numerator": 13,
+            "denominator": 75,
+            "notApplicable": 0,
+            "value": 0.17333333333333334
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 11,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.7333333333333333
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        },
+        "5": {
+          "count": 49,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 15,
+            "denominator": 34,
+            "notApplicable": 15,
+            "value": 0.4411764705882353
+          },
+          "evidenceCoverage": {
+            "numerator": 15,
+            "denominator": 34,
+            "notApplicable": 0,
+            "value": 0.4411764705882353
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 4,
+            "notApplicable": 45,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 3,
+            "denominator": 17,
+            "notApplicable": 32,
+            "value": 0.17647058823529413
+          },
+          "sourcePrecision": {
+            "numerator": 16,
+            "denominator": 125,
+            "notApplicable": 0,
+            "value": 0.128
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 49,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 11,
+            "denominator": 15,
+            "notApplicable": 34,
+            "value": 0.7333333333333333
+          },
+          "latencyMs": {
+            "p50": 755,
+            "p95": 1826
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 49,
+              "p50": 223,
+              "p95": 818
+            },
+            "keyword": {
+              "count": 49,
+              "p50": 700,
+              "p95": 1709
+            },
+            "rerank": {
+              "count": 49,
+              "p50": 48,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 49,
+              "p50": 48,
+              "p95": 97
+            }
+          }
+        }
+      },
+      "byKind": {
+        "statute": {
+          "count": 17,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 3,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.17647058823529413
+          },
+          "evidenceCoverage": {
+            "numerator": 3,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.17647058823529413
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 3,
+            "notApplicable": 14,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 3,
+            "denominator": 17,
+            "notApplicable": 0,
+            "value": 0.17647058823529413
+          },
+          "sourcePrecision": {
+            "numerator": 4,
+            "denominator": 35,
+            "notApplicable": 0,
+            "value": 0.11428571428571428
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 17,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 892,
+            "p95": 2214
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 17,
+              "p50": 235,
+              "p95": 1129
+            },
+            "keyword": {
+              "count": 17,
+              "p50": 830,
+              "p95": 2163
+            },
+            "rerank": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            },
+            "fusion": {
+              "count": 17,
+              "p50": 61,
+              "p95": 139
+            }
+          }
+        },
+        "case": {
+          "count": 7,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 4,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 0.5714285714285714
+          },
+          "evidenceCoverage": {
+            "numerator": 4,
+            "denominator": 7,
+            "notApplicable": 0,
+            "value": 0.5714285714285714
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 1,
+            "notApplicable": 6,
+            "value": 0
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 4,
+            "denominator": 20,
+            "notApplicable": 0,
+            "value": 0.2
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 7,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 999,
+            "p95": 2683
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 7,
+              "p50": 249,
+              "p95": 1294
+            },
+            "keyword": {
+              "count": 7,
+              "p50": 840,
+              "p95": 2662
+            },
+            "rerank": {
+              "count": 7,
+              "p50": 34,
+              "p95": 86
+            },
+            "fusion": {
+              "count": 7,
+              "p50": 35,
+              "p95": 86
+            }
+          }
+        },
+        "contract": {
+          "count": 10,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "evidenceCoverage": {
+            "numerator": 8,
+            "denominator": 10,
+            "notApplicable": 0,
+            "value": 0.8
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 8,
+            "denominator": 50,
+            "notApplicable": 0,
+            "value": 0.16
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 10,
+            "value": null
+          },
+          "latencyMs": {
+            "p50": 770,
+            "p95": 1040
+          },
+          "stageLatencyMs": {
+            "vector": {
+              "count": 10,
+              "p50": 187,
+              "p95": 641
+            },
+            "keyword": {
+              "count": 10,
+              "p50": 721,
+              "p95": 998
+            },
+            "rerank": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            },
+            "fusion": {
+              "count": 10,
+              "p50": 46,
+              "p95": 69
+            }
+          }
+        },
+        "no-answer": {
+          "count": 15,
+          "labelMissing": 0,
+          "failed": 0,
+          "degraded": 0,
+          "recallAtK": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "evidenceCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 0,
+            "value": null
+          },
+          "supplementalHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "articleHitRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "sourcePrecision": {
+            "numerator": 0,
+            "denominator": 20,
+            "notApplicable": 0,
+            "value": 0
+          },
+          "citationTagValidity": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "manualAssertionSupport": {
+            "numerator": 0,
+            "denominator": 0,
+            "notApplicable": 15,
+            "value": null
+          },
+          "noAnswerAccuracy": {
+            "numerator": 11,
+            "denominator": 15,
+            "notApplicable": 0,
+            "value": 0.7333333333333333
+          },
+          "latencyMs": {
+            "p50": 452,
+            "p95": 1436
+          },
+          "stageLatencyMs": {
+            "keyword": {
+              "count": 15,
+              "p50": 343,
+              "p95": 1382
+            },
+            "vector": {
+              "count": 15,
+              "p50": 195,
+              "p95": 481
+            },
+            "rerank": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            },
+            "fusion": {
+              "count": 15,
+              "p50": 26,
+              "p95": 90
+            }
+          }
+        }
+      }
+    }
+  ],
+  "capture": [
+    {
+      "id": "cc-509-full-performance",
+      "candidateCount": 57,
+      "latencyMs": 1826,
+      "failure": null
+    },
+    {
+      "id": "cc-510-unclear-terms",
+      "candidateCount": 55,
+      "latencyMs": 892,
+      "failure": null
+    },
+    {
+      "id": "cc-563-termination",
+      "candidateCount": 55,
+      "latencyMs": 947,
+      "failure": null
+    },
+    {
+      "id": "cc-577-breach-liability",
+      "candidateCount": 60,
+      "latencyMs": 2214,
+      "failure": null
+    },
+    {
+      "id": "cc-584-loss-compensation",
+      "candidateCount": 50,
+      "latencyMs": 640,
+      "failure": null
+    },
+    {
+      "id": "cc-585-liquidated-damages",
+      "candidateCount": 55,
+      "latencyMs": 771,
+      "failure": null
+    },
+    {
+      "id": "cc-611-delivery-place",
+      "candidateCount": 59,
+      "latencyMs": 966,
+      "failure": null
+    },
+    {
+      "id": "interpretation-65-reduce-liquidated-damages",
+      "candidateCount": 58,
+      "latencyMs": 1747,
+      "failure": null
+    },
+    {
+      "id": "case-guiyang-payment-place",
+      "candidateCount": 53,
+      "latencyMs": 672,
+      "failure": null
+    },
+    {
+      "id": "case-chang-prevailing-party-venue",
+      "candidateCount": 52,
+      "latencyMs": 999,
+      "failure": null
+    },
+    {
+      "id": "guiding-17-disclosure-defect",
+      "candidateCount": 58,
+      "latencyMs": 1380,
+      "failure": null
+    },
+    {
+      "id": "guiding-107-fundamental-breach",
+      "candidateCount": 55,
+      "latencyMs": 761,
+      "failure": null
+    },
+    {
+      "id": "template-industrial-inspection",
+      "candidateCount": 52,
+      "latencyMs": 880,
+      "failure": null
+    },
+    {
+      "id": "template-industrial-dispute",
+      "candidateCount": 55,
+      "latencyMs": 816,
+      "failure": null
+    },
+    {
+      "id": "template-presale-payment",
+      "candidateCount": 45,
+      "latencyMs": 781,
+      "failure": null
+    },
+    {
+      "id": "no-answer-moon-mining",
+      "candidateCount": 33,
+      "latencyMs": 298,
+      "failure": null
+    },
+    {
+      "id": "cc-599-ownership-transfer",
+      "candidateCount": 57,
+      "latencyMs": 537,
+      "failure": null
+    },
+    {
+      "id": "cc-600-delivery-obligation",
+      "candidateCount": 49,
+      "latencyMs": 485,
+      "failure": null
+    },
+    {
+      "id": "cc-605-transport-risk",
+      "candidateCount": 55,
+      "latencyMs": 526,
+      "failure": null
+    },
+    {
+      "id": "cc-606-delivery-documents",
+      "candidateCount": 50,
+      "latencyMs": 905,
+      "failure": null
+    },
+    {
+      "id": "cc-615-quality-noncompliance",
+      "candidateCount": 46,
+      "latencyMs": 1122,
+      "failure": null
+    },
+    {
+      "id": "cc-621-inspection-notice",
+      "candidateCount": 46,
+      "latencyMs": 736,
+      "failure": null
+    },
+    {
+      "id": "cc-626-payment-time",
+      "candidateCount": 51,
+      "latencyMs": 598,
+      "failure": null
+    },
+    {
+      "id": "interpretation-26-invoice",
+      "candidateCount": 45,
+      "latencyMs": 641,
+      "failure": null
+    },
+    {
+      "id": "interpretation-52-termination-aftermath",
+      "candidateCount": 57,
+      "latencyMs": 979,
+      "failure": null
+    },
+    {
+      "id": "case-company-a-venue-assignment",
+      "candidateCount": 52,
+      "latencyMs": 2683,
+      "failure": null
+    },
+    {
+      "id": "case-shanghai-property-exclusive-venue",
+      "candidateCount": 55,
+      "latencyMs": 867,
+      "failure": null
+    },
+    {
+      "id": "guiding-2-settlement-execution",
+      "candidateCount": 57,
+      "latencyMs": 1012,
+      "failure": null
+    },
+    {
+      "id": "template-industrial-packaging",
+      "candidateCount": 54,
+      "latencyMs": 752,
+      "failure": null
+    },
+    {
+      "id": "template-industrial-ownership",
+      "candidateCount": 57,
+      "latencyMs": 755,
+      "failure": null
+    },
+    {
+      "id": "template-industrial-settlement",
+      "candidateCount": 52,
+      "latencyMs": 1040,
+      "failure": null
+    },
+    {
+      "id": "template-industrial-guarantee",
+      "candidateCount": 57,
+      "latencyMs": 529,
+      "failure": null
+    },
+    {
+      "id": "template-presale-late-payment",
+      "candidateCount": 53,
+      "latencyMs": 833,
+      "failure": null
+    },
+    {
+      "id": "template-presale-delivery",
+      "candidateCount": 48,
+      "latencyMs": 770,
+      "failure": null
+    },
+    {
+      "id": "template-presale-handover-materials",
+      "candidateCount": 52,
+      "latencyMs": 767,
+      "failure": null
+    },
+    {
+      "id": "no-answer-patent-invalidation",
+      "candidateCount": 32,
+      "latencyMs": 486,
+      "failure": null
+    },
+    {
+      "id": "no-answer-income-tax",
+      "candidateCount": 12,
+      "latencyMs": 463,
+      "failure": null
+    },
+    {
+      "id": "no-answer-medical-malpractice",
+      "candidateCount": 33,
+      "latencyMs": 238,
+      "failure": null
+    },
+    {
+      "id": "no-answer-trademark-renewal",
+      "candidateCount": 35,
+      "latencyMs": 245,
+      "failure": null
+    },
+    {
+      "id": "no-answer-labor-probation",
+      "candidateCount": 50,
+      "latencyMs": 518,
+      "failure": null
+    },
+    {
+      "id": "no-answer-labor-arbitration",
+      "candidateCount": 54,
+      "latencyMs": 344,
+      "failure": null
+    },
+    {
+      "id": "no-answer-consumer-return",
+      "candidateCount": 31,
+      "latencyMs": 505,
+      "failure": null
+    },
+    {
+      "id": "no-answer-company-equity-transfer",
+      "candidateCount": 57,
+      "latencyMs": 1436,
+      "failure": null
+    },
+    {
+      "id": "no-answer-bankruptcy-claim",
+      "candidateCount": 45,
+      "latencyMs": 413,
+      "failure": null
+    },
+    {
+      "id": "no-answer-administrative-reconsideration",
+      "candidateCount": 35,
+      "latencyMs": 352,
+      "failure": null
+    },
+    {
+      "id": "no-answer-securities-insider",
+      "candidateCount": 53,
+      "latencyMs": 381,
+      "failure": null
+    },
+    {
+      "id": "no-answer-trademark-license",
+      "candidateCount": 46,
+      "latencyMs": 538,
+      "failure": null
+    },
+    {
+      "id": "no-answer-patent-infringement",
+      "candidateCount": 48,
+      "latencyMs": 515,
+      "failure": null
+    },
+    {
+      "id": "no-answer-personal-information",
+      "candidateCount": 31,
+      "latencyMs": 452,
+      "failure": null
+    }
+  ]
+}

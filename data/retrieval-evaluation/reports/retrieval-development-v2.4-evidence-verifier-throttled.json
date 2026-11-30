@@ -1,0 +1,4879 @@
+{
+  "dataset": {
+    "version": "real-buy-sale-contract-v2.4-ood-rejection-expanded",
+    "path": "data/retrieval-evaluation/real-buy-sale-contract-v2.json",
+    "count": 61,
+    "totalCount": 82,
+    "split": "development"
+  },
+  "run": {
+    "at": "2026-11-27T08:21:53.005Z",
+    "mode": "rerank",
+    "topK": 5,
+    "embeddingModel": "text-embedding-v4",
+    "dimensions": 1536,
+    "retrieval": {
+      "mode": "rerank",
+      "topK": 5,
+      "candidatePool": 10,
+      "rrfK": 100,
+      "minVectorOnlySimilarity": 0.55,
+      "minKeywordSimilarity": 0.4,
+      "minSimilarity": 0.35,
+      "confidenceGateEnabled": true,
+      "minEvidenceVectorSimilarity": 0.6,
+      "minEvidenceKeywordSimilarity": 0.4,
+      "minEvidenceLexicalCoverage": 0.15,
+      "minEvidenceDistinctiveCoverage": 0.2,
+      "minEvidenceDistinctiveSpanCount": 1,
+      "minEvidenceTopicAnchorCoverage": 1,
+      "requireEvidenceChannelAgreement": false,
+      "evidenceVerifierEnabled": false,
+      "evidenceVerifierMaxCandidates": 3,
+      "evidenceVerifierMaxCandidateCharacters": 1600,
+      "maxChunkCharacters": 2400,
+      "maxContextCharacters": 9000
+    },
+    "evidenceVerifierEnabledForEvaluation": true,
+    "interRequestDelayMs": 3500,
+    "rankingVersion": "local-legal-v1",
+    "rankingWeights": {
+      "fusion": 60,
+      "lexical": 0.8,
+      "article": 0.8,
+      "structure": 0.7,
+      "vector": 0.2
+    },
+    "activeChunkSetCount": 17,
+    "corpusFingerprint": "6aadf9bd0465c13febd906ee0a5cc251f398c149f9cbd144ebf63b57078649c2"
+  },
+  "summary": {
+    "count": 61,
+    "labelMissing": 0,
+    "failed": 0,
+    "degraded": 0,
+    "recallAtK": {
+      "numerator": 25,
+      "denominator": 36,
+      "notApplicable": 25,
+      "value": 0.6944444444444444
+    },
+    "evidenceCoverage": {
+      "numerator": 25,
+      "denominator": 36,
+      "notApplicable": 0,
+      "value": 0.6944444444444444
+    },
+    "supplementalHitRate": {
+      "numerator": 3,
+      "denominator": 4,
+      "notApplicable": 57,
+      "value": 0.75
+    },
+    "articleHitRate": {
+      "numerator": 13,
+      "denominator": 19,
+      "notApplicable": 42,
+      "value": 0.6842105263157895
+    },
+    "sourcePrecision": {
+      "numerator": 31,
+      "denominator": 125,
+      "notApplicable": 0,
+      "value": 0.248
+    },
+    "citationTagValidity": {
+      "numerator": 0,
+      "denominator": 0,
+      "notApplicable": 61,
+      "value": null
+    },
+    "manualAssertionSupport": {
+      "numerator": 0,
+      "denominator": 0,
+      "notApplicable": 61,
+      "value": null
+    },
+    "noAnswerAccuracy": {
+      "numerator": 25,
+      "denominator": 25,
+      "notApplicable": 36,
+      "value": 1
+    },
+    "latencyMs": {
+      "p50": 3178,
+      "p95": 6268
+    },
+    "stageLatencyMs": {
+      "vector": {
+        "count": 61,
+        "p50": 380,
+        "p95": 683
+      },
+      "keyword": {
+        "count": 61,
+        "p50": 659,
+        "p95": 1643
+      },
+      "rerank": {
+        "count": 61,
+        "p50": 9,
+        "p95": 19
+      },
+      "fusion": {
+        "count": 61,
+        "p50": 9,
+        "p95": 20
+      }
+    }
+  },
+  "byKind": {
+    "statute": {
+      "count": 19,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 13,
+        "denominator": 19,
+        "notApplicable": 0,
+        "value": 0.6842105263157895
+      },
+      "evidenceCoverage": {
+        "numerator": 13,
+        "denominator": 19,
+        "notApplicable": 0,
+        "value": 0.6842105263157895
+      },
+      "supplementalHitRate": {
+        "numerator": 2,
+        "denominator": 3,
+        "notApplicable": 16,
+        "value": 0.6666666666666666
+      },
+      "articleHitRate": {
+        "numerator": 13,
+        "denominator": 19,
+        "notApplicable": 0,
+        "value": 0.6842105263157895
+      },
+      "sourcePrecision": {
+        "numerator": 18,
+        "denominator": 65,
+        "notApplicable": 0,
+        "value": 0.27692307692307694
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 19,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 19,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 19,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 3853,
+        "p95": 11680
+      },
+      "stageLatencyMs": {
+        "vector": {
+          "count": 19,
+          "p50": 414,
+          "p95": 825
+        },
+        "keyword": {
+          "count": 19,
+          "p50": 794,
+          "p95": 2177
+        },
+        "rerank": {
+          "count": 19,
+          "p50": 9,
+          "p95": 18
+        },
+        "fusion": {
+          "count": 19,
+          "p50": 9,
+          "p95": 37
+        }
+      }
+    },
+    "case": {
+      "count": 7,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 7,
+        "denominator": 7,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "evidenceCoverage": {
+        "numerator": 7,
+        "denominator": 7,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "supplementalHitRate": {
+        "numerator": 1,
+        "denominator": 1,
+        "notApplicable": 6,
+        "value": 1
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 7,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 8,
+        "denominator": 35,
+        "notApplicable": 0,
+        "value": 0.22857142857142856
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 7,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 7,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 7,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 4316,
+        "p95": 6268
+      },
+      "stageLatencyMs": {
+        "vector": {
+          "count": 7,
+          "p50": 371,
+          "p95": 420
+        },
+        "keyword": {
+          "count": 7,
+          "p50": 841,
+          "p95": 2601
+        },
+        "rerank": {
+          "count": 7,
+          "p50": 9,
+          "p95": 12
+        },
+        "fusion": {
+          "count": 7,
+          "p50": 9,
+          "p95": 12
+        }
+      }
+    },
+    "contract": {
+      "count": 10,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 5,
+        "denominator": 10,
+        "notApplicable": 0,
+        "value": 0.5
+      },
+      "evidenceCoverage": {
+        "numerator": 5,
+        "denominator": 10,
+        "notApplicable": 0,
+        "value": 0.5
+      },
+      "supplementalHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 10,
+        "value": null
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 10,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 5,
+        "denominator": 25,
+        "notApplicable": 0,
+        "value": 0.2
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 10,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 10,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 10,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 3178,
+        "p95": 4021
+      },
+      "stageLatencyMs": {
+        "vector": {
+          "count": 10,
+          "p50": 359,
+          "p95": 550
+        },
+        "keyword": {
+          "count": 10,
+          "p50": 733,
+          "p95": 966
+        },
+        "rerank": {
+          "count": 10,
+          "p50": 11,
+          "p95": 13
+        },
+        "fusion": {
+          "count": 10,
+          "p50": 11,
+          "p95": 13
+        }
+      }
+    },
+    "no-answer": {
+      "count": 25,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 0,
+      "recallAtK": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 25,
+        "value": null
+      },
+      "evidenceCoverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 0,
+        "value": null
+      },
+      "supplementalHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 25,
+        "value": null
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 25,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 0,
+        "value": null
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 25,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 25,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 25,
+        "denominator": 25,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "latencyMs": {
+        "p50": 2921,
+        "p95": 4240
+      },
+      "stageLatencyMs": {
+        "keyword": {
+          "count": 25,
+          "p50": 420,
+          "p95": 1384
+        },
+        "vector": {
+          "count": 25,
+          "p50": 371,
+          "p95": 715
+        },
+        "rerank": {
+          "count": 25,
+          "p50": 9,
+          "p95": 21
+        },
+        "fusion": {
+          "count": 25,
+          "p50": 9,
+          "p95": 21
+        }
+      }
+    }
+  },
+  "evidenceVerifier": {
+    "attempted": 61,
+    "resolved": 57,
+    "indeterminate": 4,
+    "decisionCounts": {
+      "supported": 25,
+      "insufficient-evidence": 32,
+      "indeterminate": 4
+    },
+    "resolvedPositiveSupportRate": {
+      "numerator": 25,
+      "denominator": 32
+    },
+    "resolvedNoAnswerRejectionRate": {
+      "numerator": 25,
+      "denominator": 25
+    }
+  },
+  "cases": [
+    {
+      "id": "cc-509-full-performance",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 6004,
+      "stageMs": {
+        "vector": 683,
+        "keyword": 1643,
+        "rerank": 11,
+        "fusion": 37
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "indeterminate",
+        "reason": "invalid-model-response",
+        "requiredAspects": [],
+        "coveredAspects": [],
+        "missingAspects": [
+          "核验模型未返回有效结构化判断"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百零九条当事人应当按照约定全面履行自己的义务。当事人应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。当事人在履行合同过程中，应当避免浪费资源、污染环境和破坏生态。",
+          "similarity": 0.6922236680984546,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十八条出卖人应当履行向买受人交付标的物或者交付提取标的物的单证，并转移标的物所有权的义务。",
+          "similarity": 0.6099366909227794,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.655602214742104,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十三条买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的，出卖人不承担前条规定的义务。",
+          "similarity": 0.6160728931427045,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百四十六条法律对其他有偿合同有规定的，依照其规定；没有规定的，参照适用买卖合同的有关规定。",
+          "similarity": 0.6040219068527265,
+          "vectorRank": 6,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-510-unclear-terms",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 5495,
+      "stageMs": {
+        "vector": 340,
+        "keyword": 866,
+        "rerank": 8,
+        "fusion": 8
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接规定合同生效后，当事人就质量、价款或者报酬、履行地点等内容没有约定或约定不明确的，可以协议补充；不能达成补充协议的，按照合同相关条款或者交易习惯确定。该规则直接回答“首先如何处理”，并覆盖质量、价款、履行地点不明确的情形。",
+        "requiredAspects": [
+          "买卖合同",
+          "质量约定不明确",
+          "价款约定不明确",
+          "履行地点约定不明确",
+          "首先处理方式：协议补充",
+          "不能达成补充协议时按合同相关条款或交易习惯确定"
+        ],
+        "coveredAspects": [
+          "质量约定不明确",
+          "价款约定不明确",
+          "履行地点约定不明确",
+          "首先处理方式：协议补充",
+          "不能达成补充协议时按合同相关条款或交易习惯确定"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百一十条合同生效后，当事人就质量、价款或者报酬、履行地点等内容没有约定或者约定不明确的，可以协议补充；不能达成补充协议的，按照合同相关条款或者交易习惯确定。",
+          "similarity": 0.73126360550685,
+          "vectorRank": 2,
+          "keywordRank": 8
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百一十一条当事人就有关合同内容约定不明确，依据前条规定仍不能确定的，适用下列规定：",
+          "similarity": 0.7387298034107451,
+          "vectorRank": 1,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.6563086491183023,
+          "vectorRank": 6,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第二十条 以信息网络方式订立的买卖合同，通过信息网络交付标的的，以买受人住所地为合同履行地；通过其他方式交付标的的，收货地为合同履行地。合同对履行地有约定的，从其约定。",
+          "similarity": 0.6565342936834284,
+          "vectorRank": 5,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十六条当事人对标的物的质量要求没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适",
+          "similarity": 0.67116395659232,
+          "vectorRank": 4,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-563-termination",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3000,
+      "stageMs": {
+        "vector": 388,
+        "keyword": 895,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1《民法典》第五百六十三条第三项直接规定：当事人一方迟延履行主要债务，经催告后在合理期限内仍未履行的，当事人可以解除合同，完整覆盖问题所问的构成要件及可主张解除合同的法律后果。",
+        "requiredAspects": [
+          "一方迟延履行主要债务",
+          "经催告",
+          "在合理期限内仍未履行",
+          "另一方可以主张的法律后果或权利"
+        ],
+        "coveredAspects": [
+          "一方迟延履行主要债务",
+          "经催告",
+          "在合理期限内仍未履行",
+          "另一方可以主张解除合同"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第七章合同的权利义务终止 > 第五百六十三条有下列情形之一的，当事人可以解除合同：",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百二十八条当事人依据前条规定中止履行的，应当及时通知对方。对方提供适当担保的，应当恢复履行。中止履行后，对方在合理期限内未恢复履行能力且未提供适当担保的，视为以自己的行为表明不履行主要债务，中止履行的一方可以解除合同并可以请求对方承担违约责任。",
+          "similarity": 0.688073359498186,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百三十四条分期付款的买受人未支付到期价款的数额达到全部价款的五分之一，经催告后在合理期限内仍未支付到期价款的，出卖人可以请求买受人支付全部价款或者解除合同。出卖人解除合同的，可以向买受人请求支付该标的物的使用费。",
+          "similarity": 0.6687288682895236,
+          "vectorRank": 10,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "四、合同的履行 > 第二十七条 债务人或者第三人与债权人在债务履行期限届满后达成以物抵债协议，不存在影响合同效力情形的，人民法院应当认定该协议自当事人意思表示一致时生效。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百一十五条标的有多项而债务人只需履行其中一项的，债务人享有选择权；但是，法律另有规定、当事人另有约定或者另有交易习惯的除外。享有选择权的当事人在约定期限内或者履行期限届满未作选择，经催告后在合理期限内仍未选择的，选择权转移至对方。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 8
+        }
+      ]
+    },
+    {
+      "id": "cc-577-breach-liability",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3853,
+      "stageMs": {
+        "vector": 379,
+        "keyword": 2177,
+        "rerank": 8,
+        "fusion": 8
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接规定：当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任，覆盖违约情形及责任类型；候选2、3进一步补充赔偿损失规则。",
+        "requiredAspects": [
+          "合同一方不履行合同义务或履行合同义务不符合约定",
+          "应当承担的违约责任类型或内容"
+        ],
+        "coveredAspects": [
+          "合同一方不履行合同义务或履行合同义务不符合约定",
+          "应当承担的违约责任类型或内容"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百七十七条当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。",
+          "similarity": 0.7712391018867493,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十三条当事人一方不履行合同义务或者履行合同义务不符合约定的，在履行义务或者采取补救措施后，对方还有其他损失的，应当赔偿损失。",
+          "similarity": 0.7164042592048645,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十四条当事人一方不履行合同义务或者履行合同义务不符合约定，造成对方损失的，损失赔偿额应当相当于因违约所造成的损失，包括合同履行后可以获得的利益；但是，不得超过违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失。",
+          "similarity": 0.7004563212394714,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百二十三条当事人约定由第三人向债权人履行债务，第三人不履行债务或者履行债务不符合约定的，债务人应当向债权人承担违约责任。",
+          "similarity": 0.6811836577872871,
+          "vectorRank": 7,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百七十八条当事人一方明确表示或者以自己的行为表明不履行合同义务的，对方可以在履行期限届满前请求其承担违约责任。",
+          "similarity": 0.7221339560191026,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-584-loss-compensation",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 10366,
+      "stageMs": {
+        "vector": 414,
+        "keyword": 577,
+        "rerank": 11,
+        "fusion": 11
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "indeterminate",
+        "reason": "verifier-unavailable",
+        "requiredAspects": [],
+        "coveredAspects": [],
+        "missingAspects": [
+          "核验服务不可用"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十四条当事人一方不履行合同义务或者履行合同义务不符合约定，造成对方损失的，损失赔偿额应当相当于因违约所造成的损失，包括合同履行后可以获得的利益；但是，不得超过违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失。",
+          "similarity": 0.7171692083578842,
+          "vectorRank": 1,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十三条 在认定民法典第五百八十四条规定的“违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失”时，人民法院应当根据当事人订立合同的目的，综合考虑合同主体、合同内容、交易类型、交易习惯、磋商过程等因素，按照与违约方处于相同或者类似情况的民事主体在订立合同时预见到或者应当预见到的损失予以确定。",
+          "similarity": 0.6786828445603171,
+          "vectorRank": 3,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "二、合同的订立 > 第八条 预约合同生效后，当事人一方不履行订立本约合同的义务，对方请求其赔偿因此造成的损失的，人民法院依法予以支持。",
+          "similarity": 0.6295071586232126,
+          "vectorRank": 10,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十五条 当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。",
+          "similarity": 0.6521974776144297,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百九十二条当事人都违反合同的，应当各自承担相应的责任。当事人一方违约造成对方损失，对方对损失的发生有过错的，可以减少相应的损失赔偿额。",
+          "similarity": 0.6470891815801726,
+          "vectorRank": 7,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-585-liquidated-damages",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 1,
+      "returnedCount": 5,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2794,
+      "stageMs": {
+        "vector": 471,
+        "keyword": 794,
+        "rerank": 8,
+        "fusion": 8
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1（民法典第五百八十五条）直接规定：约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。该段同时覆盖低于损失、过分高于损失及需根据当事人请求处理三个实质条件。",
+        "requiredAspects": [
+          "约定的违约金低于实际损失时法院可以如何处理",
+          "约定的违约金过分高于实际损失时法院可以如何处理",
+          "法院采取增加或减少违约金措施是否以当事人请求为前提"
+        ],
+        "coveredAspects": [
+          "约定的违约金低于实际损失时法院可以如何处理",
+          "约定的违约金过分高于实际损失时法院可以如何处理",
+          "法院采取增加或减少违约金措施是否以当事人请求为前提"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十五条当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。",
+          "similarity": 0.7324713905138619,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十五条 当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。",
+          "similarity": 0.7829809396828915,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十四条 当事人一方通过反诉或者抗辩的方式，请求调整违约金的，人民法院依法予以支持。",
+          "similarity": 0.7608738625830889,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十六条 当事人一方请求对方支付违约金，对方以合同不成立、无效、被撤销、确定不发生效力、不构成违约或者非违约方不存在损失等为由抗辩，未主张调整过高的违约金的，人民法院应当就若不支持该抗辩，当事人是否请求调整违约金进行释明。第一审人民法院认为抗辩成立且未予释明，第二审人民法院认为应当判决支付违约金的，可以直接释明，并根据当事人的请求，在当事人就是否应当调整违约金充分举证、质证、辩论后，依法判决适当减少违约金。",
+          "similarity": 0.6908399278426139,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十二条 非违约方在合同履行后可以获得的利益难以根据本解释第六十条、第六十一条的规定予以确定的，人民法院可以综合考虑违约方因违约获得的利益、违约方的过错程度、其他违约情节等因素，遵循公平原则和诚信原则确定。",
+          "similarity": 0.7039445705314715,
+          "vectorRank": 4,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-611-delivery-place",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 3,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 5134,
+      "stageMs": {
+        "vector": 328,
+        "keyword": 869,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1为《民法典》第六百零三条，直接规定买卖合同未约定交付地点或约定不明确且依第五百一十条仍不能确定时的交付规则，完整覆盖问题所需实质条件。候选2涉及风险负担，候选3涉及价款支付地点，均不单独支持交付地点规则。",
+        "requiredAspects": [
+          "买卖合同",
+          "没有约定交付地点或者约定不明确",
+          "依据第五百一十条仍不能确定",
+          "标的物需要运输的，出卖人交付给第一承运人以运交买受人",
+          "标的物不需要运输且订立合同时知道标的物在某一地点的，在该地点交付",
+          "标的物不需要运输且不知道标的物在某一地点的，在出卖人订立合同时的营业地交付"
+        ],
+        "coveredAspects": [
+          "买卖合同",
+          "没有约定交付地点或者约定不明确",
+          "依据第五百一十条仍不能确定",
+          "标的物需要运输的，出卖人交付给第一承运人以运交买受人",
+          "标的物不需要运输且订立合同时知道标的物在某一地点的，在该地点交付",
+          "标的物不需要运输且不知道标的物在某一地点的，在出卖人订立合同时的营业地交付"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零三条出卖人应当按照约定的地点交付标的物。当事人没有约定交付地点或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适用下列规定：",
+          "similarity": 0.8167625774882818,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零七条出卖人按照约定将标的物运送至买受人指定地点并交付给承运人后，标的物毁损、灭失的风险由买受人承担。当事人没有约定交付地点或者约定不明确，依据本法第六百零三条第二款第一项的规定标的物需要运输的，出卖人将标的物交付给第一承运人后，标的物毁损、灭失的风险由买受人承担。",
+          "similarity": 0.7300379598095517,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十七条买受人应当按照约定的地点支付价款。对支付地点没有约定或者约定不明确，依据本法第五百一十条的规",
+          "similarity": 0.737466194109152,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零二条当事人没有约定标的物的交付期限或者约定不明确的，适用本法第五百一十条、第五百一十一条第四项的规定。",
+          "similarity": 0.7666321257729946,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零八条出卖人按照约定或者依据本法第六百零三条第二款第二项的规定将标的物置于交付地点，买受人违反约定没有收取的，标的物毁损、灭失的风险自违反约定时起由买受人",
+          "similarity": 0.7304278498122974,
+          "vectorRank": 5,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "interpretation-65-reduce-liquidated-damages",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 1,
+      "returnedCount": 5,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3887,
+      "stageMs": {
+        "vector": 412,
+        "keyword": 1608,
+        "rerank": 13,
+        "fusion": 13
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接规定人民法院减少过高违约金时，应以民法典第584条损失为基础，兼顾合同主体、交易类型、履行情况、过错程度、履约背景等因素，并遵循公平和诚信原则，完整覆盖问题所问的考虑因素。",
+        "requiredAspects": [
+          "请求适当减少过分高于损失的违约金",
+          "以民法典第五百八十四条规定的损失为基础",
+          "考虑合同主体因素",
+          "考虑交易类型因素",
+          "考虑合同履行情况因素",
+          "考虑当事人过错程度因素",
+          "考虑履约背景因素",
+          "遵循公平原则和诚信原则进行衡量"
+        ],
+        "coveredAspects": [
+          "请求适当减少过分高于损失的违约金",
+          "以民法典第五百八十四条规定的损失为基础",
+          "考虑合同主体因素",
+          "考虑交易类型因素",
+          "考虑合同履行情况因素",
+          "考虑当事人过错程度因素",
+          "考虑履约背景因素",
+          "遵循公平原则和诚信原则进行衡量"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十五条 当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。",
+          "similarity": 0.7623631160420723,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十六条 当事人一方请求对方支付违约金，对方以合同不成立、无效、被撤销、确定不发生效力、不构成违约或者非违约方不存在损失等为由抗辩，未主张调整过高的违约金的，人民法院应当就若不支持该抗辩，当事人是否请求调整违约金进行释明。第一审人民法院认为抗辩成立且未予释明，第二审人民法院认为应当判决支付违约金的，可以直接释明，并根据当事人的请求，在当事人就是否应当调整违约金充分举证、质证、辩论后，依法判决适当减少违约金。",
+          "similarity": 0.7330313384262953,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十四条 当事人一方通过反诉或者抗辩的方式，请求调整违约金的，人民法院依法予以支持。",
+          "similarity": 0.7732745734780532,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十五条当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。",
+          "similarity": 0.6694765689501105,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十三条 在认定民法典第五百八十四条规定的“违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失”时，人民法院应当根据当事人订立合同的目的，综合考虑合同主体、合同内容、交易类型、交易习惯、磋商过程等因素，按照与违约方处于相同或者类似情况的民事主体在订立合同时预见到或者应当预见到的损失予以确定。",
+          "similarity": 0.6281084979869598,
+          "vectorRank": 6,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "case-guiyang-payment-place",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 1,
+      "returnedCount": 5,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4104,
+      "stageMs": {
+        "vector": 367,
+        "keyword": 593,
+        "rerank": 6,
+        "fusion": 6
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接涉及买受人拖欠货款、诉请支付货款及违约金，并认定争议标的为给付货币，接收货币一方所在地为合同履行地；候选3直接规定合同对履行地点没有约定或约定不明确时，争议标的为给付货币的，接收货币一方所在地为合同履行地。两者共同直接覆盖用户问题所需实质条件。",
+        "requiredAspects": [
+          "买受人拖欠货款情形",
+          "争议标的为给付货币义务",
+          "合同履行地的认定规则",
+          "通常适用无约定或约定不明确时的处理"
+        ],
+        "coveredAspects": [
+          "买受人拖欠货款情形",
+          "争议标的为给付货币义务",
+          "合同履行地的认定规则",
+          "通常适用无约定或约定不明确时的处理"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-guiyang-electric-v-guizhou-tech",
+          "sectionPath": "裁判理由",
+          "similarity": 0.6909367485529343,
+          "vectorRank": 9,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-guiyang-electric-v-guizhou-tech",
+          "sectionPath": "关键词",
+          "similarity": 0.7656929073976723,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第十八条 合同约定履行地点的，以约定的履行地点为合同履行地。",
+          "similarity": 0.7180965802784709,
+          "vectorRank": 7,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第二十条 以信息网络方式订立的买卖合同，通过信息网络交付标的的，以买受人住所地为合同履行地；通过其他方式交付标的的，收货地为合同履行地。合同对履行地有约定的，从其约定。",
+          "similarity": 0.7585911463011732,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-machinery-v-construction",
+          "sectionPath": "裁判要旨",
+          "similarity": 0.7319082457964684,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "case-chang-prevailing-party-venue",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4623,
+      "stageMs": {
+        "vector": 410,
+        "keyword": 1043,
+        "rerank": 4,
+        "fusion": 5
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接针对买卖合同纠纷中“由守约方所在地法院管辖”的约定，明确认定因守约方需经实体审理确定，立案阶段难以确定，故该约定不明确、无法据此确认管辖法院，应认定无效；候选3亦以相同约定说明无法确定守约方属约定不明。候选资料已直接覆盖全部实质条件。",
+        "requiredAspects": [
+          "买卖合同纠纷",
+          "管辖协议约定由守约方所在地法院管辖",
+          "判断该管辖约定是否明确",
+          "判断该管辖约定是否有效"
+        ],
+        "coveredAspects": [
+          "买卖合同纠纷",
+          "管辖协议约定由守约方所在地法院管辖",
+          "判断该管辖约定是否明确",
+          "判断该管辖约定是否有效"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-chang-v-hua",
+          "sectionPath": "裁判要旨",
+          "similarity": 0.8389166439548248,
+          "vectorRank": 1,
+          "keywordRank": 8
+        },
+        {
+          "sourceIdentifier": "case-machinery-v-construction",
+          "sectionPath": "裁判理由",
+          "similarity": 0.7474711910643981,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-chang-v-hua",
+          "sectionPath": "裁判理由",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "case-chang-v-hua",
+          "sectionPath": "",
+          "similarity": 0.8100639808101735,
+          "vectorRank": 2,
+          "keywordRank": 6
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第三十二条 管辖协议约定由一方当事人住所地人民法院管辖，协议签订后当事人住所地变更的，由签订管辖协议时的住所地人民法院管辖，但当事人另有约定的除外。",
+          "similarity": 0.7388187426680862,
+          "vectorRank": 9,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "guiding-17-disclosure-defect",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4411,
+      "stageMs": {
+        "vector": 336,
+        "keyword": 766,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1明确争议焦点为卖方是否事先履行告知义务，并认定降价优惠、赠送装饰及单方保存的验收单不足以证明已告知，隐瞒瑕疵构成欺诈；候选3进一步明确销售者不能证明已履行告知义务且得到消费者认可的，构成销售欺诈。候选资料直接覆盖车辆交付前维修、未充分告知、法院对告知义务的审查评价及法律定性等实质条件。",
+        "requiredAspects": [
+          "车辆在交付前经过维修",
+          "卖方未充分告知或不能证明已履行告知义务",
+          "法院审查并评价卖方的告知义务",
+          "法院对未告知行为的法律定性"
+        ],
+        "coveredAspects": [
+          "车辆在交付前经过维修",
+          "卖方未充分告知或不能证明已履行告知义务",
+          "法院审查并评价卖方的告知义务",
+          "法院对未告知行为的法律定性"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "guiding-case-17",
+          "sectionPath": "裁判理由",
+          "similarity": 0.6273776292800948,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "guiding-case-17",
+          "sectionPath": "基本案情",
+          "similarity": 0.6577128367934549,
+          "vectorRank": 1,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "guiding-case-17",
+          "sectionPath": "裁判要点",
+          "similarity": 0.6213880858323432,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十八条当事人约定减轻或者免除出卖人对标的物瑕疵承担的责任，因出卖人故意或者重大过失不告知买受人标的物瑕疵的，出卖人无权主张减轻或者免除责任。",
+          "similarity": 0.6081751947507475,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第五章机动车交通事故责任 > 第一千二百一十条当事人之间已经以买卖或者其他方式转让并交付机动车但是未办理登记，发生交通事故造成损害，属于该机动车一方责任的，由受让人承担赔偿责任。",
+          "similarity": 0.5713228242800946,
+          "vectorRank": 5,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "guiding-107-fundamental-breach",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3075,
+      "stageMs": {
+        "vector": 380,
+        "keyword": 713,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1为指导案例107号，明确涉及国际货物买卖合同，并围绕仅HGI指数一项质量指标不符合作出是否构成根本违约的分析，直接覆盖全部实质条件。",
+        "requiredAspects": [
+          "国际货物买卖",
+          "仅有一项质量指标不符合合同约定",
+          "分析该质量不符是否构成根本违约"
+        ],
+        "coveredAspects": [
+          "国际货物买卖",
+          "仅有一项质量指标不符合合同约定",
+          "分析该质量不符是否构成根本违约"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "guiding-case-107",
+          "sectionPath": "裁判理由",
+          "similarity": 0.7060351932613457,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十一条标的物毁损、灭失的风险由买受人承担的，不影响因出卖人履行义务不符合约定，买受人请求其承担违约责任的权利。",
+          "similarity": 0.6066531900556796,
+          "vectorRank": 8,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十七条出卖人交付的标的物不符合质量要求的，买受人可以依据本法第五百八十二条至第五百八十四条的规定请求承担违约责任。",
+          "similarity": 0.6371371556181589,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十一条当事人一方不履行债务或者履行债务不",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 5
+        },
+        {
+          "sourceIdentifier": "guiding-case-107",
+          "sectionPath": "裁判要点",
+          "similarity": 0.7248175032164935,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-inspection",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2296,
+      "stageMs": {
+        "vector": 397,
+        "keyword": 815,
+        "rerank": 13,
+        "fusion": 13
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1明确标注“第十条检验标准、方法、地点及期限”，直接覆盖问题所问的填写条款及四项内容。",
+        "requiredAspects": [
+          "工业品买卖合同模板中的具体条款位置",
+          "检验标准",
+          "检验方法",
+          "检验地点",
+          "检验期限"
+        ],
+        "coveredAspects": [
+          "工业品买卖合同模板中的具体条款位置",
+          "检验标准",
+          "检验方法",
+          "检验地点",
+          "检验期限"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十条检验标准、方法、地点及期限：[待填写]",
+          "similarity": 0.6373732469900409,
+          "vectorRank": 4,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.7423406532216851,
+          "vectorRank": 1,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.661314188476955,
+          "vectorRank": 3,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第八条交（提）货方式、地点：[待填写]",
+          "similarity": 0.5893012040436996,
+          "vectorRank": 10,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第一条标的、数量、价款及交（提）货时间标的牌号规格[待填写]交（提）货时间及数量生产厂家计量单位数量单价金额[待填写]名称商标型号[待填写][待填写][待填写][待填写][待填写]合计………………………………………………………………………………………………………………………………………………………………………………合计人民币金额（大写）：[待填写][待填写][待填写][待填写][待填写]（注：空格如不够用，可以另接。）",
+          "similarity": 0.6025441411190201,
+          "vectorRank": 8,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-dispute",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2851,
+      "stageMs": {
+        "vector": 351,
+        "keyword": 800,
+        "rerank": 3,
+        "fusion": 4
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1标题为工业品买卖合同GF-2000-0101，定位及正文明确第十六条为合同争议的解决方式，并列出提交仲裁委员会仲裁或依法向人民法院起诉，直接覆盖全部实质条件。",
+        "requiredAspects": [
+          "工业品买卖合同模板",
+          "争议解决方式",
+          "仲裁或向人民法院起诉",
+          "明确所在条款位置"
+        ],
+        "coveredAspects": [
+          "工业品买卖合同模板",
+          "争议解决方式",
+          "仲裁或向人民法院起诉",
+          "明确所在条款位置"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十六条合同争议的解决方式：本合同在履行过程中发生的争议，由双方当事人协商解决；也可由当地工商行政管理部门调解；协商或调解不成的，按下列第[待填写]种方式解决；",
+          "similarity": 0.690554183158529,
+          "vectorRank": 1,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.6701779764996765,
+          "vectorRank": 2,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第二十条 以信息网络方式订立的买卖合同，通过信息网络交付标的的，以买受人住所地为合同履行地；通过其他方式交付标的的，收货地为合同履行地。合同对履行地有约定的，从其约定。",
+          "similarity": 0.5707119703292847,
+          "vectorRank": 9,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.6040168528576957,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-company-a-v-company-b",
+          "sectionPath": "关键词",
+          "similarity": 0.5923265814781189,
+          "vectorRank": 5,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-presale-payment",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3012,
+      "stageMs": {
+        "vector": 411,
+        "keyword": 733,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料虽涉及共有产权保障住房预售合同及房价款支付金额/期限，但未载明购房款应解入哪个账户，也未说明支付方式在哪里约定，无法直接支持回答。",
+        "requiredAspects": [
+          "共有产权保障住房预售合同",
+          "购房款应解入的具体账户",
+          "支付方式在合同何处约定或如何约定"
+        ],
+        "coveredAspects": [
+          "共有产权保障住房预售合同"
+        ],
+        "missingAspects": [
+          "购房款应解入的具体账户",
+          "支付方式在合同何处约定或如何约定"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "二、共有产权保障住房申请人应当先与区住房保障实施机构签订共有产权保",
+          "similarity": 0.6858240400238109,
+          "vectorRank": 4,
+          "keywordRank": 6
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "3、乙方于[待填写]年月日前支付房价款人民币（大写）[待填写]元，（小写）[待填写]元整。",
+          "similarity": 0.6734813859285992,
+          "vectorRank": 6,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "七、在签署本合同的同时，共有产权保障住房的购房人、同住人应与房屋所",
+          "similarity": 0.6593133800607988,
+          "vectorRank": 8,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第七条乙方应将房价款解入预售款监管账户（监管机构：[待填写]、账户名称：[待填写]、账号：）。乙方的支付方式由甲、乙双方在本合同附件四中约定。甲方收到乙方房款时应开具相应票据。",
+          "similarity": 0.7259501435145859,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第四条乙方通过购买拥有该房屋的[待填写]%产权，买受人为多人的，买受人对其持有的产权份额共有方式为“共同共有”。乙方在取得不动产权证（小产证）满5年后，按照本市共有产权保障住房相关规定转让该房屋的，乙方获得转让总房价款的[待填写]%，其余[待填写]%按本市有关规定全额上缴同级财政。乙方未按照规定支付其余[待填写]%房价款的，应当承担相应的法律责任。其他未尽事项，以乙方与区住房保障实施机构另行签订的《上海市共有产权保障住房供后房屋使用管理协议》约定为准。",
+          "similarity": 0.6958186056451771,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-moon-mining",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3283,
+      "stageMs": {
+        "keyword": 244,
+        "vector": 371,
+        "rerank": 3,
+        "fusion": 3
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料分别涉及劳动合同法中的劳务派遣许可、共有产权保障住房预售许可及住宅交付使用许可，均未涉及月球采矿、外空资源开采或许可证申请条件，不能直接支持回答。",
+        "requiredAspects": [
+          "月球采矿许可证的申请条件",
+          "月球采矿活动或外空资源开采的许可制度",
+          "申请主体、程序、材料或审批标准等具体条件"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "月球采矿许可证的申请条件",
+          "月球采矿活动或外空资源开采的许可制度",
+          "申请主体、程序、材料或审批标准等具体条件"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第七章　法律责任 > 第八十条　用人单位直接涉及劳动者切身利益的规章制度违反法律、法规规定的，由劳动行政部门责令改正，给予警告；给劳动者造成损害的，应当承担赔偿责任。 > 第九十二条　违反本法规定，未经许可，擅自经营劳务派遣业务的，由劳动行政部门责令停止违法行为，没收违法所得，并处违法所得一倍以上五倍以下的罚款；没有违法所得的，可以处五万元以下的罚款。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第一条甲方取得[待填写]区[待填写]地块建设用地使用权，并依 法 进行了建 设 用地 使用 权登 记 ，取 得了 不 动产 权证 ，证 书 号为：[待填写]，土地用途为[待填写]。经批准，甲方在该地块上建造共有产权保障住房项目：[待填写]。该项目已取得编号为[待填写][待填写]的预售许可证。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第九条甲方于[待填写]年[待填写]月[待填写]日之前将该房屋交付给乙方。甲方如需提前交付该房屋的，甲、乙双方可另行协商约定。甲方向乙方交付该房屋应符合下列第[待填写]项条件：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 3
+        }
+      ]
+    },
+    {
+      "id": "cc-599-ownership-transfer",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3381,
+      "stageMs": {
+        "vector": 461,
+        "keyword": 487,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选3仅说明买卖合同是出卖人转移标的物所有权于买受人的合同，未说明何时转移；候选2仅涉及出卖人保留所有权及登记对抗规则；候选1虽有“所有权自[待填写]时起转移”的表述，但关键时点为空白，不能直接支持回答。故候选资料不足以覆盖“一般在何时转移”的实质条件。",
+        "requiredAspects": [
+          "买卖合同语境",
+          "标的物所有权的转移",
+          "一般情形下所有权转移的具体时点/规则"
+        ],
+        "coveredAspects": [
+          "买卖合同语境",
+          "标的物所有权的转移"
+        ],
+        "missingAspects": [
+          "一般情形下所有权转移的具体时点/规则"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第七条标的物所有权自[待填写]时起转移，但买受人未履行支付价款义务的，标的物属于[待填写]所有。",
+          "similarity": 0.7542798001420349,
+          "vectorRank": 1,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百四十一条当事人可以在买卖合同中约定买受人未履行支付价款或者其他义务的，标的物的所有权属于出卖人。出卖人对标的物保留的所有权，未经登记，不得对抗善意第三人。",
+          "similarity": 0.7230628728866577,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十五条买卖合同是出卖人转移标的物的所有权于买受人，买受人支付价款的合同。",
+          "similarity": 0.7028605937957764,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十八条出卖人应当履行向买受人交付标的物或者交付提取标的物的单证，并转移标的物所有权的义务。",
+          "similarity": 0.6656589508056641,
+          "vectorRank": 7,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十一、执行程序 > 第四百九十一条 拍卖成交或者依法定程序裁定以物抵债的，标的物所有权自拍卖成交裁定或者抵债裁定送达买受人或者接受抵债物的债权人时转移。",
+          "similarity": 0.7298126438204245,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-600-delivery-obligation",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 6493,
+      "stageMs": {
+        "vector": 352,
+        "keyword": 450,
+        "rerank": 8,
+        "fusion": 8
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "indeterminate",
+        "reason": "invalid-model-response",
+        "requiredAspects": [],
+        "coveredAspects": [],
+        "missingAspects": [
+          "核验模型未返回有效结构化判断"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零三条出卖人应当按照约定的地点交付标的物。当事人没有约定交付地点或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适用下列规定：",
+          "similarity": 0.772259731100751,
+          "vectorRank": 2,
+          "keywordRank": 8
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零一条出卖人应当按照约定的时间交付标的物。约定交付期限的，出卖人可以在该交付期限内的任何时间交付。",
+          "similarity": 0.7176051230916614,
+          "vectorRank": 5,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十八条出卖人应当履行向买受人交付标的物或者交付提取标的物的单证，并转移标的物所有权的义务。",
+          "similarity": 0.8030500177204687,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十五条出卖人应当按照约定的质量要求交付标的物。出卖人提供有关标的物质量说明的，交付的标的物应当符合该说明的质量要求。",
+          "similarity": 0.717613424970325,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十四条出卖人依照买受人的指示向第三人交付标的物，出卖人和买受人约定的检验标准与买受人和第三人约定的检验标准不一致的，以出卖人和买受人约定的检验标准为准。",
+          "similarity": 0.6848649415132311,
+          "vectorRank": 7,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-605-transport-risk",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4226,
+      "stageMs": {
+        "keyword": 452,
+        "vector": 825,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1《民法典》第六百零七条直接规定：当事人没有约定交付地点或者约定不明确，标的物需要运输的，出卖人将标的物交付给第一承运人后，标的物毁损、灭失的风险由买受人承担；并规定按约定运送至指定地点并交付给承运人后风险由买受人承担。该段直接覆盖用户问题所问的交付承运人时风险通常转移的规则。",
+        "requiredAspects": [
+          "买卖合同标的物需要运输",
+          "出卖人将标的物交付给承运人/第一承运人",
+          "标的物毁损、灭失的风险承担主体",
+          "风险转移时点：交付承运人后由买受人承担"
+        ],
+        "coveredAspects": [
+          "买卖合同标的物需要运输",
+          "出卖人将标的物交付给承运人/第一承运人",
+          "标的物毁损、灭失的风险承担主体",
+          "风险转移时点：交付承运人后由买受人承担"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零七条出卖人按照约定将标的物运送至买受人指定地点并交付给承运人后，标的物毁损、灭失的风险由买受人承担。当事人没有约定交付地点或者约定不明确，依据本法第六百零三条第二款第一项的规定标的物需要运输的，出卖人将标的物交付给第一承运人后，标的物毁损、灭失的风险由买受人承担。",
+          "similarity": 0.7556403875350952,
+          "vectorRank": 3,
+          "keywordRank": 8
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零三条出卖人应当按照约定的地点交付标的物。当事人没有约定交付地点或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适用下列规定：",
+          "similarity": 0.6632471479920845,
+          "vectorRank": 10,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零六条出卖人出卖交由承运人运输的在途标的物，除当事人另有约定外，毁损、灭失的风险自合同成立时起由买受人承担。",
+          "similarity": 0.7857581249331325,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零四条标的物毁损、灭失的风险，在标的物交付之前由出卖人承担，交付之后由买受人承担，但是法律另有规定或者当事人另有约定的除外。",
+          "similarity": 0.7722691527685274,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零八条出卖人按照约定或者依据本法第六百零三条第二款第二项的规定将标的物置于交付地点，买受人违反约定没有收取的，标的物毁损、灭失的风险自违反约定时起由买受人",
+          "similarity": 0.7055785235417782,
+          "vectorRank": 5,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-606-delivery-documents",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3627,
+      "stageMs": {
+        "vector": 493,
+        "keyword": 904,
+        "rerank": 8,
+        "fusion": 8
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "三份候选分别规定标的物交付地点、交付时间和质量要求，均未涉及出卖人按约定交付与标的物有关的单证和资料，也未说明其范围或类型，不能直接支持回答。",
+        "requiredAspects": [
+          "出卖人负有交付义务",
+          "交付依据为合同约定",
+          "交付对象为与标的物有关的单证和资料",
+          "需明确单证和资料的范围或具体类型"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "出卖人负有交付义务",
+          "交付依据为合同约定",
+          "交付对象为与标的物有关的单证和资料",
+          "需明确单证和资料的范围或具体类型"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零三条出卖人应当按照约定的地点交付标的物。当事人没有约定交付地点或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适用下列规定：",
+          "similarity": 0.7028541001249048,
+          "vectorRank": 6,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零一条出卖人应当按照约定的时间交付标的物。约定交付期限的，出卖人可以在该交付期限内的任何时间交付。",
+          "similarity": 0.6765233883133582,
+          "vectorRank": 8,
+          "keywordRank": 6
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十五条出卖人应当按照约定的质量要求交付标的物。出卖人提供有关标的物质量说明的，交付的标的物应当符合该说明的质量要求。",
+          "similarity": 0.7020929068950688,
+          "vectorRank": 7,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十三条买受人订立合同时知道或者应当知道第三人对买卖的标的物享有权利的，出卖人不承担前条规定的义务。",
+          "similarity": 0.6674433151649467,
+          "vectorRank": 10,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零九条出卖人按照约定未交付有关标的物的单证和资料的，不影响标的物毁损、灭失风险的转移。",
+          "similarity": 0.7988207222085634,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-615-quality-noncompliance",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3168,
+      "stageMs": {
+        "vector": 360,
+        "keyword": 1148,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1（民法典第六百一十七条）直接规定：出卖人交付的标的物不符合质量要求的，买受人可以依据本法第五百八十二条至第五百八十四条的规定请求承担违约责任，完整覆盖问题所问的责任主张规则。",
+        "requiredAspects": [
+          "出卖人交付的标的物不符合质量要求",
+          "买受人主张违约责任",
+          "可依据的具体法律规则（民法典第五百八十二条至第五百八十四条）"
+        ],
+        "coveredAspects": [
+          "出卖人交付的标的物不符合质量要求",
+          "买受人主张违约责任",
+          "可依据的具体法律规则（民法典第五百八十二条至第五百八十四条）"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十七条出卖人交付的标的物不符合质量要求的，买受人可以依据本法第五百八十二条至第五百八十四条的规定请求承担违约责任。",
+          "similarity": 0.7888620621644236,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十条因标的物不符合质量要求，致使不能实现合同目的的，买受人可以拒绝接受标的物或者解除合同。买受人拒绝接受标的物或者解除合同的，标的物毁损、灭失的风险由出卖人承担。",
+          "similarity": 0.7320882300164772,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十一条当事人约定检验期限的，买受人应当在检验期限内将标的物的数量或者质量不符合约定的情形通知出卖人。买受人怠于通知的，视为标的物的数量或者质量符合约定。当事人没有约定检验期限的，买受人应当在发现或者应当发现标的物的数量或者质量不符合约定的合理期限内通知出卖人。买受人在合理期限内未通知或者自收到标的物之日起二年内未通知出卖人的，视为标的物的数量或者质量符合约定；但是，对标的物有质量保证期的，适用质量保证期，不适用该二年的规定。",
+          "similarity": 0.704644722023293,
+          "vectorRank": 7,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十七条因出卖人未取得处分权致使标的物所有权不能转移的，买受人可以解除合同并请求出卖人承担违约责任。法律、行政法规禁止或者限制转让的标的物，依照其规定。",
+          "similarity": 0.6827755570411682,
+          "vectorRank": 10,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十一条标的物毁损、灭失的风险由买受人承担的，不影响因出卖人履行义务不符合约定，买受人请求其承担违约责任的权利。",
+          "similarity": 0.7395572882758766,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-621-inspection-notice",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4620,
+      "stageMs": {
+        "vector": 439,
+        "keyword": 695,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接援引民法典第六百二十一条，完整规定了买受人在发现数量或质量不符合约定时通知出卖人的期限、未通知的法律后果及例外，足以直接支持回答。",
+        "requiredAspects": [
+          "买受人发现标的物数量或质量不符合约定",
+          "应向出卖人发出通知",
+          "通知期限：有约定检验期限的按约定，无约定的在合理期限内通知",
+          "未通知的后果：视为数量或质量符合约定",
+          "质量保证期及出卖人知道或应当知道时的例外"
+        ],
+        "coveredAspects": [
+          "买受人发现标的物数量或质量不符合约定",
+          "应向出卖人发出通知",
+          "通知期限：有约定检验期限的按约定，无约定的在合理期限内通知",
+          "未通知的后果：视为数量或质量符合约定",
+          "质量保证期及出卖人知道或应当知道时的例外"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十一条当事人约定检验期限的，买受人应当在检验期限内将标的物的数量或者质量不符合约定的情形通知出卖人。买受人怠于通知的，视为标的物的数量或者质量符合约定。当事人没有约定检验期限的，买受人应当在发现或者应当发现标的物的数量或者质量不符合约定的合理期限内通知出卖人。买受人在合理期限内未通知或者自收到标的物之日起二年内未通知出卖人的，视为标的物的数量或者质量符合约定；但是，对标的物有质量保证期的，适用质量保证期，不适用该二年的规定。",
+          "similarity": 0.8180818449307602,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十一条标的物毁损、灭失的风险由买受人承担的，不影响因出卖人履行义务不符合约定，买受人请求其承担违约责任的权利。",
+          "similarity": 0.7189163183842996,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十七条出卖人交付的标的物不符合质量要求的，买受人可以依据本法第五百八十二条至第五百八十四条的规定请求承担违约责任。",
+          "similarity": 0.764187826860678,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十九条出卖人多交标的物的，买受人可以接收或者拒绝接收多交的部分。买受人接收多交部分的，按照约定的价格支付价款；买受人拒绝接收多交部分的，应当及时通知出卖人。",
+          "similarity": 0.6813829757431765,
+          "vectorRank": 10,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百三十二条标的物为数物，其中一物不符合约定的，买受人可以就该物解除。但是，该物与他物分离使标的物的价值显受损害的，买受人可以就数物解除合同。",
+          "similarity": 0.7021863105519238,
+          "vectorRank": 6,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-626-payment-time",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2469,
+      "stageMs": {
+        "vector": 392,
+        "keyword": 561,
+        "rerank": 8,
+        "fusion": 8
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接引用《民法典》第六百二十八条，明确覆盖支付价款时间没有约定或约定不明确时的确定规则：先依据第五百一十条仍不能确定，则买受人应当在收到标的物或者提取标的物单证的同时支付。",
+        "requiredAspects": [
+          "买受人支付价款",
+          "支付时间没有约定或约定不明确",
+          "依据第五百一十条仍不能确定",
+          "买受人应当在收到标的物或者提取标的物单证的同时支付"
+        ],
+        "coveredAspects": [
+          "买受人支付价款",
+          "支付时间没有约定或约定不明确",
+          "依据第五百一十条仍不能确定",
+          "买受人应当在收到标的物或者提取标的物单证的同时支付"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十八条买受人应当按照约定的时间支付价款。对支付时间没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，买受人应当在收到标的物或者提取标的物单证的同时支付。",
+          "similarity": 0.7883482449262414,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十六条买受人应当按照约定的数额和支付方式支付价款。对价款的数额和支付方式没有约定或者约定不明确的，适用本法第五百一十条、第五百一十一条第二项和第五项的规定。",
+          "similarity": 0.6924056227449065,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十七条买受人应当按照约定的地点支付价款。对支付地点没有约定或者约定不明确，依据本法第五百一十条的规",
+          "similarity": 0.7207018351764114,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百三十四条分期付款的买受人未支付到期价款的数额达到全部价款的五分之一，经催告后在合理期限内仍未支付到期价款的，出卖人可以请求买受人支付全部价款或者解除合同。出卖人解除合同的，可以向买受人请求支付该标的物的使用费。",
+          "similarity": 0.6821088384325017,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十五条买卖合同是出卖人转移标的物的所有权于买受人，买受人支付价款的合同。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 3
+        }
+      ]
+    },
+    {
+      "id": "interpretation-26-invoice",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2766,
+      "stageMs": {
+        "vector": 357,
+        "keyword": 613,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接规定：一方未履行开具发票、提供证明文件等非主要债务时，对方请求解除合同人民法院不予支持，但致使不能实现合同目的或当事人另有约定的除外，完整覆盖问题所需实质条件。",
+        "requiredAspects": [
+          "一方未履行开具发票或提供证明文件等非主要债务",
+          "对方因此请求解除合同",
+          "法院对解除请求是否支持的一般规则",
+          "例外情形：不履行该债务致使不能实现合同目的",
+          "例外情形：当事人另有约定"
+        ],
+        "coveredAspects": [
+          "一方未履行开具发票或提供证明文件等非主要债务",
+          "对方因此请求解除合同",
+          "法院对解除请求是否支持的一般规则",
+          "例外情形：不履行该债务致使不能实现合同目的",
+          "例外情形：当事人另有约定"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "四、合同的履行 > 第二十六条 当事人一方未根据法律规定或者合同约定履行开具发票、提供证明文件等非主要债务，对方请求继续履行该债务并赔偿因怠于履行该债务造成的损失的，人民法院依法予以支持；对方请求解除合同的，人民法院不予支持，但是不履行该债务致使不能实现合同目的或者当事人另有约定的除外。",
+          "similarity": 0.7804151976851107,
+          "vectorRank": 1,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "七、合同的权利义务终止 > 第五十二条 当事人就解除合同协商一致时未对合同解除后的违约责任、结算和清理等问题作出处理，一方主张合同已经解除的，人民法院应予支持。但是，当事人另有约定的除外。",
+          "similarity": 0.6007843733769079,
+          "vectorRank": 6,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十一条 在以持续履行的债务为内容的定期合同中，一方不履行支付价款、租金等金钱债务，对方请求解除合同，人民法院经审理认为合同应当依法解除的，可以根据当事人的主张，参考合同主体、交易类型、市场价格变化、剩余履行期限等因素确定非违约方寻找替代交易的合理期限，并按照该期限对应的价款、租金等扣除非违约方应当支付的相应履约成本确定合同履行后可以获得的利益。",
+          "similarity": 0.6103042627106383,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "有下列情形之一的，除当事人一方另有意思表示外，人民法院可以认定合同解除： > 第五十四条 当事人一方未通知对方，直接以提起诉讼的方式主张解除合同，撤诉后再次起诉主张解除合同，人民法院经审理支持该主张的，合同自再次起诉的起诉状副本送达对方时解除。但是，当事人一方撤诉后又通知对方解除合同且该通知已经到达对方的除外。",
+          "similarity": 0.6066671629748245,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第七章合同的权利义务终止 > 第五百六十三条有下列情形之一的，当事人可以解除合同：",
+          "similarity": 0.6310615663954973,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "interpretation-52-termination-aftermath",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3188,
+      "stageMs": {
+        "vector": 439,
+        "keyword": 895,
+        "rerank": 18,
+        "fusion": 18
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1第五十二条直接规定：当事人就解除合同协商一致时未对解除后的违约责任、结算和清理等问题作出处理，一方主张合同已经解除的，人民法院应予支持，但当事人另有约定的除外，完整覆盖问题所问情形及结论。",
+        "requiredAspects": [
+          "双方就解除合同协商一致",
+          "未对合同解除后的违约责任作出处理",
+          "未对合同解除后的结算和清理等问题作出处理",
+          "一方主张合同已经解除",
+          "需判断人民法院是否支持合同已经解除",
+          "是否存在当事人另有约定的例外"
+        ],
+        "coveredAspects": [
+          "双方就解除合同协商一致",
+          "未对合同解除后的违约责任作出处理",
+          "未对合同解除后的结算和清理等问题作出处理",
+          "一方主张合同已经解除",
+          "需判断人民法院是否支持合同已经解除",
+          "是否存在当事人另有约定的例外"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "七、合同的权利义务终止 > 第五十二条 当事人就解除合同协商一致时未对合同解除后的违约责任、结算和清理等问题作出处理，一方主张合同已经解除的，人民法院应予支持。但是，当事人另有约定的除外。",
+          "similarity": 0.8279468519719346,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二十三章委托合同 > 第九百三十三条委托人或者受托人可以随时解除委托合同。因解除合同造成对方损失的，除不可归责于该当事人的事由外，无偿委托合同的解除方应当赔偿因解除时间不当造成的直接损失，有偿委托合同的解除方应当赔偿对方的直接损失和合同履行后可以获得的利益。",
+          "similarity": 0.5666161775588989,
+          "vectorRank": 10,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十一条 在以持续履行的债务为内容的定期合同中，一方不履行支付价款、租金等金钱债务，对方请求解除合同，人民法院经审理认为合同应当依法解除的，可以根据当事人的主张，参考合同主体、交易类型、市场价格变化、剩余履行期限等因素确定非违约方寻找替代交易的合理期限，并按照该期限对应的价款、租金等扣除非违约方应当支付的相应履约成本确定合同履行后可以获得的利益。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 5
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十三条 在认定民法典第五百八十四条规定的“违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失”时，人民法院应当根据当事人订立合同的目的，综合考虑合同主体、合同内容、交易类型、交易习惯、磋商过程等因素，按照与违约方处于相同或者类似情况的民事主体在订立合同时预见到或者应当预见到的损失予以确定。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第五十九条 当事人一方依据民法典第五百八十条第二款的规定请求终止合同权利义务关系的，人民法院一般应当以起诉状副本送达对方的时间作为合同权利义务关系终止的时间。根据案件的具体情况，以其他时间作为合同权利义务关系终止的时间更加符合公平原则和诚信原则的，人民法院可以以该时间作为合同权利义务关系终止的时间，但是应当在裁判文书中充分说明理由。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 3
+        }
+      ]
+    },
+    {
+      "id": "case-company-a-venue-assignment",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 6268,
+      "stageMs": {
+        "vector": 420,
+        "keyword": 2601,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选3直接援引《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》第三十三条，明确合同转让时管辖协议对合同受让人有效，并完整列明两项例外；候选1亦在裁判理由中引用并适用该规则。候选资料足以直接支持回答。",
+        "requiredAspects": [
+          "合同权利义务发生转让",
+          "原合同中存在管辖协议",
+          "管辖协议对合同受让人是否有效",
+          "例外情形：转让时受让人不知道有管辖协议",
+          "例外情形：转让协议另有约定且原合同相对人同意"
+        ],
+        "coveredAspects": [
+          "合同权利义务发生转让",
+          "原合同中存在管辖协议",
+          "管辖协议对合同受让人是否有效",
+          "例外情形：转让时受让人不知道有管辖协议",
+          "例外情形：转让协议另有约定且原合同相对人同意"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-company-a-v-company-b",
+          "sectionPath": "裁判理由",
+          "similarity": 0.6541186548683634,
+          "vectorRank": 8,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第三十二条 管辖协议约定由一方当事人住所地人民法院管辖，协议签订后当事人住所地变更的，由签订管辖协议时的住所地人民法院管辖，但当事人另有约定的除外。",
+          "similarity": 0.7061649842010409,
+          "vectorRank": 3,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第三十三条 合同转让的，合同的管辖协议对合同受让人有效，但转让时受让人不知道有管辖协议，或者转让协议另有约定且原合同相对人同意的除外。",
+          "similarity": 0.8907641307658187,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-company-a-v-company-b",
+          "sectionPath": "基本案情",
+          "similarity": 0.6955230080370645,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-chang-v-hua",
+          "sectionPath": "裁判要旨",
+          "similarity": 0.6771587546406348,
+          "vectorRank": 5,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "case-shanghai-property-exclusive-venue",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3074,
+      "stageMs": {
+        "vector": 362,
+        "keyword": 841,
+        "rerank": 8,
+        "fusion": 8
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1裁判理由明确针对《上海市共有产权保障住房预售合同》，认定其属于政策性房屋买卖合同，相关纠纷应按不动产纠纷确定管辖，由不动产所在地人民法院管辖；候选2亦明确共有产权保障住房买卖合同纠纷由不动产所在地法院专属管辖。候选资料直接覆盖全部实质条件。",
+        "requiredAspects": [
+          "合同类型为共有产权保障住房预售合同",
+          "该纠纷属于政策性房屋买卖合同纠纷",
+          "应按不动产纠纷确定管辖",
+          "由不动产所在地（房屋所在地）法院管辖"
+        ],
+        "coveredAspects": [
+          "合同类型为共有产权保障住房预售合同",
+          "该纠纷属于政策性房屋买卖合同纠纷",
+          "应按不动产纠纷确定管辖",
+          "由不动产所在地（房屋所在地）法院管辖"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-shanghai-property-v-chen",
+          "sectionPath": "裁判理由",
+          "similarity": 0.7982438802719116,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-shanghai-property-v-chen",
+          "sectionPath": "裁判要旨",
+          "similarity": 0.7624112650857902,
+          "vectorRank": 3,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "case-shanghai-property-v-chen",
+          "sectionPath": "",
+          "similarity": 0.7802445495566045,
+          "vectorRank": 2,
+          "keywordRank": 8
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第二十八条 民事诉讼法第三十四条第一项规定的不动产纠纷是指因不动产的权利确认、分割、相邻关系等引起的物权纠纷。",
+          "similarity": 0.6725863218307495,
+          "vectorRank": 6,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "case-shanghai-property-v-chen",
+          "sectionPath": "基本案情",
+          "similarity": 0.687210341906856,
+          "vectorRank": 4,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "guiding-2-settlement-execution",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4316,
+      "stageMs": {
+        "vector": 371,
+        "keyword": 1052,
+        "rerank": 12,
+        "fusion": 12
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1的裁判要点直接覆盖全部实质条件，明确在二审期间达成和解协议、法院准许撤回上诉且和解协议未经法院制作调解书的情况下，一方不履行和解协议，另一方申请执行一审判决的，人民法院应予支持。",
+        "requiredAspects": [
+          "民事案件二审期间双方当事人达成和解协议",
+          "人民法院准许撤回上诉",
+          "和解协议未经人民法院依法制作调解书，属于诉讼外协议",
+          "一方当事人不履行和解协议",
+          "另一方当事人申请执行一审判决",
+          "人民法院是否支持该申请"
+        ],
+        "coveredAspects": [
+          "民事案件二审期间双方当事人达成和解协议",
+          "人民法院准许撤回上诉",
+          "和解协议未经人民法院依法制作调解书，属于诉讼外协议",
+          "一方当事人不履行和解协议",
+          "另一方当事人申请执行一审判决",
+          "人民法院是否支持该申请"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "guiding-case-2",
+          "sectionPath": "裁判要点",
+          "similarity": 0.8329088687896729,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "guiding-case-2",
+          "sectionPath": "关键词",
+          "similarity": 0.8389695690834068,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十一、执行程序 > 第四百六十五条 一方当事人不履行或者不完全履行在执行中双方自愿达成的和解协议，对方当事人申请执行原生效法律文书的，人民法院应当恢复执行，但和解协议已履行的部分应当扣除。和解协议已经履行完毕的，人民法院不予恢复执行。",
+          "similarity": 0.6903562545776367,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "理： > 第十九章一般规定 > 第二百四十一条在执行中，双方当事人自行和解达成协议的，执行员应当将协议内容记入笔录，由双方当事人签名或者盖",
+          "similarity": 0.6307268738746643,
+          "vectorRank": 10,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "理： > 第十五章特别程序 > 第七节确认调解协议案件 > 第二百零六条人民法院受理申请后，经审查，符合法律规定的，裁定调解协议有效，一方当事人拒绝履行或者未全部履行的，对方当事人可以向人民法院申请执行；不符合法律规定的，裁定驳回申请，当事人可以通过调解方式变更原调解协议或者达成新的调解协议，也可以向人民法院提起诉讼。",
+          "similarity": 0.6528788415861831,
+          "vectorRank": 4,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-packaging",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3256,
+      "stageMs": {
+        "vector": 328,
+        "keyword": 696,
+        "rerank": 13,
+        "fusion": 13
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1标题为工业品买卖合同模板，并明确显示“第四条包装标准、包装物的供应与回收：[待填写]”，直接覆盖包装标准、包装物回收约定及填写位置。",
+        "requiredAspects": [
+          "工业品买卖合同模板",
+          "包装标准",
+          "包装物回收约定",
+          "填写位置"
+        ],
+        "coveredAspects": [
+          "工业品买卖合同模板",
+          "包装标准",
+          "包装物回收约定",
+          "填写位置"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第四条包装标准、包装物的供应与回收：[待填写]",
+          "similarity": 0.6823413400068404,
+          "vectorRank": 2,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.7051063004199458,
+          "vectorRank": 1,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.6613876415953256,
+          "vectorRank": 3,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第一条标的、数量、价款及交（提）货时间标的牌号规格[待填写]交（提）货时间及数量生产厂家计量单位数量单价金额[待填写]名称商标型号[待填写][待填写][待填写][待填写][待填写]合计………………………………………………………………………………………………………………………………………………………………………………合计人民币金额（大写）：[待填写][待填写][待填写][待填写][待填写]（注：空格如不够用，可以另接。）",
+          "similarity": 0.6054907802039861,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第八条交（提）货方式、地点：[待填写]",
+          "similarity": 0.5665466785430908,
+          "vectorRank": 9,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-ownership",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3248,
+      "stageMs": {
+        "vector": 349,
+        "keyword": 731,
+        "rerank": 11,
+        "fusion": 11
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1标题为工业品买卖合同GF-2000-0101，并直接载明第七条“标的物所有权自[待填写]时起转移”，明确显示所有权转移时间应在第七条该[待填写]处填写，足以直接回答问题。",
+        "requiredAspects": [
+          "工业品买卖合同模板（GF-2000-0101）",
+          "标的物所有权转移时间条款",
+          "模板中填写转移时间的具体位置"
+        ],
+        "coveredAspects": [
+          "工业品买卖合同模板（GF-2000-0101）",
+          "标的物所有权转移时间条款",
+          "模板中填写转移时间的具体位置"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第七条标的物所有权自[待填写]时起转移，但买受人未履行支付价款义务的，标的物属于[待填写]所有。",
+          "similarity": 0.6884345842055359,
+          "vectorRank": 2,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.7205442453079516,
+          "vectorRank": 1,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第一条标的、数量、价款及交（提）货时间标的牌号规格[待填写]交（提）货时间及数量生产厂家计量单位数量单价金额[待填写]名称商标型号[待填写][待填写][待填写][待填写][待填写]合计………………………………………………………………………………………………………………………………………………………………………………合计人民币金额（大写）：[待填写][待填写][待填写][待填写][待填写]（注：空格如不够用，可以另接。）",
+          "similarity": 0.6766530485931693,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十八条出卖人应当履行向买受人交付标的物或者交付提取标的物的单证，并转移标的物所有权的义务。",
+          "similarity": 0.6029357077441052,
+          "vectorRank": 7,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百四十一条当事人可以在买卖合同中约定买受人未履行支付价款或者其他义务的，标的物的所有权属于出卖人。出卖人对标的物保留的所有权，未经登记，不得对抗善意第三人。",
+          "similarity": 0.613451279011446,
+          "vectorRank": 6,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-settlement",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3435,
+      "stageMs": {
+        "vector": 550,
+        "keyword": 966,
+        "rerank": 6,
+        "fusion": 6
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选1仅显示示范文本标题及合同首部，未涉及结算条款；候选2仅引用《民法典》第596条说明买卖合同一般包括结算方式，但未说明工业品买卖合同模板中的填写位置，也未涉及结算时间和地点；候选3仅指向交（提）货方式、地点，属于交付条款而非结算条款。因此没有候选资料直接覆盖在模板中填写结算方式、时间和地点的位置。",
+        "requiredAspects": [
+          "工业品买卖合同模板",
+          "结算方式的填写位置",
+          "结算时间的填写位置",
+          "结算地点的填写位置"
+        ],
+        "coveredAspects": [
+          "工业品买卖合同模板"
+        ],
+        "missingAspects": [
+          "结算方式的填写位置",
+          "结算时间的填写位置",
+          "结算地点的填写位置"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.7179059859970194,
+          "vectorRank": 1,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.6809242000123683,
+          "vectorRank": 2,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第八条交（提）货方式、地点：[待填写]",
+          "similarity": 0.6128886890013858,
+          "vectorRank": 5,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十二条结算方式、时间及地点：[待填写]",
+          "similarity": 0.6573745787627119,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第一条标的、数量、价款及交（提）货时间标的牌号规格[待填写]交（提）货时间及数量生产厂家计量单位数量单价金额[待填写]名称商标型号[待填写][待填写][待填写][待填写][待填写]合计………………………………………………………………………………………………………………………………………………………………………………合计人民币金额（大写）：[待填写][待填写][待填写][待填写][待填写]（注：空格如不够用，可以另接。）",
+          "similarity": 0.621721837181127,
+          "vectorRank": 4,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-guarantee",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3046,
+      "stageMs": {
+        "vector": 359,
+        "keyword": 474,
+        "rerank": 13,
+        "fusion": 13
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1明确标注为“工业品买卖合同 GF-2000-0101”，并定位在“第十三条担保方式（也可另立担保合同）：[待填写]”，直接覆盖模板、担保方式及填写位置三个实质条件。",
+        "requiredAspects": [
+          "工业品买卖合同模板",
+          "担保方式",
+          "填写位置/具体条款"
+        ],
+        "coveredAspects": [
+          "工业品买卖合同模板",
+          "担保方式",
+          "填写位置/具体条款"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十三条担保方式（也可另立担保合同）：[待填写]",
+          "similarity": 0.7177683115005493,
+          "vectorRank": 1,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.6737927600021827,
+          "vectorRank": 2,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.6062115557445993,
+          "vectorRank": 4,
+          "keywordRank": 8
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十六条合同争议的解决方式：本合同在履行过程中发生的争议，由双方当事人协商解决；也可由当地工商行政管理部门调解；协商或调解不成的，按下列第[待填写]种方式解决；",
+          "similarity": 0.5988936185177348,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第八条交（提）货方式、地点：[待填写]",
+          "similarity": 0.5853233337402344,
+          "vectorRank": 9,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-presale-late-payment",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3178,
+      "stageMs": {
+        "vector": 392,
+        "keyword": 808,
+        "rerank": 12,
+        "fusion": 12
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料均来自共有产权保障住房预售合同，但候选1、2讨论解除后的通知与赔偿责任，候选3讨论甲方逾期交付的违约金及乙方解除权，均未直接涉及乙方逾期付款的违约金和解除条件，无法直接回答该问题。",
+        "requiredAspects": [
+          "共有产权保障住房预售合同",
+          "乙方逾期付款",
+          "乙方逾期付款违约金的约定位置/条款",
+          "乙方逾期付款解除条件的约定位置/条款"
+        ],
+        "coveredAspects": [
+          "共有产权保障住房预售合同"
+        ],
+        "missingAspects": [
+          "乙方逾期付款",
+          "乙方逾期付款违约金的约定位置/条款",
+          "乙方逾期付款解除条件的约定位置/条款"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第二十四条甲方按约定解除本合同的，应当书面通知乙方及[待填写]区住房保障实施机构，乙方应当承担赔偿责任，赔偿金按总房价款的[待填写]％计算，甲方有权在乙方已支付的房价款中扣除乙方应支付的赔偿金金额后将剩余房款退还给乙方。",
+          "similarity": 0.7006553829107028,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第二十三条乙方按约定解除本合同的，应当书面通知甲方及[待填写]区住房保障实施机构。甲方应当在收到乙方书面通知的[待填写]日内将乙方已支付的房价款加同期银行存款利息全部退还乙方，并承担赔偿责任，赔偿金按乙方应支付总房价款的[待填写]％计算。本款及本合同其他条款所称的已支付的房价款包括乙方通过贷款方式支付的房价款。",
+          "similarity": 0.6909851616033827,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第十三条甲方逾期交付该房屋的，应向乙方支付违约金，违约金按总房价款的日万分之[待填写]计算，违约金自本合同第九条约定的最后交付期限次日起算至实际交付之日止。逾期超过[待填写]日（该日期不得少于60日），乙方有权解除本合同。",
+          "similarity": 0.6681929428462432,
+          "vectorRank": 9,
+          "keywordRank": 5
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "地役权合同一般包括下列条款： > 第十六章一般规定 > 第三百八十九条担保物权的担保范围包括主债权及其利息、违约金、损害赔偿金、保管担保财产和实现担保物权的费用。当事人另有约定的，按照其约定。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十三章保证合同 > 第二节保证责任 > 第六百九十一条保证的范围包括主债权及其利息、违约金、损害赔偿金和实现债权的费用。当事人另有约定的，按照其约定。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 3
+        }
+      ]
+    },
+    {
+      "id": "template-presale-delivery",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4021,
+      "stageMs": {
+        "vector": 363,
+        "keyword": 746,
+        "rerank": 13,
+        "fusion": 13
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料均为上海市共有产权保障住房预售合同的部分片段，涉及付款、选房确认文件及供后房屋使用管理协议，但未出现关于甲方最迟交房日期及交付条件的具体约定条款或条款位置，不能直接支持回答。",
+        "requiredAspects": [
+          "共有产权保障住房预售合同",
+          "甲方最迟交房日期的约定条款",
+          "交付条件的约定条款"
+        ],
+        "coveredAspects": [
+          "共有产权保障住房预售合同"
+        ],
+        "missingAspects": [
+          "甲方最迟交房日期的约定条款",
+          "交付条件的约定条款"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "3、乙方于[待填写]年月日前支付房价款人民币（大写）[待填写]元，（小写）[待填写]元整。",
+          "similarity": 0.6952686128180404,
+          "vectorRank": 3,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "二、共有产权保障住房申请人应当先与区住房保障实施机构签订共有产权保",
+          "similarity": 0.6781732450282522,
+          "vectorRank": 6,
+          "keywordRank": 6
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "七、在签署本合同的同时，共有产权保障住房的购房人、同住人应与房屋所",
+          "similarity": 0.6649168729782104,
+          "vectorRank": 7,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第二条根据乙方取得的共有产权保障住房选房确认文件（编号：[待填写]），甲方向乙方预售座落于[待填写]区[待填写]路[待填写]弄[待填写]号[待填写]室共有产权保障住房（以下简称该房屋），该房屋[待填写]%产权由[待填写]区住房保障实施机构持有。该房屋竣工后前述所列地址、幢号发生变化的，以有关管理部门批准文件为准。该房屋建筑结构为[待填写]，房屋类型为[待填写]，建筑物地上层数为[待填写]层，地下层数为[待填写]层，建筑层高为[待填写]米。（该房屋户型见本合同附件二，装修及设施设备标准见附件三。）",
+          "similarity": 0.6986854492834491,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "合同附件：",
+          "similarity": 0.7698478102684021,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-presale-handover-materials",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3825,
+      "stageMs": {
+        "vector": 333,
+        "keyword": 727,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选1仅载明“验收交付时，甲方应向乙方提交下列材料”，但未列出任何具体材料；候选2、3涉及选房确认文件及供后房屋使用管理协议，与验收交付材料无关。因此候选资料不足以直接回答甲方应提交哪些材料。",
+        "requiredAspects": [
+          "共有产权保障住房预售合同",
+          "验收交付时",
+          "甲方应提交材料",
+          "具体材料清单/材料项目"
+        ],
+        "coveredAspects": [
+          "共有产权保障住房预售合同",
+          "验收交付时",
+          "甲方应提交材料"
+        ],
+        "missingAspects": [
+          "具体材料清单/材料项目"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "验收交付时，甲方应向乙方提交下列材料：",
+          "similarity": 0.6922295047826571,
+          "vectorRank": 2,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "二、共有产权保障住房申请人应当先与区住房保障实施机构签订共有产权保",
+          "similarity": 0.6879137139397766,
+          "vectorRank": 3,
+          "keywordRank": 6
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "七、在签署本合同的同时，共有产权保障住房的购房人、同住人应与房屋所",
+          "similarity": 0.6303628748006549,
+          "vectorRank": 10,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "1、甲、乙双方签署房屋验收交付文件。",
+          "similarity": 0.6489988372028569,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "合同附件：",
+          "similarity": 0.7495868653797868,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-patent-invalidation",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 355,
+      "stageMs": {
+        "keyword": 316,
+        "vector": 354,
+        "rerank": 1,
+        "fusion": 1
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "no-candidates",
+        "requiredAspects": [],
+        "coveredAspects": [],
+        "missingAspects": [
+          "没有可核验的候选资料"
+        ]
+      },
+      "retrieved": []
+    },
+    {
+      "id": "no-answer-income-tax",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 342,
+      "stageMs": {
+        "vector": 188,
+        "keyword": 340,
+        "rerank": 2,
+        "fusion": 2
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "no-candidates",
+        "requiredAspects": [],
+        "coveredAspects": [],
+        "missingAspects": [
+          "没有可核验的候选资料"
+        ]
+      },
+      "retrieved": []
+    },
+    {
+      "id": "no-answer-medical-malpractice",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 1625,
+      "stageMs": {
+        "vector": 169,
+        "keyword": 225,
+        "rerank": 2,
+        "fusion": 2
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料仅涉及认定公民无民事行为能力、限制民事行为能力案件中的鉴定审查，属于不同法律领域和程序，未提及医疗事故鉴定，也未规定申请期限，不能直接支持回答。",
+        "requiredAspects": [
+          "医疗事故鉴定的申请期限",
+          "适用于医疗事故鉴定的法定程序或规定"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "医疗事故鉴定的申请期限",
+          "适用于医疗事故鉴定的法定程序或规定"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "理： > 第十五章特别程序 > 第五节认定公民无民事行为能力、限制民事行为能力案件 > 第一百九十九条人民法院受理申请后，必要时应当对被请求认定为无民事行为能力或者限制民事行为能力的公民进行鉴定。申请人已提供鉴定意见的，应当对鉴定意见进行审查。",
+          "similarity": 0.5549612045288086,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-trademark-renewal",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2056,
+      "stageMs": {
+        "keyword": 232,
+        "vector": 549,
+        "rerank": 4,
+        "fusion": 4
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料分别涉及民事诉讼期间、知识产权客体范围及执行中证照转移手续，均未提及商标续展或宽展期，也未给出宽展期时长，不能直接支持回答。",
+        "requiredAspects": [
+          "商标续展",
+          "宽展期",
+          "宽展期的具体时长"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "商标续展",
+          "宽展期",
+          "宽展期的具体时长"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "五、期间和送达 > 第一百二十七条 民事诉讼法第五十九条第三款、第二百一十二条以及本解释第三百七十二条、第三百八十二条、第三百九十九条、第四百二十条、第四百二十一条规定的六个月，民事诉讼法第二百三十条规定的一年，为不变期间，不适用诉讼时效中止、中断、延长的规定。",
+          "similarity": 0.5558406082059343,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第五章民事权利 > 第一百二十三条民事主体依法享有知识产权。知识产权是权利人依法就下列客体享有的专有的权利：",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十一、执行程序 > 第五百条 人民法院在执行中需要办理房产证、土地证、林权证、专利证书、商标证书、车船执照等有关财产权证照转移手续的，可以依照民事诉讼法第二百五十八条规定办理。",
+          "similarity": 0.6666667,
+          "vectorRank": null,
+          "keywordRank": 2
+        }
+      ]
+    },
+    {
+      "id": "no-answer-labor-probation",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 5,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2454,
+      "stageMs": {
+        "keyword": 468,
+        "vector": 530,
+        "rerank": 18,
+        "fusion": 18
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "supported",
+        "reason": "候选1直接引用《劳动合同法》第十九条，明确劳动合同期限三个月以上不满一年试用期不得超过一个月、一年以上不满三年不得超过二个月、三年以上固定期限和无固定期限不得超过六个月，足以回答试用期最长多久。",
+        "requiredAspects": [
+          "劳动合同试用期的法定上限",
+          "不同劳动合同期限对应的试用期上限，包括三年以上固定期限和无固定期限劳动合同不得超过六个月"
+        ],
+        "coveredAspects": [
+          "劳动合同试用期的法定上限",
+          "不同劳动合同期限对应的试用期上限，包括三年以上固定期限和无固定期限劳动合同不得超过六个月"
+        ],
+        "missingAspects": []
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "用人单位与劳动者协商一致，可以订立无固定期限劳动合同。有下列情形之一，劳动者提出或者同意续订、订立劳动合同的，除劳动者提出订立固定期限劳动合同外，应当订立无固定期限劳动合同： > （一）劳动者在该用人单位连续工作满十年的； > 第十九条　劳动合同期限三个月以上不满一年的，试用期不得超过一个月；劳动合同期限一年以上不满三年的，试用期不得超过二个月；三年以上固定期限和无固定期限的劳动合同，试用期不得超过六个月。",
+          "similarity": 0.8019589902721936,
+          "vectorRank": 1,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第二章　劳动合同的订立 > 第七条　用人单位自用工之日起即与劳动者建立劳动关系。用人单位应当建立职工名册备查。 > 第十三条　固定期限劳动合同，是指用人单位与劳动者约定合同终止时间的劳动合同。",
+          "similarity": 0.652140198839325,
+          "vectorRank": 4,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第七章　法律责任 > 第八十条　用人单位直接涉及劳动者切身利益的规章制度违反法律、法规规定的，由劳动行政部门责令改正，给予警告；给劳动者造成损害的，应当承担赔偿责任。 > 第八十三条　用人单位违反本法规定与劳动者约定试用期的，由劳动行政部门责令改正；违法约定的试用期已经履行的，由用人单位以劳动者试用期满月工资为标准，按已经履行的超过法定试用期的期间向劳动者支付赔偿金。",
+          "similarity": 0.6684404415548508,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "用人单位与劳动者协商一致，可以订立无固定期限劳动合同。有下列情形之一，劳动者提出或者同意续订、订立劳动合同的，除劳动者提出订立固定期限劳动合同外，应当订立无固定期限劳动合同： > （一）劳动者在该用人单位连续工作满十年的； > 第二十条　劳动者在试用期的工资不得低于本单位相同岗位最低档工资或者劳动合同约定工资的百分之八十，并不得低于用人单位所在地的最低工资标准。",
+          "similarity": 0.6299897366743821,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第五章　特别规定 > 第三节　非全日制用工 > 第七十条　非全日制用工双方当事人不得约定试用期。",
+          "similarity": 0.6976915417725779,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-labor-arbitration",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2941,
+      "stageMs": {
+        "keyword": 312,
+        "vector": 451,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选1、2仅规定劳动者或工会可以依法申请仲裁，未涉及仲裁时效期间及具体时长；候选3规定的是民事诉讼时效中断情形，虽提及申请仲裁，但并非劳动争议申请仲裁的时效期间规定，不能直接回答问题。",
+        "requiredAspects": [
+          "劳动争议",
+          "申请仲裁",
+          "时效期间的具体时长"
+        ],
+        "coveredAspects": [
+          "申请仲裁"
+        ],
+        "missingAspects": [
+          "劳动争议",
+          "时效期间的具体时长"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第六章　监督检查 > 第七十三条　国务院劳动行政部门负责全国劳动合同制度实施的监督管理。 > 第七十七条　劳动者合法权益受到侵害的，有权要求有关部门依法处理，或者依法申请仲裁、提起诉讼。",
+          "similarity": 0.5686388354682238,
+          "vectorRank": 3,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第五章　特别规定 > 第一节　集体合同 > 第五十六条　用人单位违反集体合同，侵犯职工劳动权益的，工会可以依法要求用人单位承担责任；因履行集体合同发生争议，经协商解决不成的，工会可以依法申请仲裁、提起诉讼。",
+          "similarity": 0.5569408671714983,
+          "vectorRank": 6,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第九章诉讼时效 > 第一百九十五条有下列情形之一的，诉讼时效中断，从中断、有关程序终结时起，诉讼时效期间重新计算：",
+          "similarity": 0.5674158930778543,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第九章诉讼时效 > 第一百八十八条向人民法院请求保护民事权利的诉讼时效期间为三年。法律另有规定的，依照其规定。诉讼时效期间自权利人知道或者应当知道权利受到损害以及义务人之日起计算。法律另有规定的，依照其规定。但是，自权利受到损害之日起超过二十年的，人民法院不予保护，有特殊情况的，人民法院可以根据权利人的申请决定延长。",
+          "similarity": 0.5925334692001385,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第九章诉讼时效 > 第一百九十八条法律对仲裁时效有规定的，依照其规定；没有规定的，适用诉讼时效的规定。",
+          "similarity": 0.6700742843813557,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-consumer-return",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 951,
+      "stageMs": {
+        "keyword": 352,
+        "vector": 945,
+        "rerank": 5,
+        "fusion": 5
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "no-candidates",
+        "requiredAspects": [],
+        "coveredAspects": [],
+        "missingAspects": [
+          "没有可核验的候选资料"
+        ]
+      },
+      "retrieved": []
+    },
+    {
+      "id": "no-answer-company-equity-transfer",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3678,
+      "stageMs": {
+        "vector": 307,
+        "keyword": 1369,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料仅涉及按份共有人转让共有份额的优先购买权及承租人优先购买权，未涉及有限责任公司股东转让股权及其他股东优先购买权的行使规则，法律领域、主体和程序均不同，不能直接支持回答。",
+        "requiredAspects": [
+          "有限责任公司股东转让股权",
+          "其他股东享有优先购买权",
+          "优先购买权的行使条件（如同等条件）",
+          "转让股东的通知义务",
+          "行使期限",
+          "多个其他股东主张优先购买权时的处理"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "有限责任公司股东转让股权",
+          "其他股东享有优先购买权",
+          "优先购买权的行使条件（如同等条件）",
+          "转让股东的通知义务",
+          "行使期限",
+          "多个其他股东主张优先购买权时的处理"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第八章共有 > 第三百零六条按份共有人转让其享有的共有的不动产或者动产份额的，应当将转让条件及时通知其他共有人。其他共有人应当在合理期限内行使优先购买权。两个以上其他共有人主张行使优先购买权的，协商确定各自的购买比例；协商不成的，按照转让时各自的共有份额比例行使优先购买权。",
+          "similarity": 0.7040168642997742,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第八章共有 > 第三百零五条按份共有人可以转让其享有的共有的不动产或者动产份额。其他共有人在同等条件下享有优先购买的权利。",
+          "similarity": 0.7048793435096741,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十四章租赁合同 > 第七百二十六条出租人出卖租赁房屋的，应当在出卖之前的合理期限内通知承租人，承租人享有以同等条件优先购买的权利；但是，房屋按份共有人行使优先购买权或者出租人将房屋出",
+          "similarity": 0.5863157161286057,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十四章租赁合同 > 第七百二十七条出租人委托拍卖人拍卖租赁房屋的，应当在拍卖五日前通知承租人。承租人未参加拍卖的，视为放弃优先购买权。",
+          "similarity": 0.5575247143223722,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十四章租赁合同 > 第七百二十八条出租人未通知承租人或者有其他妨害承租人行使优先购买权情形的，承租人可以请求出租人承担赔偿责任。但是，出租人与第三人订立的房屋买卖合同的效力不受影响。",
+          "similarity": 0.551297664642334,
+          "vectorRank": 8,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-bankruptcy-claim",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2057,
+      "stageMs": {
+        "vector": 341,
+        "keyword": 404,
+        "rerank": 6,
+        "fusion": 7
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料分别涉及执行程序中的破产案件移送/受理告知、执行变价所得清偿顺序，以及督促程序中债权人申请受理通知，均未直接规定企业破产案件债权申报期限，也未说明该期限由谁确定。",
+        "requiredAspects": [
+          "企业破产案件",
+          "债权申报期限",
+          "确定债权申报期限的主体"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "企业破产案件",
+          "债权申报期限",
+          "确定债权申报期限的主体"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十一、执行程序 > 第五百一十二条 被执行人住所地人民法院应当自收到执行案件相关材料之日起三十日内，将是否受理破产案件的裁定告知执行法院。不予受理的，应当将相关案件材料退回执行法院。",
+          "similarity": 0.5993336796363412,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十一、执行程序 > 第五百一十四条 当事人不同意移送破产或者被执行人住所地人民法院不受理破产案件的，执行法院就执行变价所得财产，在扣除执行费用及清偿优先受偿的债权后，对于普通债权，按照财产保全和执行中查封、扣押、冻结财产的先后顺序清偿。",
+          "similarity": 0.5703487736194605,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "理： > 第十七章督促程序 > 第二百二十六条债权人提出申请后，人民法院应当在五日内通知债权人是否受理。",
+          "similarity": 0.6265132800646602,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第五章合同的保全 > 第五百三十六条债权人的债权到期前，债务人的债权或者与该债权有关的从权利存在诉讼时效期间即将届满或者未及时申报破产债权等情形，影响债权人的债权实现的，债权人可以代位向债务人的相对人请求其向债务人履行、向破产管理人申报或者作出其他必要的行为。",
+          "similarity": 0.5905659374763353,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第四章　劳动合同的解除和终止 > 第三十六条　用人单位与劳动者协商一致，可以解除劳动合同。 > 第四十一条　有下列情形之一，需要裁减人员二十人以上或者裁减不足二十人但占企业职工总数百分之十以上的，用人单位提前三十日向工会或者全体职工说明情况，听取工会或者职工的意见后，裁减人员方案经向劳动行政部门报告，可以裁减人员：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 2
+        }
+      ]
+    },
+    {
+      "id": "no-answer-administrative-reconsideration",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2707,
+      "stageMs": {
+        "keyword": 346,
+        "vector": 361,
+        "rerank": 4,
+        "fusion": 4
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料分别涉及民事诉讼法中的罚款、拘留决定复议期限，承认和执行裁定的复议期限，以及劳务派遣行政许可条件；均未直接规定对行政处罚不服申请行政复议的期限，未覆盖问题实质条件。",
+        "requiredAspects": [
+          "对行政处罚不服",
+          "申请行政复议",
+          "申请行政复议的法定期限"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "对行政处罚不服",
+          "申请行政复议",
+          "申请行政复议的法定期限"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百八十五条 被罚款、拘留的人不服罚款、拘留决定申请复议的，应当自收到决定书之日起三日内提出。上级人民法院应当在收到复议申请后五日内作出决定，并将复议结果通知下级人民法院和当事人。",
+          "similarity": 0.6959395227396216,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "理： > 第二十七章司法协助 > 第三百零三条当事人对承认和执行或者不予承认和执行的裁定不服的，可以自裁定送达之日起十日内向上一级人民法院申请复议。",
+          "similarity": 0.5572145317324727,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第五章　特别规定 > 第二节　劳务派遣 > 第五十七条　经营劳务派遣业务应当具备下列条件：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第七章　法律责任 > 第八十条　用人单位直接涉及劳动者切身利益的规章制度违反法律、法规规定的，由劳动行政部门责令改正，给予警告；给劳动者造成损害的，应当承担赔偿责任。 > 第八十八条　用人单位有下列情形之一的，依法给予行政处罚；构成犯罪的，依法追究刑事责任；给劳动者造成损害的，应当承担赔偿责任：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 2
+        }
+      ]
+    },
+    {
+      "id": "no-answer-securities-insider",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2934,
+      "stageMs": {
+        "keyword": 373,
+        "vector": 423,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料均来自《中华人民共和国劳动合同法》，内容涉及劳动合同、劳动行政部门监督检查及用人单位规章制度责任，未涉及内幕交易行为，也未涉及证券法上的行政、刑事或民事责任，无法直接支持回答。",
+        "requiredAspects": [
+          "内幕交易",
+          "证券法律责任",
+          "行政责任",
+          "刑事责任",
+          "民事责任"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "内幕交易",
+          "证券法律责任",
+          "行政责任",
+          "刑事责任",
+          "民事责任"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第六章　监督检查 > 第七十三条　国务院劳动行政部门负责全国劳动合同制度实施的监督管理。 > 第七十九条　任何组织或者个人对违反本法的行为都有权举报，县级以上人民政府劳动行政部门应当及时核实、处理，并对举报有功人员给予奖励。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第七章　法律责任 > 第八十条　用人单位直接涉及劳动者切身利益的规章制度违反法律、法规规定的，由劳动行政部门责令改正，给予警告；给劳动者造成损害的，应当承担赔偿责任。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第七章　法律责任 > 第八十条　用人单位直接涉及劳动者切身利益的规章制度违反法律、法规规定的，由劳动行政部门责令改正，给予警告；给劳动者造成损害的，应当承担赔偿责任。 > 第八十一条　用人单位提供的劳动合同文本未载明本法规定的劳动合同必备条款或者用人单位未将劳动合同文本交付劳动者的，由劳动行政部门责令改正；给劳动者造成损害的，应当承担赔偿责任。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第七章　法律责任 > 第八十条　用人单位直接涉及劳动者切身利益的规章制度违反法律、法规规定的，由劳动行政部门责令改正，给予警告；给劳动者造成损害的，应当承担赔偿责任。 > 第八十二条　用人单位自用工之日起超过一个月不满一年未与劳动者订立书面劳动合同的，应当向劳动者每月支付二倍的工资。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 5
+        }
+      ]
+    },
+    {
+      "id": "no-answer-trademark-license",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4091,
+      "stageMs": {
+        "keyword": 490,
+        "vector": 529,
+        "rerank": 19,
+        "fusion": 19
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料仅涉及技术合同、技术许可合同及合同成立规则，未提及商标使用许可合同，也未说明商标许可是否需要向主管部门备案，无法直接支持回答。",
+        "requiredAspects": [
+          "商标使用许可合同",
+          "是否须向主管部门备案",
+          "备案主管部门或备案要求"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "商标使用许可合同",
+          "是否须向主管部门备案",
+          "备案主管部门或备案要求"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二十章技术合同 > 第三节技术转让合同和技术许可合同 > 第八百六十三条技术转让合同包括专利权转让、专利申请权转让、技术秘密转让等合同。技术许可合同包括专利实施许可、技术秘密使用许可等合同。技术转让合同和技术许可合同应当采用书面形式。",
+          "similarity": 0.5116103152880375,
+          "vectorRank": 6,
+          "keywordRank": 10
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二十章技术合同 > 第三节技术转让合同和技术许可合同 > 第八百六十二条技术转让合同是合法拥有技术的权利人，将现有特定的专利、专利申请、技术秘密的相关权利让与他人所订立的合同。技术许可合同是合法拥有技术的权利人，将现有特定的专利、技术秘密的相关权利许可他人实施、使用所订立的合同。技术转让合同和技术许可合同中关于提供实施技术的专用设备、原材料或者提供有关的技术咨询、技术服务的约定，属于合同的组成部分。",
+          "similarity": 0.5086636998054733,
+          "vectorRank": 9,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "二、合同的订立 > 第三条 当事人对合同是否成立存在争议，人民法院能够确定当事人姓名或者名称、标的和数量的，一般应当认定合同成立。但是，法律另有规定或者当事人另有约定的除外。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "三、合同的效力 > 第十六条 合同违反法律、行政法规的强制性规定，有下列情形之一，由行为人承担行政责任或者刑事责任能够实现强制性规定的立法目的的，人民法院可以依据民法典第一百五十三条第一款关于“该强制性规定不导致该民事法律行为无效的除外”的规定认定该合同不因违反强制性规定无效：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "三、合同的效力 > 第十七条 合同虽然不违反法律、行政法规的强制性规定，但是有下列情形之一，人民法院应当依据民法典第一百五十三条第二款的规定认定合同无效：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 3
+        }
+      ]
+    },
+    {
+      "id": "no-answer-patent-infringement",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3135,
+      "stageMs": {
+        "keyword": 362,
+        "vector": 411,
+        "rerank": 22,
+        "fusion": 22
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选1涉及侵害人身权益造成财产损失的赔偿，候选2仅涉及知识产权惩罚性赔偿，候选3涉及一般财产损失按市场价格计算；三者均未直接讨论专利侵权损害赔偿数额通常如何计算，未覆盖全部实质条件。",
+        "requiredAspects": [
+          "专利侵权情形",
+          "损害赔偿数额的计算",
+          "专利侵权损害赔偿通常计算方法或规则"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "专利侵权情形",
+          "损害赔偿数额的计算",
+          "专利侵权损害赔偿通常计算方法或规则"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二章损害赔偿 > 第一千一百八十二条侵害他人人身权益造成财产损失的，按照被侵权人因此受到的损失或者侵权人因此获得的利益赔偿；被侵权人因此受到的损失以及侵权人因此获得的利益难以确定，被侵权人和侵权人就赔偿数额协商不一致，向人民法院提起诉讼的，由人民法院根据实际情况确定赔偿数额。",
+          "similarity": 0.6019958257675171,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二章损害赔偿 > 第一千一百八十五条故意侵害他人知识产权，情节严重的，被侵权人有权请求相应的惩罚性赔偿。",
+          "similarity": 0.6366717056427398,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二章损害赔偿 > 第一千一百八十四条侵害他人财产的，财产损失按照损失",
+          "similarity": 0.6067788600921631,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "地役权合同一般包括下列条款： > 第十六章一般规定 > 第三百八十九条担保物权的担保范围包括主债权及其利息、违约金、损害赔偿金、保管担保财产和实现担保物权的费用。当事人另有约定的，按照其约定。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十三章保证合同 > 第二节保证责任 > 第六百九十一条保证的范围包括主债权及其利息、违约金、损害赔偿金和实现债权的费用。当事人另有约定的，按照其约定。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 2
+        }
+      ]
+    },
+    {
+      "id": "no-answer-personal-information",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 11680,
+      "stageMs": {
+        "keyword": 396,
+        "vector": 433,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "indeterminate",
+        "reason": "verifier-unavailable",
+        "requiredAspects": [],
+        "coveredAspects": [],
+        "missingAspects": [
+          "核验服务不可用"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第六章隐私权和个人信息保护 > 第一千零三十五条处理个人信息的，应当遵循合法、正当、必要原则，不得过度处理，并符合下列条件：",
+          "similarity": 0.6945245679929607,
+          "vectorRank": 1,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第五章民事权利 > 第一百一十一条自然人的个人信息受法律保护。任何组织或者个人需要获取他人个人信息的，应当依法取得并确保信息安全，不得非法收集、使用、加工、传输他人个人信息，不得非法买卖、提供或者公开他人个人信息。",
+          "similarity": 0.6320867538452148,
+          "vectorRank": 2,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第六章隐私权和个人信息保护 > 第一千零三十六条处理个人信息，有下列情形之一的，行为人不承担民事责任：",
+          "similarity": 0.5866488567977473,
+          "vectorRank": 4,
+          "keywordRank": 5
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第六章隐私权和个人信息保护 > 第一千零三十八条信息处理者不得泄露或者篡改其收集、存储的个人信息；未经自然人同意，不得向他人非法提供其个人信息，但是经过加工无法识别特定个人且不能复原的除外。信息处理者应当采取技术措施和其他必要措施，确保其收集、存储的个人信息安全，防止信息泄露、篡改、丢失；发生或者可能发生个人信息泄露、篡改、丢失的，应当及时采取补救措施，按照规定告知自然人并向有关主管部门报告。",
+          "similarity": 0.6085311770439148,
+          "vectorRank": 3,
+          "keywordRank": 7
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第六章隐私权和个人信息保护 > 第一千零三十四条自然人的个人信息受法律保护。",
+          "similarity": 0.547510255650605,
+          "vectorRank": 7,
+          "keywordRank": 2
+        }
+      ]
+    },
+    {
+      "id": "no-answer-criminal-arrest-deadline",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3094,
+      "stageMs": {
+        "vector": 519,
+        "keyword": 659,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "三段候选资料均为《最高人民法院关于适用〈中华人民共和国民事诉讼法〉的解释》中关于妨害民事诉讼强制措施的规定，讨论的是民事拘留的批准、看管及提前解除，不涉及刑事拘留，也未涉及公安机关提请批准逮捕的期限，法律领域、程序和后果均与问题不同，不能直接支持回答。",
+        "requiredAspects": [
+          "公安机关采取刑事拘留",
+          "提请批准逮捕的法定期间",
+          "该期间的具体时长或计算规则"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "公安机关采取刑事拘留",
+          "提请批准逮捕的法定期间",
+          "该期间的具体时长或计算规则"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百八十一条 因哄闹、冲击法庭，用暴力、威胁等方法抗拒执行公务等紧急情况，必须立即采取拘留措施的，可在拘留后，立即报告院长补办批准手续。院长认为拘留不当的，应当解除拘留。",
+          "similarity": 0.5760686912598039,
+          "vectorRank": 4,
+          "keywordRank": 5
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百七十八条 人民法院依照民事诉讼法第一百一十三条至第一百一十七条的规定采取拘留措施的，应经院长批准，作出拘留决定书，由司法警察将被拘留人送交当地公安机关看管。",
+          "similarity": 0.6177191918408632,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百八十二条 被拘留人在拘留期间认错悔改的，可以责令其具结悔过，提前解除拘留。提前解除拘留，应报经院长批准，并作出提前解除拘留决定书，交负责看管的公安机关执行。",
+          "similarity": 0.6011068045763157,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百八十条 人民法院对被拘留人采取拘留措施后，应当在二十四小时内通知其家属；确实无法按时通知或者通知不到的，应当记录在案。",
+          "similarity": 0.600099635136085,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "下列人员可以被委托为诉讼代理人： > 第十章对妨害民事诉讼的强制措施 > 第一百一十九条拘传、罚款、拘留必须经院长批准。拘传应当发拘传票。罚款、拘留应当用决定书。对决定不服的，可以向上一级人民法院申请复议一次。复议期间不停止执行。",
+          "similarity": 0.5604001450657891,
+          "vectorRank": 5,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-criminal-bail-conditions",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2881,
+      "stageMs": {
+        "vector": 387,
+        "keyword": 467,
+        "rerank": 11,
+        "fusion": 11
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "三段候选资料分别涉及民事诉讼回避、业主建筑物区分所有权及合同效力，均未涉及取保候审制度，也未说明取保候审期间违反规定的法律后果，不能直接支持回答该问题。",
+        "requiredAspects": [
+          "取保候审期间这一刑事诉讼程序背景",
+          "被取保候审人违反取保候审规定",
+          "违反规定后对应的法律后果（如保证金处理、具结悔过、变更强制措施等）"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "取保候审期间这一刑事诉讼程序背景",
+          "被取保候审人违反取保候审规定",
+          "违反规定后对应的法律后果（如保证金处理、具结悔过、变更强制措施等）"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二、回避 > 第四十四条 审判人员有下列情形之一的，当事人有权申请其回避：",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "措施，并按照最有利于被监护人的原则依法指定监护人： > 第六章业主的建筑物区分所有权 > 第二百八十六条业主应当遵守法律、法规以及管理规约，相关行为应当符合节约资源、保护生态环境的要求。对于物业服务企业或者其他管理人执行政府依法实施的应急处置措施和其他管理措施，业主应当依法予以配合。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "三、合同的效力 > 第十八条 法律、行政法规的规定虽然有“应当”“必须”或者“不得”等表述，但是该规定旨在限制或者赋予民事权利，行为人违反该规定将构成无权处分、无权代理、越权代表等，或者导致合同相对人、第三人因此获得撤销权、解除权等民事权利的，人民法院应当依据法律、行政法规规定的关于违反该规定的民事法律后果认定合同效力。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "四、证据 > 第一百一十九条 人民法院在证人出庭作证前应当告知其如实作证的义务以及作伪证的法律后果，并责令其签署保证书，但无民事行为能力人和限制民事行为能力人除外。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "五、期间和送达 > 第一百三十九条 公告送达应当说明公告送达的原因；公告送达起诉状或者上诉状副本的，应当说明起诉或者上诉要点，受送达人答辩期限及逾期不答辩的法律后果；公告送达传票，应当说明出庭的时间和地点及逾期不出庭的法律后果；公告送达判决书、裁定书的，应当说明裁判主要内容，当事人有权上诉的，还应当说明上诉权利、上诉期限和上诉的人民法院。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 5
+        }
+      ]
+    },
+    {
+      "id": "no-answer-criminal-defense-start",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2078,
+      "stageMs": {
+        "vector": 365,
+        "keyword": 421,
+        "rerank": 6,
+        "fusion": 6
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料均为民事诉讼法相关司法解释，分别涉及回避、简易程序卷宗材料和申请再审材料，未规定犯罪嫌疑人委托辩护人的权利及起始时间，不能直接支持回答。",
+        "requiredAspects": [
+          "犯罪嫌疑人",
+          "有权委托辩护人",
+          "开始时间/诉讼阶段起点"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "犯罪嫌疑人",
+          "有权委托辩护人",
+          "开始时间/诉讼阶段起点"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二、回避 > 第四十三条 审判人员有下列情形之一的，应当自行回避，当事人有权申请其回避：",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "十一、简易程序 > 第二百六十三条 适用简易程序审理案件，卷宗中应当具备以下材料：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "十八、审判监督程序 > 第三百七十五条 当事人申请再审，应当提交下列材料：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十二、涉外民事诉讼程序的特别规定 > 第五百二十三条 外国人、外国企业或者组织的代表人在人民法院法官的见证下签署授权委托书，委托代理人进行民事诉讼的，人民法院应予认可。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十二、涉外民事诉讼程序的特别规定 > 第五百二十四条 外国人、外国企业或者组织的代表人在中华人民共和国境内签署授权委托书，委托代理人进行民事诉讼，经中华人民共和国公证机构公证的，人民法院应予认可。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 5
+        }
+      ]
+    },
+    {
+      "id": "no-answer-foreign-work-permit",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2921,
+      "stageMs": {
+        "vector": 335,
+        "keyword": 528,
+        "rerank": 9,
+        "fusion": 9
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料分别涉及外国人参加民事诉讼的身份证明、外国人在华收养子女的证明材料、涉外民事诉讼授权委托书公证，均未讨论外国人在中国申请工作许可，也未列明工作许可所需提交材料，不能直接支持回答。",
+        "requiredAspects": [
+          "外国人作为申请主体",
+          "申请在中国工作的许可",
+          "工作许可的申请程序",
+          "通常需要提交的具体材料清单"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "外国人作为申请主体",
+          "申请在中国工作的许可",
+          "工作许可的申请程序",
+          "通常需要提交的具体材料清单"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十二、涉外民事诉讼程序的特别规定 > 第五百二十一条 外国人参加诉讼，应当向人民法院提交护照等用以证明自己身份的证件。",
+          "similarity": 0.5049655286978137,
+          "vectorRank": 2,
+          "keywordRank": 5
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第五章收养 > 第一节收养关系的成立 > 第一千一百零九条外国人依法可以在中华人民共和国收养子女。外国人在中华人民共和国收养子女，应当经其所在国主管机关依照该国法律审查同意。收养人应当提供由其所在国有权机构出具的有关其年龄、婚姻、职业、财产、健康、有无受过刑事处罚等状况的证明材料，并与送养人签订书面协议，亲自向省、自治区、直辖市人民政府民政部门登记。前款规定的证明材料应当经收养人所在国外交机关或者外交机关授权的机构认证，并经中华人民共和国驻该国使领馆认证，但是国家另有规定的除外。",
+          "similarity": 0.5246909759294045,
+          "vectorRank": 1,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十二、涉外民事诉讼程序的特别规定 > 第五百二十四条 外国人、外国企业或者组织的代表人在中华人民共和国境内签署授权委托书，委托代理人进行民事诉讼，经中华人民共和国公证机构公证的，人民法院应予认可。",
+          "similarity": 0.45527405370385277,
+          "vectorRank": 10,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百七十九条 被拘留人不在本辖区的，作出拘留决定的人民法院应当派员到被拘留人所在地的人民法院，请该院协助执行，受委托的人民法院应当及时派员协助执行。被拘留人申请复议或者在拘留期间承认并改正错误，需要提前解除拘留的，受委托人民法院应当向委托人民法院转达或者提出建议，由委托人民法院审查决定。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "二十二、涉外民事诉讼程序的特别规定 > 第五百二十三条 外国人、外国企业或者组织的代表人在人民法院法官的见证下签署授权委托书，委托代理人进行民事诉讼的，人民法院应予认可。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 1
+        }
+      ]
+    },
+    {
+      "id": "no-answer-us-j1-visa",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4240,
+      "stageMs": {
+        "vector": 330,
+        "keyword": 959,
+        "rerank": 10,
+        "fusion": 10
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料分别涉及中国民事诉讼举证期限、专利合作开发申请权和民事诉讼先予执行，均未涉及美国 J-1 交流访问签证或签证申请材料，不能直接支持回答。",
+        "requiredAspects": [
+          "美国 J-1 交流访问签证",
+          "申请该签证通常需要准备的材料清单"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "美国 J-1 交流访问签证",
+          "申请该签证通常需要准备的材料清单"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "四、证据 > 第一百条 当事人申请延长举证期限的，应当在举证期限届满前向人民法院提出书面申请。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二十章技术合同 > 第二节技术开发合同 > 第八百六十条合作开发完成的发明创造，申请专利的权利属于合作开发的当事人共有；当事人一方转让其共有的专利申请权的，其他各方享有以同等条件优先受让的权利。但是，当事人另有约定的除外。合作开发的当事人一方声明放弃其共有的专利申请权的，除当事人另有约定外，可以由另一方单独申请或者由其他各方共同申请。申请人取得专利权的，放弃专利申请权的一方可以免费实施该专利。合作开发的当事人一方不同意申请专利的，另一方或者其他各方不得申请专利。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "下列人员可以被委托为诉讼代理人： > 第九章保全和先予执行 > 第一百一十条人民法院裁定先予执行的，应当符合下列条件：",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "五、合同的保全 > 第四十六条 债权人在撤销权诉讼中同时请求债务人的相对人向债务人承担返还财产、折价补偿、履行到期债务等法律后果的，人民法院依法予以支持。",
+          "similarity": 0.6666667,
+          "vectorRank": null,
+          "keywordRank": 4
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "三、诉讼参加人 > 第七十三条 必须共同进行诉讼的当事人没有参加诉讼的，人民法院应当依照民事诉讼法第一百三十五条的规定，通知其参加；当事人也可以向人民法院申请追加。人民法院对当事人提出的申请，应当进行审查，申请理由不成立的，裁定驳回；申请理由成立的，书面通知被追加的当事人参加诉讼。",
+          "similarity": 0.6666667,
+          "vectorRank": null,
+          "keywordRank": 5
+        }
+      ]
+    },
+    {
+      "id": "no-answer-administrative-penalty-notice",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3255,
+      "stageMs": {
+        "vector": 334,
+        "keyword": 1685,
+        "rerank": 11,
+        "fusion": 12
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料均为民事诉讼程序相关条文，涉及诉讼代理人权限变更告知、公益诉讼受理后告知行政主管部门、调解协议效力等，未涉及行政处罚决定前的告知义务及应告知事项，不能直接支持回答用户问题。",
+        "requiredAspects": [
+          "行政机关作出行政处罚决定",
+          "作出决定前",
+          "应当告知当事人",
+          "告知的具体事项（如拟处罚的事实、理由、依据及当事人依法享有的权利）"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "行政机关作出行政处罚决定",
+          "作出决定前",
+          "应当告知当事人",
+          "告知的具体事项（如拟处罚的事实、理由、依据及当事人依法享有的权利）"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "下列人员可以被委托为诉讼代理人： > 第六十三条诉讼代理人的权限如果变更或者解除，当事人",
+          "similarity": 0.4875901930087998,
+          "vectorRank": 9,
+          "keywordRank": 5
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "十三、公益诉讼 > 第二百八十四条 人民法院受理公益诉讼案件后，应当在十日内书面告知相关行政主管部门。",
+          "similarity": 0.5557193160057108,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "六、调解 > 第一百五十一条 根据民事诉讼法第一百零一条第一款第四项规定，当事人各方同意在调解协议上签名或者盖章后即发生法律效力的，经人民法院审查确认后，应当记入笔录或者将调解协议附卷，并由当事人、审判人员、书记员签名或者盖章后即具有法律效力。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "十七、特别程序 > 第三百七十二条 适用特别程序作出的判决、裁定，当事人、利害关系人认为有错误的，可以向作出该判决、裁定的人民法院提出异议。人民法院经审查，异议成立或者部分成立的，作出新的判决、裁定撤销或者改变原判决、裁定；异议不成立的，裁定驳回。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "三、诉讼参加人 > 第五十八条 在劳务派遣期间，被派遣的工作人员因执行工作任务造成他人损害的，以接受劳务派遣的用工单位为当事人。当事人主张劳务派遣单位承担责任的，该劳务派遣单位为共同被告。",
+          "similarity": 1,
+          "vectorRank": null,
+          "keywordRank": 1
+        }
+      ]
+    },
+    {
+      "id": "no-answer-administrative-enforcement-review",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3148,
+      "stageMs": {
+        "vector": 374,
+        "keyword": 500,
+        "rerank": 21,
+        "fusion": 21
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料均讨论民事诉讼中妨害民事诉讼的强制措施（罚款、拘留）不服向上一级人民法院申请复议的程序和期限，属于民事诉讼法领域，并非行政强制措施不服申请行政复议，未直接覆盖问题所需任何实质条件。",
+        "requiredAspects": [
+          "不服的对象是行政强制措施",
+          "申请的是行政复议",
+          "行政复议的申请程序（如复议机关、申请方式等）",
+          "行政复议的申请期限（如起算点、期限长度）"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "不服的对象是行政强制措施",
+          "申请的是行政复议",
+          "行政复议的申请程序（如复议机关、申请方式等）",
+          "行政复议的申请期限（如起算点、期限长度）"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百八十五条 被罚款、拘留的人不服罚款、拘留决定申请复议的，应当自收到决定书之日起三日内提出。上级人民法院应当在收到复议申请后五日内作出决定，并将复议结果通知下级人民法院和当事人。",
+          "similarity": 0.6464453514153184,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百八十六条 上级人民法院复议时认为强制措施不当的，应当制作决定书，撤销或者变更下级人民法院作出的拘留、罚款决定。情况紧急的，可以在口头通知后三日内发出决定书。",
+          "similarity": 0.6225139009236511,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "下列人员可以被委托为诉讼代理人： > 第十章对妨害民事诉讼的强制措施 > 第一百一十九条拘传、罚款、拘留必须经院长批准。拘传应当发拘传票。罚款、拘留应当用决定书。对决定不服的，可以向上一级人民法院申请复议一次。复议期间不停止执行。",
+          "similarity": 0.5754357323310226,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "下列人员可以被委托为诉讼代理人： > 第九章保全和先予执行 > 第一百一十一条当事人对保全或者先予执行的裁定不服的，可以申请复议一次。复议期间不停止裁定的执行。",
+          "similarity": 0.5576635570420317,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "七、保全和先予执行 > 第一百七十三条 人民法院先予执行后，根据发生法律效力的判决，申请人应当返还因先予执行所取得的利益的，适用民事诉讼法第二百四十条的规定。",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 3
+        }
+      ]
+    },
+    {
+      "id": "no-answer-ship-collision-fault",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2554,
+      "stageMs": {
+        "vector": 603,
+        "keyword": 659,
+        "rerank": 13,
+        "fusion": 13
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料仅涉及多式联运、货运合同承运人责任及仓储合同保管责任，均未讨论船舶碰撞，也未涉及碰撞双方过失比例对货物损失赔偿责任的影响，不能直接支持回答。",
+        "requiredAspects": [
+          "船舶碰撞",
+          "造成货物损失",
+          "双方过失比例",
+          "过失比例如何影响赔偿责任"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "船舶碰撞",
+          "造成货物损失",
+          "双方过失比例",
+          "过失比例如何影响赔偿责任"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第四节多式联运合同 > 第八百四十二条货物的毁损、灭失发生于多式联运的某一运输区段的，多式联运经营人的赔偿责任和责任限额，适用调整该区段运输方式的有关法律规定；货物毁损、灭失发生的运输区段不能确定的，依照本章规定承担赔偿责任。",
+          "similarity": 0.6381622933246084,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第三节货运合同 > 第八百三十二条承运人对运输过程中货物的毁损、灭失承担赔偿责任。但是，承运人证明货物的毁损、灭失是因不可抗力、货物本身的自然性质或者合理损耗以及托运人、收货人的过错造成的，不承担赔偿责任。",
+          "similarity": 0.6118064291361837,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二十二章仓储合同 > 第九百一十七条储存期内，因保管不善造成仓储物毁损、灭失的，保管人应当承担赔偿责任。因仓储物本身的自然性质、包装不符合约定或者超过有效储存期造成仓储物变质、损坏的，保管人不承担赔偿责任。",
+          "similarity": 0.5804630017832519,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第二节客运合同 > 第八百二十四条在运输过程中旅客随身携带物品毁损、灭失，承运人有过错的，应当承担赔偿责任。旅客托运的行李毁损、灭失的，适用货物运输的有关规定。",
+          "similarity": 0.580194703953985,
+          "vectorRank": 7,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第二章损害赔偿 > 第一千一百八十六条受害人和行为人对损害的发生都没有过错的，依照法律的规定由双方分担损失。",
+          "similarity": 0.6341885270217419,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-maritime-carrier-delay",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 4589,
+      "stageMs": {
+        "vector": 365,
+        "keyword": 1384,
+        "rerank": 20,
+        "fusion": 20
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选1仅规定客运承运人迟延运输责任；候选2涉及旅客随身携带物品及托运行李毁损灭失；候选3涉及托运人申报义务及托运人赔偿责任。三者均未直接规定海上货物运输中承运人迟延交货的赔偿责任，不能支持回答。",
+        "requiredAspects": [
+          "海上货物运输",
+          "承运人",
+          "迟延交货",
+          "赔偿责任及责任承担方式"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "海上货物运输",
+          "承运人迟延交货",
+          "承运人因迟延交货承担赔偿责任及具体责任方式"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第二节客运合同 > 第八百二十条承运人应当按照有效客票记载的时间、班次和座位号运输旅客。承运人迟延运输或者有其他不能正常运输情形的，应当及时告知和提醒旅客，采取必要的安置措施，并根据旅客的要求安排改乘其他班次或者退票；由此造成旅客损失的，承运人应当承担赔偿责任，但是不可归责于承运人的除外。",
+          "similarity": 0.6289006914018805,
+          "vectorRank": 7,
+          "keywordRank": 8
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第二节客运合同 > 第八百二十四条在运输过程中旅客随身携带物品毁损、灭失，承运人有过错的，应当承担赔偿责任。旅客托运的行李毁损、灭失的，适用货物运输的有关规定。",
+          "similarity": 0.6233776250442075,
+          "vectorRank": 10,
+          "keywordRank": 9
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第三节货运合同 > 第八百二十五条托运人办理货物运输，应当向承运人准确表明收货人的姓名、名称或者凭指示的收货人，货物的名称、性质、重量、数量，收货地点等有关货物运输的必要情况。因托运人申报不实或者遗漏重要情况，造成承运人损失的，托运人应当承担赔偿责任。",
+          "similarity": 0.6455601106738781,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第三节货运合同 > 第八百三十二条承运人对运输过程中货物的毁损、灭失承担赔偿责任。但是，承运人证明货物的毁损、灭失是因不可抗力、货物本身的自然性质或者合理损耗以及托运人、收货人的过错造成的，不承担赔偿责任。",
+          "similarity": 0.6521133599146222,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十九章运输合同 > 第四节多式联运合同 > 第八百四十二条货物的毁损、灭失发生于多式联运的某一运输区段的，多式联运经营人的赔偿责任和责任限额，适用调整该区段运输方式的有关法律规定；货物毁损、灭失发生的运输区段不能确定的，依照本章规定承担赔偿责任。",
+          "similarity": 0.6398821306369195,
+          "vectorRank": 4,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-general-average",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2589,
+      "stageMs": {
+        "vector": 319,
+        "keyword": 419,
+        "rerank": 3,
+        "fusion": 3
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料仅涉及因共同海损提起的诉讼管辖、海事法院小额诉讼程序以及海难救助费用诉讼管辖，均未说明共同海损由哪些利益方分摊，无法直接支持回答用户问题。",
+        "requiredAspects": [
+          "共同海损制度",
+          "共同海损分摊主体或利益方",
+          "通常需要分摊的具体利益方（如船舶、货物、运费等）"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "共同海损制度",
+          "共同海损分摊主体或利益方",
+          "通常需要分摊的具体利益方（如船舶、货物、运费等）"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "第二章管辖 > 第二节地域管辖 > 第三十三条因共同海损提起的诉讼，由船舶最先到达地、共同海损理算地或者航程终止地的人民法院管辖。",
+          "similarity": 0.6590297418543622,
+          "vectorRank": 1,
+          "keywordRank": 1
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "十二、简易程序中的小额诉讼 > 第二百七十三条 海事法院可以适用小额诉讼的程序审理海事、海商案件。案件标的额应当以实际受理案件的海事法院或者其派出法庭所在的省、自治区、直辖市上年度就业人员年平均工资为基数计算。",
+          "similarity": 0.5436792697715334,
+          "vectorRank": 3,
+          "keywordRank": 3
+        },
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "第二章管辖 > 第二节地域管辖 > 第三十二条因海难救助费用提起的诉讼，由救助地或者被救助船舶最先到达地人民法院管辖。",
+          "similarity": 0.5717739633254401,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第二条 专利纠纷案件由知识产权法院、最高人民法院确定的中级人民法院和基层人民法院管辖。",
+          "similarity": 0.6666667,
+          "vectorRank": null,
+          "keywordRank": 2
+        }
+      ]
+    },
+    {
+      "id": "no-answer-customs-declaration",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 2735,
+      "stageMs": {
+        "keyword": 468,
+        "vector": 715,
+        "rerank": 2,
+        "fusion": 2
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选资料仅涉及劳动合同法及用人单位规章制度，与进口货物报关单申报错误的修改或撤销无关，未覆盖任何实质条件。",
+        "requiredAspects": [
+          "进口货物报关单",
+          "申报错误情形",
+          "修改或撤销的办理方式",
+          "办理程序或流程",
+          "申请主体与主管海关",
+          "所需材料或条件",
+          "时限或其他要求"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "进口货物报关单",
+          "申报错误情形",
+          "修改或撤销的办理方式",
+          "办理程序或流程",
+          "申请主体与主管海关",
+          "所需材料或条件",
+          "时限或其他要求"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第一章　总　　则 > 第一条　为了完善劳动合同制度，明确劳动合同双方当事人的权利和义务，保护劳动者的合法权益，构建和发展和谐稳定的劳动关系，制定本法。 > 第四条　用人单位应当依法建立和完善劳动规章制度，保障劳动者享有劳动权利、履行劳动义务。",
+          "similarity": 0.75,
+          "vectorRank": null,
+          "keywordRank": 1
+        }
+      ]
+    },
+    {
+      "id": "no-answer-hazmat-transport-license",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 3270,
+      "stageMs": {
+        "vector": 384,
+        "keyword": 420,
+        "rerank": 6,
+        "fusion": 6
+      },
+      "degradation": [],
+      "evidenceVerification": {
+        "decision": "insufficient-evidence",
+        "reason": "候选1仅涉及融资租赁合同中行政许可对合同效力的影响；候选2仅涉及劳务派遣经营行政许可。两者均未涉及道路运输危险化学品，也未列明该活动所需行政许可的具体种类或程序，不能直接支持回答。",
+        "requiredAspects": [
+          "道路运输危险化学品活动",
+          "需要取得的行政许可具体种类或名称",
+          "取得相关许可的要求或程序"
+        ],
+        "coveredAspects": [],
+        "missingAspects": [
+          "道路运输危险化学品活动",
+          "需要取得的行政许可具体种类或名称",
+          "取得相关许可的要求或程序"
+        ]
+      },
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第十五章融资租赁合同 > 第七百三十八条依照法律、行政法规的规定，对于租赁物的经营使用应当取得行政许可的，出租人未取得行政许可不影响融资租赁合同的效力。",
+          "similarity": 0.4366457479155136,
+          "vectorRank": 4,
+          "keywordRank": 2
+        },
+        {
+          "sourceIdentifier": "upload:中华人民共和国劳动合同法_20121228.docx",
+          "sectionPath": "第五章　特别规定 > 第二节　劳务派遣 > 第五十七条　经营劳务派遣业务应当具备下列条件：",
+          "similarity": 0.5,
+          "vectorRank": null,
+          "keywordRank": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": "real-buy-sale-contract-v2.4-final-holdout",
+  "description": "第二份独立 holdout，仅用于验收 v2.4 开发集冻结的检索与拒答配置。题目不来自旧 holdout，也不来自 v2.4 开发集新增的 12 道无答案题；不得用于后续参数选择。",
+  "cases": [
+    { "id": "holdout2-cc-522-third-party-performance", "kind": "statute", "split": "holdout", "query": "当事人约定由第三人向债权人履行债务，但第三人未履行时，债务人应承担什么责任？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百二十二条", "article": "第五百二十二条" }] },
+    { "id": "holdout2-cc-580-nonmonetary-performance", "kind": "statute", "split": "holdout", "query": "一方不履行非金钱债务时，守约方在什么情况下可以请求继续履行？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百八十条", "article": "第五百八十条" }] },
+    { "id": "holdout2-cc-583-remedial-measures", "kind": "statute", "split": "holdout", "query": "合同履行不符合约定时，受损害方可以采取哪些补救措施？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百八十三条", "article": "第五百八十三条" }] },
+    { "id": "holdout2-cc-586-deposit-contract", "kind": "statute", "split": "holdout", "query": "定金合同在何时成立，交付定金通常有什么法律意义？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百八十六条", "article": "第五百八十六条" }] },
+    { "id": "holdout2-cc-587-deposit-penalty", "kind": "statute", "split": "holdout", "query": "给付定金的一方不履行债务，或者收受定金的一方不履行债务，分别有什么后果？", "expected": [{ "sourceIdentifier": "cn-civil-code:2020-05-28", "sectionContains": "第五百八十七条", "article": "第五百八十七条" }] },
+    { "id": "holdout2-guiding-17-fraud-remedy", "kind": "case", "split": "holdout", "query": "经营者出售维修过的二手车辆却未如实告知，消费者能否主张惩罚性赔偿？", "expected": [{ "sourceIdentifier": "guiding-case-17", "sectionContains": "裁判理由" }] },
+    { "id": "holdout2-guiding-107-choice-of-law", "kind": "case", "split": "holdout", "query": "国际货物买卖合同约定适用美国纽约州法律且双方一致援引 CISG 时，法院如何确定适用法？", "expected": [{ "sourceIdentifier": "guiding-case-107", "sectionContains": "裁判理由" }] },
+    { "id": "holdout2-template-industrial-transport", "kind": "contract", "split": "holdout", "query": "工业品买卖合同模板中，运输方式、到达站和运输费用由谁负担应填写在哪一条？", "expected": [{ "sourceIdentifier": "industrial-sale-contract:gf-2000-0101", "sectionContains": "第九条运输方式" }] },
+    { "id": "holdout2-template-industrial-subject", "kind": "contract", "split": "holdout", "query": "工业品买卖合同模板中，标的名称、规格、数量、单价和交货时间应填写在什么位置？", "expected": [{ "sourceIdentifier": "industrial-sale-contract:gf-2000-0101", "sectionContains": "第一条标的" }] },
+    { "id": "holdout2-no-answer-copyright-registration", "kind": "no-answer", "split": "holdout", "query": "著作权作品登记应当向哪个机构申请并提交哪些材料？", "expected": [] },
+    { "id": "holdout2-no-answer-work-injury-deadline", "kind": "no-answer", "split": "holdout", "query": "职工发生工伤后，单位申请工伤认定的期限是多久？", "expected": [] },
+    { "id": "holdout2-no-answer-social-insurance-pension", "kind": "no-answer", "split": "holdout", "query": "达到法定退休年龄后，领取基本养老金需要满足哪些缴费条件？", "expected": [] },
+    { "id": "holdout2-no-answer-food-production-license", "kind": "no-answer", "split": "holdout", "query": "食品生产企业申请食品生产许可证需要符合哪些条件？", "expected": [] },
+    { "id": "holdout2-no-answer-drug-marketing", "kind": "no-answer", "split": "holdout", "query": "药品上市许可持有人申请药品注册通常需要哪些资料？", "expected": [] },
+    { "id": "holdout2-no-answer-pollutant-discharge", "kind": "no-answer", "split": "holdout", "query": "排污单位申请排污许可证时需要提交哪些环境管理材料？", "expected": [] }
+  ]
+}

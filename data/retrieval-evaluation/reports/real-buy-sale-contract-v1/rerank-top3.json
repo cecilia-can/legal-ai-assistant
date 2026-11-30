@@ -1,0 +1,1608 @@
+{
+  "dataset": {
+    "version": "real-buy-sale-contract-draft-v1",
+    "path": "data/retrieval-evaluation/real-buy-sale-contract-draft-v1.json",
+    "count": 25
+  },
+  "run": {
+    "at": "2026-11-25T12:16:53.352Z",
+    "mode": "rerank",
+    "topK": 3,
+    "embeddingModel": "text-embedding-v4",
+    "dimensions": 1536,
+    "retrieval": {
+      "mode": "vector",
+      "topK": 5,
+      "candidatePool": 20,
+      "minVectorOnlySimilarity": 0.55,
+      "minSimilarity": 0.35,
+      "maxChunkCharacters": 2400,
+      "maxContextCharacters": 9000
+    },
+    "rankingVersion": "local-legal-v1",
+    "rankingWeights": {
+      "fusion": 60,
+      "lexical": 0.8,
+      "article": 0.8,
+      "structure": 0.7,
+      "vector": 0.2
+    },
+    "activeChunkSetCount": 17,
+    "corpusFingerprint": "6aadf9bd0465c13febd906ee0a5cc251f398c149f9cbd144ebf63b57078649c2"
+  },
+  "summary": {
+    "count": 25,
+    "labelMissing": 0,
+    "failed": 0,
+    "degraded": 25,
+    "recallAtK": {
+      "numerator": 20,
+      "denominator": 23,
+      "notApplicable": 2,
+      "value": 0.8695652173913043
+    },
+    "evidenceCoverage": {
+      "numerator": 20,
+      "denominator": 23,
+      "notApplicable": 0,
+      "value": 0.8695652173913043
+    },
+    "supplementalHitRate": {
+      "numerator": 1,
+      "denominator": 5,
+      "notApplicable": 20,
+      "value": 0.2
+    },
+    "articleHitRate": {
+      "numerator": 9,
+      "denominator": 12,
+      "notApplicable": 13,
+      "value": 0.75
+    },
+    "sourcePrecision": {
+      "numerator": 24,
+      "denominator": 71,
+      "notApplicable": 0,
+      "value": 0.3380281690140845
+    },
+    "citationTagValidity": {
+      "numerator": 0,
+      "denominator": 0,
+      "notApplicable": 25,
+      "value": null
+    },
+    "manualAssertionSupport": {
+      "numerator": 0,
+      "denominator": 0,
+      "notApplicable": 25,
+      "value": null
+    },
+    "noAnswerAccuracy": {
+      "numerator": 1,
+      "denominator": 2,
+      "notApplicable": 23,
+      "value": 0.5
+    },
+    "latencyMs": {
+      "p50": 334,
+      "p95": 1196
+    },
+    "stageLatencyMs": {
+      "keyword": {
+        "count": 25,
+        "p50": 11,
+        "p95": 18
+      },
+      "vector": {
+        "count": 25,
+        "p50": 326,
+        "p95": 1173
+      },
+      "fusion": {
+        "count": 25,
+        "p50": 8,
+        "p95": 14
+      },
+      "rerank": {
+        "count": 25,
+        "p50": 2,
+        "p95": 3
+      }
+    }
+  },
+  "byKind": {
+    "statute": {
+      "count": 12,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 12,
+      "recallAtK": {
+        "numerator": 9,
+        "denominator": 12,
+        "notApplicable": 0,
+        "value": 0.75
+      },
+      "evidenceCoverage": {
+        "numerator": 9,
+        "denominator": 12,
+        "notApplicable": 0,
+        "value": 0.75
+      },
+      "supplementalHitRate": {
+        "numerator": 1,
+        "denominator": 3,
+        "notApplicable": 9,
+        "value": 0.3333333333333333
+      },
+      "articleHitRate": {
+        "numerator": 9,
+        "denominator": 12,
+        "notApplicable": 0,
+        "value": 0.75
+      },
+      "sourcePrecision": {
+        "numerator": 12,
+        "denominator": 36,
+        "notApplicable": 0,
+        "value": 0.3333333333333333
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 12,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 12,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 12,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 395,
+        "p95": 1344
+      },
+      "stageLatencyMs": {
+        "keyword": {
+          "count": 12,
+          "p50": 14,
+          "p95": 239
+        },
+        "vector": {
+          "count": 12,
+          "p50": 380,
+          "p95": 1327
+        },
+        "fusion": {
+          "count": 12,
+          "p50": 11,
+          "p95": 17
+        },
+        "rerank": {
+          "count": 12,
+          "p50": 2,
+          "p95": 4
+        }
+      }
+    },
+    "case": {
+      "count": 6,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 6,
+      "recallAtK": {
+        "numerator": 6,
+        "denominator": 6,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "evidenceCoverage": {
+        "numerator": 6,
+        "denominator": 6,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "supplementalHitRate": {
+        "numerator": 0,
+        "denominator": 2,
+        "notApplicable": 4,
+        "value": 0
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 6,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 7,
+        "denominator": 18,
+        "notApplicable": 0,
+        "value": 0.3888888888888889
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 6,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 6,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 6,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 293,
+        "p95": 525
+      },
+      "stageLatencyMs": {
+        "keyword": {
+          "count": 6,
+          "p50": 8,
+          "p95": 12
+        },
+        "vector": {
+          "count": 6,
+          "p50": 289,
+          "p95": 519
+        },
+        "fusion": {
+          "count": 6,
+          "p50": 4,
+          "p95": 8
+        },
+        "rerank": {
+          "count": 6,
+          "p50": 1,
+          "p95": 2
+        }
+      }
+    },
+    "contract": {
+      "count": 5,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 5,
+      "recallAtK": {
+        "numerator": 5,
+        "denominator": 5,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "evidenceCoverage": {
+        "numerator": 5,
+        "denominator": 5,
+        "notApplicable": 0,
+        "value": 1
+      },
+      "supplementalHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 5,
+        "value": null
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 5,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 5,
+        "denominator": 15,
+        "notApplicable": 0,
+        "value": 0.3333333333333333
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 5,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 5,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 5,
+        "value": null
+      },
+      "latencyMs": {
+        "p50": 323,
+        "p95": 607
+      },
+      "stageLatencyMs": {
+        "keyword": {
+          "count": 5,
+          "p50": 8,
+          "p95": 10
+        },
+        "vector": {
+          "count": 5,
+          "p50": 307,
+          "p95": 591
+        },
+        "fusion": {
+          "count": 5,
+          "p50": 6,
+          "p95": 14
+        },
+        "rerank": {
+          "count": 5,
+          "p50": 1,
+          "p95": 2
+        }
+      }
+    },
+    "no-answer": {
+      "count": 2,
+      "labelMissing": 0,
+      "failed": 0,
+      "degraded": 2,
+      "recallAtK": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 2,
+        "value": null
+      },
+      "evidenceCoverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 0,
+        "value": null
+      },
+      "supplementalHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 2,
+        "value": null
+      },
+      "articleHitRate": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 2,
+        "value": null
+      },
+      "sourcePrecision": {
+        "numerator": 0,
+        "denominator": 2,
+        "notApplicable": 0,
+        "value": 0
+      },
+      "citationTagValidity": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 2,
+        "value": null
+      },
+      "manualAssertionSupport": {
+        "numerator": 0,
+        "denominator": 0,
+        "notApplicable": 2,
+        "value": null
+      },
+      "noAnswerAccuracy": {
+        "numerator": 1,
+        "denominator": 2,
+        "notApplicable": 0,
+        "value": 0.5
+      },
+      "latencyMs": {
+        "p50": 247,
+        "p95": 291
+      },
+      "stageLatencyMs": {
+        "keyword": {
+          "count": 2,
+          "p50": 6,
+          "p95": 6
+        },
+        "vector": {
+          "count": 2,
+          "p50": 240,
+          "p95": 283
+        },
+        "fusion": {
+          "count": 2,
+          "p50": 6,
+          "p95": 7
+        },
+        "rerank": {
+          "count": 2,
+          "p50": 0,
+          "p95": 0
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "cc-509-full-performance",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 1196,
+      "stageMs": {
+        "keyword": 239,
+        "vector": 1173,
+        "fusion": 17,
+        "rerank": 4
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百零九条当事人应当按照约定全面履行自己的义务。当事人应当遵循诚信原则，根据合同的性质、目的和交易习惯履行通知、协助、保密等义务。当事人在履行合同过程中，应当避免浪费资源、污染环境和破坏生态。",
+          "similarity": 0.6922236680984546,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百七十八条当事人一方明确表示或者以自己的行为表明不履行合同义务的，对方可以在履行期限届满前请求其承担违约责任。",
+          "similarity": 0.5876564312866123,
+          "vectorRank": 11,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.655602214742104,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-510-unclear-terms",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 331,
+      "stageMs": {
+        "keyword": 14,
+        "vector": 318,
+        "fusion": 11,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百一十条合同生效后，当事人就质量、价款或者报酬、履行地点等内容没有约定或者约定不明确的，可以协议补充；不能达成补充协议的，按照合同相关条款或者交易习惯确定。",
+          "similarity": 0.73126360550685,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百一十一条当事人就有关合同内容约定不明确，依据前条规定仍不能确定的，适用下列规定：",
+          "similarity": 0.7387298034107451,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十六条当事人对标的物的质量要求没有约定或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适",
+          "similarity": 0.67116395659232,
+          "vectorRank": 4,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-511-delivery-place",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 763,
+      "stageMs": {
+        "keyword": 13,
+        "vector": 753,
+        "fusion": 7,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百一十一条当事人就有关合同内容约定不明确，依据前条规定仍不能确定的，适用下列规定：",
+          "similarity": 0.7373239837481979,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第十八条 合同约定履行地点的，以约定的履行地点为合同履行地。",
+          "similarity": 0.7107135057449341,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第二十条 以信息网络方式订立的买卖合同，通过信息网络交付标的的，以买受人住所地为合同履行地；通过其他方式交付标的的，收货地为合同履行地。合同对履行地有约定的，从其约定。",
+          "similarity": 0.759488582611084,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-563-termination",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 290,
+      "stageMs": {
+        "keyword": 14,
+        "vector": 280,
+        "fusion": 8,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百二十八条当事人依据前条规定中止履行的，应当及时通知对方。对方提供适当担保的，应当恢复履行。中止履行后，对方在合理期限内未恢复履行能力且未提供适当担保的，视为以自己的行为表明不履行主要债务，中止履行的一方可以解除合同并可以请求对方承担违约责任。",
+          "similarity": 0.688073359498186,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百三十四条分期付款的买受人未支付到期价款的数额达到全部价款的五分之一，经催告后在合理期限内仍未支付到期价款的，出卖人可以请求买受人支付全部价款或者解除合同。出卖人解除合同的，可以向买受人请求支付该标的物的使用费。",
+          "similarity": 0.6687288682895236,
+          "vectorRank": 10,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十九条债务人按照约定履行债务，债权人无正当理由拒绝受领的，债务人可以请求债权人赔偿增加的费用。在债权人受领迟延期间，债务人无须支付利息。",
+          "similarity": 0.7405300140380912,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-577-breach-liability",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 323,
+      "stageMs": {
+        "keyword": 12,
+        "vector": 311,
+        "fusion": 10,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百七十七条当事人一方不履行合同义务或者履行合同义务不符合约定的，应当承担继续履行、采取补救措施或者赔偿损失等违约责任。",
+          "similarity": 0.7712391018867493,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十三条当事人一方不履行合同义务或者履行合同义务不符合约定的，在履行义务或者采取补救措施后，对方还有其他损失的，应当赔偿损失。",
+          "similarity": 0.7164042592048645,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十四条当事人一方不履行合同义务或者履行合同义务不符合约定，造成对方损失的，损失赔偿额应当相当于因违约所造成的损失，包括合同履行后可以获得的利益；但是，不得超过违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失。",
+          "similarity": 0.7004563212394714,
+          "vectorRank": 5,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-578-anticipatory-breach",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 891,
+      "stageMs": {
+        "keyword": 15,
+        "vector": 878,
+        "fusion": 11,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百七十八条当事人一方明确表示或者以自己的行为表明不履行合同义务的，对方可以在履行期限届满前请求其承担违约责任。",
+          "similarity": 0.7403346365989423,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第四章合同的履行 > 第五百二十八条当事人依据前条规定中止履行的，应当及时通知对方。对方提供适当担保的，应当恢复履行。中止履行后，对方在合理期限内未恢复履行能力且未提供适当担保的，视为以自己的行为表明不履行主要债务，中止履行的一方可以解除合同并可以请求对方承担违约责任。",
+          "similarity": 0.660374362513347,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "四、合同的履行 > 第二十六条 当事人一方未根据法律规定或者合同约定履行开具发票、提供证明文件等非主要债务，对方请求继续履行该债务并赔偿因怠于履行该债务造成的损失的，人民法院依法予以支持；对方请求解除合同的，人民法院不予支持，但是不履行该债务致使不能实现合同目的或者当事人另有约定的除外。",
+          "similarity": 0.632887997203351,
+          "vectorRank": 8,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-584-loss-compensation",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 345,
+      "stageMs": {
+        "keyword": 10,
+        "vector": 333,
+        "fusion": 9,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十四条当事人一方不履行合同义务或者履行合同义务不符合约定，造成对方损失的，损失赔偿额应当相当于因违约所造成的损失，包括合同履行后可以获得的利益；但是，不得超过违约一方订立合同时预见到或者应当预见到的因违约可能造成的损失。",
+          "similarity": 0.7171692083578842,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十五条 当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。",
+          "similarity": 0.6521974776144297,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百九十二条当事人都违反合同的，应当各自承担相应的责任。当事人一方违约造成对方损失，对方对损失的发生有过错的，可以减少相应的损失赔偿额。",
+          "similarity": 0.6470891815801726,
+          "vectorRank": 7,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-585-liquidated-damages",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 1,
+      "returnedCount": 3,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 1344,
+      "stageMs": {
+        "keyword": 16,
+        "vector": 1327,
+        "fusion": 14,
+        "rerank": 3
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十五条 当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。",
+          "similarity": 0.7829809396828915,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第八章违约责任 > 第五百八十五条当事人可以约定一方违约时应当根据违约情况向对方支付一定数额的违约金，也可以约定因违约产生的损失赔偿额的计算方法。约定的违约金低于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以增加；约定的违约金过分高于造成的损失的，人民法院或者仲裁机构可以根据当事人的请求予以适当减少。",
+          "similarity": 0.7324713905138619,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十四条 当事人一方通过反诉或者抗辩的方式，请求调整违约金的，人民法院依法予以支持。",
+          "similarity": 0.7608738625830889,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-610-delivery",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 661,
+      "stageMs": {
+        "keyword": 18,
+        "vector": 644,
+        "fusion": 14,
+        "rerank": 3
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十八条出卖人应当履行向买受人交付标的物或者交付提取标的物的单证，并转移标的物所有权的义务。",
+          "similarity": 0.7402160388295665,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十四条出卖人依照买受人的指示向第三人交付标的物，出卖人和买受人约定的检验标准与买受人和第三人约定的检验标准不一致的，以出卖人和买受人约定的检验标准为准。",
+          "similarity": 0.69987857638704,
+          "vectorRank": 5,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零三条出卖人应当按照约定的地点交付标的物。当事人没有约定交付地点或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适用下列规定：",
+          "similarity": 0.696916046462898,
+          "vectorRank": 6,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "cc-611-delivery-place",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": null,
+      "articleHit": false,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 610,
+      "stageMs": {
+        "keyword": 18,
+        "vector": 596,
+        "fusion": 12,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零三条出卖人应当按照约定的地点交付标的物。当事人没有约定交付地点或者约定不明确，依据本法第五百一十条的规定仍不能确定的，适用下列规定：",
+          "similarity": 0.8167625774882818,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百零七条出卖人按照约定将标的物运送至买受人指定地点并交付给承运人后，标的物毁损、灭失的风险由买受人承担。当事人没有约定交付地点或者约定不明确，依据本法第六百零三条第二款第一项的规定标的物需要运输的，出卖人将标的物交付给第一承运人后，标的物毁损、灭失的风险由买受人承担。",
+          "similarity": 0.7300379598095517,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百二十七条买受人应当按照约定的地点支付价款。对支付地点没有约定或者约定不明确，依据本法第五百一十条的规",
+          "similarity": 0.737466194109152,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "interpretation-60-substitute-transaction",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 395,
+      "stageMs": {
+        "keyword": 11,
+        "vector": 380,
+        "fusion": 12,
+        "rerank": 3
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十条 人民法院依据民法典第五百八十四条的规定确定合同履行后可以获得的利益时，可以在扣除非违约方为订立、履行合同支出的费用等合理成本后，按照非违约方能够获得的生产利润、经营利润或者转售利润等计算。",
+          "similarity": 0.7655249554544634,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十一条 在以持续履行的债务为内容的定期合同中，一方不履行支付价款、租金等金钱债务，对方请求解除合同，人民法院经审理认为合同应当依法解除的，可以根据当事人的主张，参考合同主体、交易类型、市场价格变化、剩余履行期限等因素确定非违约方寻找替代交易的合理期限，并按照该期限对应的价款、租金等扣除非违约方应当支付的相应履约成本确定合同履行后可以获得的利益。",
+          "similarity": 0.6852216345336002,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十二条 非违约方在合同履行后可以获得的利益难以根据本解释第六十条、第六十一条的规定予以确定的，人民法院可以综合考虑违约方因违约获得的利益、违约方的过错程度、其他违约情节等因素，遵循公平原则和诚信原则确定。",
+          "similarity": 0.6973747069909657,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "interpretation-65-reduce-liquidated-damages",
+      "kind": "statute",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": true,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 302,
+      "stageMs": {
+        "keyword": 15,
+        "vector": 284,
+        "fusion": 14,
+        "rerank": 3
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十五条 当事人主张约定的违约金过分高于违约造成的损失，请求予以适当减少的，人民法院应当以民法典第五百八十四条规定的损失为基础，兼顾合同主体、交易类型、合同的履行情况、当事人的过错程度、履约背景等因素，遵循公平原则和诚信原则进行衡量，并作出裁判。",
+          "similarity": 0.7623631160420723,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十六条 当事人一方请求对方支付违约金，对方以合同不成立、无效、被撤销、确定不发生效力、不构成违约或者非违约方不存在损失等为由抗辩，未主张调整过高的违约金的，人民法院应当就若不支持该抗辩，当事人是否请求调整违约金进行释明。第一审人民法院认为抗辩成立且未予释明，第二审人民法院认为应当判决支付违约金的，可以直接释明，并根据当事人的请求，在当事人就是否应当调整违约金充分举证、质证、辩论后，依法判决适当减少违约金。",
+          "similarity": 0.7330313384262953,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-contract-general-interpretation:2023-12-05",
+          "sectionPath": "八、违约责任 > 第六十四条 当事人一方通过反诉或者抗辩的方式，请求调整违约金的，人民法院依法予以支持。",
+          "similarity": 0.7732745734780532,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "case-guiyang-payment-place",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 525,
+      "stageMs": {
+        "keyword": 8,
+        "vector": 519,
+        "fusion": 4,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-guiyang-electric-v-guizhou-tech",
+          "sectionPath": "关键词",
+          "similarity": 0.7656929073976723,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-guiyang-electric-v-guizhou-tech",
+          "sectionPath": "裁判理由",
+          "similarity": 0.6909367485529343,
+          "vectorRank": 9,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "一、管辖 > 第二十条 以信息网络方式订立的买卖合同，通过信息网络交付标的的，以买受人住所地为合同履行地；通过其他方式交付标的的，收货地为合同履行地。合同对履行地有约定的，从其约定。",
+          "similarity": 0.7585911463011732,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "case-machinery-delivery-place",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 1,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 244,
+      "stageMs": {
+        "keyword": 8,
+        "vector": 238,
+        "fusion": 3,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-machinery-v-construction",
+          "sectionPath": "裁判要旨",
+          "similarity": 0.8848148320670511,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-machinery-v-construction",
+          "sectionPath": "裁判理由",
+          "similarity": 0.8199624800637355,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-machinery-v-construction",
+          "sectionPath": "关键词",
+          "similarity": 0.7965906499800284,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "case-chang-prevailing-party-venue",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 293,
+      "stageMs": {
+        "keyword": 11,
+        "vector": 289,
+        "fusion": 2,
+        "rerank": 1
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-machinery-v-construction",
+          "sectionPath": "裁判理由",
+          "similarity": 0.7474711910643981,
+          "vectorRank": 6,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-chang-v-hua",
+          "sectionPath": "裁判要旨",
+          "similarity": 0.8389166439548248,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "case-chang-v-hua",
+          "sectionPath": "",
+          "similarity": 0.8100639808101735,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "guiding-17-disclosure-defect",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 287,
+      "stageMs": {
+        "keyword": 12,
+        "vector": 278,
+        "fusion": 7,
+        "rerank": 1
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "guiding-case-17",
+          "sectionPath": "裁判理由",
+          "similarity": 0.6273776292800948,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "guiding-case-17",
+          "sectionPath": "基本案情",
+          "similarity": 0.6577128367934549,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "guiding-case-17",
+          "sectionPath": "裁判要点",
+          "similarity": 0.6213880858323432,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "guiding-23-expired-food",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 2,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 334,
+      "stageMs": {
+        "keyword": 9,
+        "vector": 326,
+        "fusion": 7,
+        "rerank": 1
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "guiding-case-23",
+          "sectionPath": "裁判理由",
+          "similarity": 0.7477193329836144,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "guiding-case-23",
+          "sectionPath": "裁判要点",
+          "similarity": 0.7381339229265615,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "guiding-case-23",
+          "sectionPath": "裁判理由",
+          "similarity": 0.6842836110084765,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "guiding-107-fundamental-breach",
+      "kind": "case",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 366,
+      "stageMs": {
+        "keyword": 8,
+        "vector": 356,
+        "fusion": 8,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "guiding-case-107",
+          "sectionPath": "裁判理由",
+          "similarity": 0.7060351932613457,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十七条出卖人交付的标的物不符合质量要求的，买受人可以依据本法第五百八十二条至第五百八十四条的规定请求承担违约责任。",
+          "similarity": 0.6371371556181589,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十一条标的物毁损、灭失的风险由买受人承担的，不影响因出卖人履行义务不符合约定，买受人请求其承担违约责任的权利。",
+          "similarity": 0.6066531900556796,
+          "vectorRank": 8,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-inspection",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 260,
+      "stageMs": {
+        "keyword": 8,
+        "vector": 253,
+        "fusion": 6,
+        "rerank": 1
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十条检验标准、方法、地点及期限：[待填写]",
+          "similarity": 0.6373732469900409,
+          "vectorRank": 4,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.7423406532216851,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第五百九十六条买卖合同的内容一般包括标的物的名称、数量、质量、价款、履行期限、履行地点和方式、包装方式、检验标准和方法、结算方式、合同使用的文字及其效力等条款。",
+          "similarity": 0.661314188476955,
+          "vectorRank": 3,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-breach",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 430,
+      "stageMs": {
+        "keyword": 7,
+        "vector": 424,
+        "fusion": 5,
+        "rerank": 1
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十五条违约责任：[待填写]",
+          "similarity": 0.6277205535090138,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十一条标的物毁损、灭失的风险由买受人承担的，不影响因出卖人履行义务不符合约定，买受人请求其承担违约责任的权利。",
+          "similarity": 0.5670056512059468,
+          "vectorRank": 8,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "cn-civil-code:2020-05-28",
+          "sectionPath": "质押合同一般包括下列条款： > 第九章买卖合同 > 第六百一十七条出卖人交付的标的物不符合质量要求的，买受人可以依据本法第五百八十二条至第五百八十四条的规定请求承担违约责任。",
+          "similarity": 0.5628878734774675,
+          "vectorRank": 9,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-industrial-dispute",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 301,
+      "stageMs": {
+        "keyword": 9,
+        "vector": 298,
+        "fusion": 2,
+        "rerank": 1
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "case-chang-v-hua",
+          "sectionPath": "裁判理由",
+          "similarity": 0.5500772863580423,
+          "vectorRank": 17,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "第十六条合同争议的解决方式：本合同在履行过程中发生的争议，由双方当事人协商解决；也可由当地工商行政管理部门调解；协商或调解不成的，按下列第[待填写]种方式解决；",
+          "similarity": 0.690554183158529,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "industrial-sale-contract:gf-2000-0101",
+          "sectionPath": "",
+          "similarity": 0.6701779764996765,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-presale-payment",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 607,
+      "stageMs": {
+        "keyword": 10,
+        "vector": 591,
+        "fusion": 14,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第七条乙方应将房价款解入预售款监管账户（监管机构：[待填写]、账户名称：[待填写]、账号：）。乙方的支付方式由甲、乙双方在本合同附件四中约定。甲方收到乙方房款时应开具相应票据。",
+          "similarity": 0.7259501435145859,
+          "vectorRank": 2,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第四条乙方通过购买拥有该房屋的[待填写]%产权，买受人为多人的，买受人对其持有的产权份额共有方式为“共同共有”。乙方在取得不动产权证（小产证）满5年后，按照本市共有产权保障住房相关规定转让该房屋的，乙方获得转让总房价款的[待填写]%，其余[待填写]%按本市有关规定全额上缴同级财政。乙方未按照规定支付其余[待填写]%房价款的，应当承担相应的法律责任。其他未尽事项，以乙方与区住房保障实施机构另行签订的《上海市共有产权保障住房供后房屋使用管理协议》约定为准。",
+          "similarity": 0.6958186056451771,
+          "vectorRank": 3,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "合同附件：",
+          "similarity": 0.74275685036989,
+          "vectorRank": 1,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "template-presale-registration-breach",
+      "kind": "contract",
+      "status": "evaluated",
+      "expectedCount": 1,
+      "matchedCount": 1,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 3,
+      "relevantReturnedCount": 1,
+      "noAnswerCorrect": null,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 323,
+      "stageMs": {
+        "keyword": 8,
+        "vector": 307,
+        "fusion": 14,
+        "rerank": 2
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第二十四条甲方按约定解除本合同的，应当书面通知乙方及[待填写]区住房保障实施机构，乙方应当承担赔偿责任，赔偿金按总房价款的[待填写]％计算，甲方有权在乙方已支付的房价款中扣除乙方应支付的赔偿金金额后将剩余房款退还给乙方。",
+          "similarity": 0.6147795639603705,
+          "vectorRank": 16,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "第十六条因甲方原因，致使乙方未能在该房屋交付之日起[待填写]",
+          "similarity": 0.7710344425152079,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "sh-coownership-housing-presale-contract",
+          "sectionPath": "四、购房家庭取得共有产权保障住房不动产权证未满5年，有下列情形之一",
+          "similarity": 0.674270491938369,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    },
+    {
+      "id": "no-answer-moon-mining",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 0,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": true,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 247,
+      "stageMs": {
+        "keyword": 6,
+        "vector": 240,
+        "fusion": 6,
+        "rerank": 0
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "no-answer-criminal-detention",
+      "kind": "no-answer",
+      "status": "evaluated",
+      "expectedCount": 0,
+      "matchedCount": 0,
+      "supplementalExpectedCount": 0,
+      "supplementalMatchedCount": 0,
+      "returnedCount": 2,
+      "relevantReturnedCount": 0,
+      "noAnswerCorrect": false,
+      "articleHit": null,
+      "citationTagsValid": null,
+      "manualSupport": null,
+      "latencyMs": 291,
+      "stageMs": {
+        "keyword": 6,
+        "vector": 283,
+        "fusion": 7,
+        "rerank": 0
+      },
+      "degradation": [
+        "关键词检索不可用"
+      ],
+      "retrieved": [
+        {
+          "sourceIdentifier": "cn-civil-procedure-law:2023-09-01",
+          "sectionPath": "下列人员可以被委托为诉讼代理人： > 第十章对妨害民事诉讼的强制措施 > 第一百一十八条对个人的罚款金额，为人民币十万元以下。对单位的罚款金额，为人民币五万元以上一百万元以下。拘留的期限，为十五日以下。被拘留的人，由人民法院交公安机关看管。在拘留期间，被拘留人承认并改正错误的，人民法院可以决定提前解除拘留。",
+          "similarity": 0.5547560388140672,
+          "vectorRank": 1,
+          "keywordRank": null
+        },
+        {
+          "sourceIdentifier": "spc-civil-procedure-interpretation:2022-04-10",
+          "sectionPath": "八、对妨害民事诉讼的强制措施 > 第一百八十条 人民法院对被拘留人采取拘留措施后，应当在二十四小时内通知其家属；确实无法按时通知或者通知不到的，应当记录在案。",
+          "similarity": 0.551963789702553,
+          "vectorRank": 2,
+          "keywordRank": null
+        }
+      ]
+    }
+  ]
+}

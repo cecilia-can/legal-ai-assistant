@@ -23,6 +23,7 @@
 | 2.1 知识库基础设施面试追问 | [2.1面试文档/2.1-knowledge-base-foundation-interview.md](./2.1面试文档/2.1-knowledge-base-foundation-interview.md) | 20 | 2026-08-09 |
 | 2.2 多格式文档导入与规范化 | [2.2-document-import-normalization.md](./2.2-document-import-normalization.md) | 8 | 2026-08-23 |
 | 2.3 法律结构切片与质量校验 | [2.3-legal-structure-chunking.md](./2.3-legal-structure-chunking.md) | 8 | 2026-09-12 |
+| 2.6 检索评估与优化 | [2.6-retrieval-evaluation.md](./2.6-retrieval-evaluation.md) | 6 | 2026-11-24 |
 | 1.4 聊天列表滚动与回到底部 | [1.4面试文档/1.4-chat-scroll-ux.md](./1.4面试文档/1.4-chat-scroll-ux.md) | — | 2026-07-26 |
 | 1.4 流式观感与展示队列 | [1.4面试文档/1.4-streaming-typewriter-ux.md](./1.4面试文档/1.4-streaming-typewriter-ux.md) | — | 2026-07-27 |
 | 1.4 流式 UI 状态不同步修复 | [1.4面试文档/1.4-streaming-ui-state-desync.md](./1.4面试文档/1.4-streaming-ui-state-desync.md) | — | 2026-07-30 |
