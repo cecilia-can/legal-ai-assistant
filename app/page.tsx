@@ -52,8 +52,8 @@ export default function HomePage() {
   const messagesByConversation = useChatStore(
     (state) => state.messagesByConversation,
   );
-  const streamingConversationId = useChatStore(
-    (state) => state.streamingConversationId,
+  const streamingConversationIds = useChatStore(
+    (state) => state.streamingConversationIds,
   );
   const loadingConversationId = useChatStore(
     (state) => state.loadingConversationId,
@@ -99,7 +99,7 @@ export default function HomePage() {
     messagesByConversation,
     activeId,
   );
-  const isStreaming = streamingConversationId === activeId;
+  const isStreaming = Boolean(activeId && streamingConversationIds[activeId]);
   const isMessagesLoading = loadingConversationId === activeId;
   const isOlderMessagesLoading = loadingOlderConversationId === activeId;
   const hasOlderMessages = Boolean(
@@ -164,14 +164,12 @@ export default function HomePage() {
   }, [activeId, loadMessages]);
 
   async function handleNewChat() {
-    abortStream();
     clearChatError();
     await createConversation();
     setMobileSidebarOpen(false);
   }
 
   function handleSelectConversation(id: string) {
-    abortStream();
     clearChatError();
     selectConversation(id);
     setMobileSidebarOpen(false);
@@ -205,9 +203,7 @@ export default function HomePage() {
 
     const { id } = pendingDeleteConversation;
 
-    if (activeId === id) {
-      abortStream();
-    }
+    abortStream(id);
 
     await deleteConversation(id);
     clearConversationMessages(id);
@@ -256,7 +252,9 @@ export default function HomePage() {
   }
 
   function handleStopStream() {
-    abortStream();
+    if (activeId) {
+      abortStream(activeId);
+    }
   }
 
   useChatKeyboardShortcuts({
@@ -332,6 +330,7 @@ export default function HomePage() {
           <ConversationList
             conversations={conversations}
             activeId={activeId ?? undefined}
+            streamingConversationIds={streamingConversationIds}
             onSelect={handleSelectConversation}
             onDelete={handleDeleteRequest}
             deleteDisabled={

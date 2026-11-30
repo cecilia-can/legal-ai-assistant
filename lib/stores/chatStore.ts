@@ -35,10 +35,10 @@ export type ChatGenerationState = {
 interface ChatState {
   /** 按 conversationId 索引的消息列表 */
   messagesByConversation: Record<string, ChatMessage[]>;
-  /** 当前正在接收 SSE 的会话 ID，null 表示空闲 */
-  streamingConversationId: string | null;
-  /** 当前流式请求对应的服务端生成任务 ID */
-  streamingRunId: string | null;
+  /** 正在接收 SSE 的会话。不同会话可以同时生成。 */
+  streamingConversationIds: Record<string, true>;
+  /** 服务端生成任务 ID，按会话保存。 */
+  streamingRunIdByConversation: Record<string, string | null>;
   /** 服务端生成任务的终态与可执行恢复信息，按会话保存。 */
   generationByConversation: Record<string, ChatGenerationState>;
   /** 正在从 API 加载历史的会话 ID */
@@ -59,7 +59,7 @@ interface ChatState {
   loadOlderMessages: (conversationId: string) => Promise<void>;
   sendMessage: (conversationId: string, content: string) => Promise<void>;
   retryFailedMessage: (conversationId: string) => Promise<void>;
-  abortStream: () => void;
+  abortStream: (conversationId: string) => void;
   regenerateMessage: (
     conversationId: string,
     assistantMessageId: string,
@@ -74,38 +74,14 @@ interface ChatState {
   seedEmptyConversation: (conversationId: string) => void;
 }
 
-let abortController: AbortController | null = null;
-let activeStreamConversationId: string | null = null;
-let activeDisplayQueue: ReturnType<typeof createDisplayQueue> | null = null;
+const abortControllers = new Map<string, AbortController>();
+const displayQueues = new Map<
+  string,
+  ReturnType<typeof createDisplayQueue>
+>();
 
 function createMessageId(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function isPersistedMessageId(id: string): boolean {
-  return !id.startsWith("user-") && !id.startsWith("assistant-");
-}
-
-type ChatStoreSet = (
-  partial:
-    | ChatState
-    | Partial<ChatState>
-    | ((state: ChatState) => ChatState | Partial<ChatState>),
-) => void;
-
-async function deletePersistedMessage(
-  conversationId: string,
-  messageId: string,
-): Promise<void> {
-  const response = await apiFetch(
-    `/api/conversations/${conversationId}/messages/${messageId}`,
-    { method: "DELETE" },
-  );
-  const payload = await parseApiResponse<null>(response);
-
-  if (!response.ok || payload.code !== API_SUCCESS_CODE) {
-    throw new Error(readApiMessage(payload, "删除消息失败，请稍后重试。"));
-  }
 }
 
 function toChatMessage(raw: MessageJson): ChatMessage {
@@ -164,357 +140,26 @@ function clearStreamingIfMatch(
   ) => void,
   conversationId: string,
 ) {
-  set((state) =>
-    state.streamingConversationId === conversationId
-      ? { streamingConversationId: null, streamingRunId: null }
-      : state,
-  );
-}
-
-async function postPersistedRound(
-  conversationId: string,
-  userContent: string,
-  assistantContent: string,
-): Promise<{ user: MessageJson; assistant: MessageJson }> {
-  const response = await apiFetch(`/api/conversations/${conversationId}/messages`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      messages: [
-        { role: "user", content: userContent },
-        { role: "assistant", content: assistantContent },
-      ],
-    }),
-  });
-
-  const payload = await parseApiResponse<{ items: MessageJson[] }>(response);
-
-  if (!response.ok || payload.code !== API_SUCCESS_CODE || !payload.data?.items) {
-    throw new Error(readApiMessage(payload, "保存消息失败，请稍后重试。"));
-  }
-
-  const [user, assistant] = payload.data.items;
-  if (!user || !assistant) {
-    throw new Error("保存消息失败：返回数据不完整。");
-  }
-
-  return { user, assistant };
-}
-
-async function postPersistedAssistant(
-  conversationId: string,
-  assistantContent: string,
-): Promise<MessageJson> {
-  const response = await apiFetch(`/api/conversations/${conversationId}/messages`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ role: "assistant", content: assistantContent }),
-  });
-
-  const payload = await parseApiResponse<MessageJson>(response);
-
-  if (!response.ok || payload.code !== API_SUCCESS_CODE || !payload.data) {
-    throw new Error(readApiMessage(payload, "保存消息失败，请稍后重试。"));
-  }
-
-  return payload.data;
-}
-
-async function finalizeRegenerateRound(
-  set: ChatStoreSet,
-  conversationId: string,
-  assistantTempId: string,
-  assistantContent: string,
-) {
-  if (!assistantContent.trim()) {
-    set((state) => {
-      const current = state.messagesByConversation[conversationId] ?? [];
-      return {
-        messagesByConversation: {
-          ...state.messagesByConversation,
-          [conversationId]: current.filter(
-            (message) => message.id !== assistantTempId,
-          ),
-        },
-      };
-    });
-    return;
-  }
-
   set((state) => {
-    const current = state.messagesByConversation[conversationId] ?? [];
-    return {
-      messagesByConversation: {
-        ...state.messagesByConversation,
-        [conversationId]: current.map((message) =>
-          message.id === assistantTempId
-            ? { ...message, content: assistantContent }
-            : message,
-        ),
-      },
+    if (!state.streamingConversationIds[conversationId]) {
+      return state;
+    }
+
+    const streamingConversationIds = { ...state.streamingConversationIds };
+    const streamingRunIdByConversation = {
+      ...state.streamingRunIdByConversation,
     };
+    delete streamingConversationIds[conversationId];
+    delete streamingRunIdByConversation[conversationId];
+
+    return { streamingConversationIds, streamingRunIdByConversation };
   });
-
-  try {
-    const persisted = await postPersistedAssistant(
-      conversationId,
-      assistantContent,
-    );
-
-    set((state) => {
-      const current = state.messagesByConversation[conversationId] ?? [];
-      return {
-        messagesByConversation: {
-          ...state.messagesByConversation,
-          [conversationId]: current.map((message) =>
-            message.id === assistantTempId
-              ? toChatMessage(persisted)
-              : message,
-          ),
-        },
-      };
-    });
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "保存消息失败，请稍后重试。";
-    set({ error: message });
-  }
-}
-
-async function runAssistantStream(
-  set: ChatStoreSet,
-  options: {
-    conversationId: string;
-    assistantMessageId: string;
-    content?: string;
-    onFinalize: (networkAssistantText: string) => Promise<void>;
-    onStreamError: (assistantMessageId: string) => void;
-  },
-): Promise<void> {
-  const {
-    conversationId,
-    assistantMessageId,
-    content,
-    onFinalize,
-    onStreamError,
-  } = options;
-
-  const controller = new AbortController();
-  abortController = controller;
-  activeStreamConversationId = conversationId;
-
-  let networkAssistantText = "";
-
-  const displayQueue = createDisplayQueue(
-    (chunk) => {
-      appendAssistantChunk(set, conversationId, assistantMessageId, chunk);
-    },
-    () => {
-      if (activeDisplayQueue === displayQueue) {
-        activeDisplayQueue = null;
-      }
-
-      clearStreamingIfMatch(set, conversationId);
-    },
-  );
-
-  activeDisplayQueue = displayQueue;
-
-  try {
-    const response = await apiFetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(
-        content
-          ? { conversationId, content }
-          : { conversationId },
-      ),
-      signal: controller.signal,
-    });
-
-    if (!response.ok) {
-      let message = "AI 回复失败，请稍后重试。";
-
-      try {
-        const payload: unknown = await response.json();
-        if (isApiResponse(payload)) {
-          message = readApiMessage(payload, message);
-        }
-      } catch {
-        // ignore JSON parse errors
-      }
-
-      throw new Error(message);
-    }
-
-    if (!response.body) {
-      throw new Error("AI 响应无效。");
-    }
-
-    const reader = response.body.getReader();
-
-    await consumeSseStream(
-      reader,
-      (event) => {
-        if (
-          controller.signal.aborted ||
-          activeStreamConversationId !== conversationId
-        ) {
-          return;
-        }
-
-        if (event.type === "token") {
-          networkAssistantText += event.text;
-          displayQueue.enqueue(event.text);
-          return;
-        }
-
-        if (event.type === "error") {
-          throw new Error(event.message);
-        }
-      },
-      { signal: controller.signal },
-    );
-
-    if (!controller.signal.aborted) {
-      displayQueue.markNetworkDone();
-      displayQueue.flushSync();
-      clearStreamingIfMatch(set, conversationId);
-      await onFinalize(networkAssistantText);
-    } else {
-      displayQueue.flushSync();
-      displayQueue.cancel();
-      await onFinalize(networkAssistantText);
-      clearStreamingIfMatch(set, conversationId);
-    }
-    } catch (error) {
-      if (error instanceof Error && error.message === "UNAUTHORIZED") {
-        displayQueue.cancel();
-        clearStreamingIfMatch(set, conversationId);
-        return;
-      }
-
-      if (controller.signal.aborted) {
-        displayQueue.flushSync();
-        displayQueue.cancel();
-        await onFinalize(networkAssistantText);
-        clearStreamingIfMatch(set, conversationId);
-        return;
-      }
-
-      displayQueue.cancel();
-      onStreamError(assistantMessageId);
-    const message =
-      error instanceof Error ? error.message : "AI 回复失败，请稍后重试。";
-    set({
-      error: message,
-      streamingConversationId: null,
-    });
-  } finally {
-    if (abortController === controller) {
-      abortController = null;
-      activeStreamConversationId = null;
-    }
-
-    if (activeDisplayQueue === displayQueue) {
-      activeDisplayQueue = null;
-    }
-  }
-}
-
-/**
- * 方案 B：assistant 非空则事务落库 user + assistant 并替换临时 id；
- * assistant 为空则仅移除空占位，不落库。
- * 使用网络侧已收到的完整文本，不等待打字机队列排空，避免刷新只留下 user。
- */
-async function finalizeRound(
-  set: (
-    partial:
-      | ChatState
-      | Partial<ChatState>
-      | ((state: ChatState) => ChatState | Partial<ChatState>),
-  ) => void,
-  conversationId: string,
-  userTempId: string,
-  assistantTempId: string,
-  userContent: string,
-  assistantContent: string,
-) {
-  if (!assistantContent.trim()) {
-    set((state) => {
-      const current = state.messagesByConversation[conversationId] ?? [];
-      return {
-        messagesByConversation: {
-          ...state.messagesByConversation,
-          [conversationId]: current.filter(
-            (message) => message.id !== assistantTempId,
-          ),
-        },
-      };
-    });
-    return;
-  }
-
-  // 先把内存里的 assistant 同步为完整网络文本，再落库
-  set((state) => {
-    const current = state.messagesByConversation[conversationId] ?? [];
-    return {
-      messagesByConversation: {
-        ...state.messagesByConversation,
-        [conversationId]: current.map((message) => {
-          if (message.id === userTempId) {
-            return { ...message, content: userContent };
-          }
-
-          if (message.id === assistantTempId) {
-            return { ...message, content: assistantContent };
-          }
-
-          return message;
-        }),
-      },
-    };
-  });
-
-  try {
-    const persisted = await postPersistedRound(
-      conversationId,
-      userContent,
-      assistantContent,
-    );
-
-    set((state) => {
-      const current = state.messagesByConversation[conversationId] ?? [];
-      const updated = current.map((message) => {
-        if (message.id === userTempId) {
-          return toChatMessage(persisted.user);
-        }
-
-        if (message.id === assistantTempId) {
-          return toChatMessage(persisted.assistant);
-        }
-
-        return message;
-      });
-
-      return {
-        messagesByConversation: {
-          ...state.messagesByConversation,
-          [conversationId]: updated,
-        },
-      };
-    });
-  } catch (error) {
-    const message =
-      error instanceof Error ? error.message : "保存消息失败，请稍后重试。";
-    set({ error: message });
-  }
 }
 
 export const useChatStore = create<ChatState>((set, get) => ({
   messagesByConversation: {},
-  streamingConversationId: null,
-  streamingRunId: null,
+  streamingConversationIds: {},
+  streamingRunIdByConversation: {},
   generationByConversation: {},
   loadingConversationId: null,
   loadingOlderConversationId: null,
@@ -661,7 +306,8 @@ export const useChatStore = create<ChatState>((set, get) => ({
       return;
     }
 
-    get().abortStream();
+    // 同一会话只保留一条流；其他会话的生成不受影响。
+    get().abortStream(conversationId);
 
     const now = new Date();
     const userMessage: ChatMessage = {
@@ -686,8 +332,14 @@ export const useChatStore = create<ChatState>((set, get) => ({
         ...state.messagesByConversation,
         [conversationId]: nextMessages,
       },
-      streamingConversationId: conversationId,
-      streamingRunId: null,
+      streamingConversationIds: {
+        ...state.streamingConversationIds,
+        [conversationId]: true,
+      },
+      streamingRunIdByConversation: {
+        ...state.streamingRunIdByConversation,
+        [conversationId]: null,
+      },
       generationByConversation: {
         ...state.generationByConversation,
         [conversationId]: {
@@ -702,26 +354,27 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
     const controller = new AbortController();
     const clientRequestId = crypto.randomUUID();
-    abortController = controller;
-    activeStreamConversationId = conversationId;
-
-    /** 网络侧已收到的完整 assistant 文本（不受打字机延迟影响） */
-    let networkAssistantText = "";
+    abortControllers.set(conversationId, controller);
+    const clearCurrentStreaming = () => {
+      if (abortControllers.get(conversationId) === controller) {
+        clearStreamingIfMatch(set, conversationId);
+      }
+    };
 
     const displayQueue = createDisplayQueue(
       (chunk) => {
         appendAssistantChunk(set, conversationId, assistantMessage.id, chunk);
       },
       () => {
-        if (activeDisplayQueue === displayQueue) {
-          activeDisplayQueue = null;
+        if (displayQueues.get(conversationId) === displayQueue) {
+          displayQueues.delete(conversationId);
         }
 
-        clearStreamingIfMatch(set, conversationId);
+        clearCurrentStreaming();
       },
     );
 
-    activeDisplayQueue = displayQueue;
+    displayQueues.set(conversationId, displayQueue);
 
     try {
       const response = await apiFetch("/api/chat", {
@@ -756,7 +409,10 @@ export const useChatStore = create<ChatState>((set, get) => ({
 
       const runId = response.headers.get("X-Chat-Run-Id");
       set((state) => ({
-        streamingRunId: runId,
+        streamingRunIdByConversation: {
+          ...state.streamingRunIdByConversation,
+          [conversationId]: runId,
+        },
         generationByConversation: {
           ...state.generationByConversation,
           [conversationId]: {
@@ -774,13 +430,12 @@ export const useChatStore = create<ChatState>((set, get) => ({
         (event) => {
           if (
             controller.signal.aborted ||
-            activeStreamConversationId !== conversationId
+            abortControllers.get(conversationId) !== controller
           ) {
             return;
           }
 
           if (event.type === "token") {
-            networkAssistantText += event.text;
             displayQueue.enqueue(event.text);
             return;
           }
@@ -803,7 +458,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       if (!controller.signal.aborted && streamResult.receivedDone) {
         displayQueue.markNetworkDone();
         displayQueue.flushSync();
-        clearStreamingIfMatch(set, conversationId);
+        clearCurrentStreaming();
         set((state) => ({
           generationByConversation: {
             ...state.generationByConversation,
@@ -817,7 +472,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
       } else {
         displayQueue.flushSync();
         displayQueue.cancel();
-        clearStreamingIfMatch(set, conversationId);
+        clearCurrentStreaming();
         set((state) => ({
           generationByConversation: {
             ...state.generationByConversation,
@@ -833,25 +488,17 @@ export const useChatStore = create<ChatState>((set, get) => ({
     } catch (error) {
       if (error instanceof Error && error.message === "UNAUTHORIZED") {
         displayQueue.cancel();
-        clearStreamingIfMatch(set, conversationId);
+        clearCurrentStreaming();
         return;
       }
 
       if (controller.signal.aborted) {
         displayQueue.flushSync();
         displayQueue.cancel();
-        clearStreamingIfMatch(set, conversationId);
-        set((state) => ({
-          generationByConversation: {
-            ...state.generationByConversation,
-            [conversationId]: {
-              ...state.generationByConversation[conversationId],
-              status: "cancelled",
-              failureReason: null,
-            },
-          },
-        }));
-        await get().loadMessages(conversationId, { force: true });
+        clearCurrentStreaming();
+        if (!abortControllers.has(conversationId)) {
+          await get().loadMessages(conversationId, { force: true });
+        }
         return;
       }
 
@@ -872,14 +519,19 @@ export const useChatStore = create<ChatState>((set, get) => ({
             [conversationId]: withoutEmptyAssistant,
           },
           error: message,
-          streamingConversationId:
-            state.streamingConversationId === conversationId
-              ? null
-              : state.streamingConversationId,
-          streamingRunId:
-            state.streamingConversationId === conversationId
-              ? null
-              : state.streamingRunId,
+          ...(abortControllers.get(conversationId) === controller
+            ? (() => {
+                const streamingConversationIds = {
+                  ...state.streamingConversationIds,
+                };
+                const streamingRunIdByConversation = {
+                  ...state.streamingRunIdByConversation,
+                };
+                delete streamingConversationIds[conversationId];
+                delete streamingRunIdByConversation[conversationId];
+                return { streamingConversationIds, streamingRunIdByConversation };
+              })()
+            : {}),
           generationByConversation: {
             ...state.generationByConversation,
             [conversationId]: {
@@ -892,13 +544,12 @@ export const useChatStore = create<ChatState>((set, get) => ({
       });
       await get().loadMessages(conversationId, { force: true });
     } finally {
-      if (abortController === controller) {
-        abortController = null;
-        activeStreamConversationId = null;
+      if (abortControllers.get(conversationId) === controller) {
+        abortControllers.delete(conversationId);
       }
 
-      if (activeDisplayQueue === displayQueue) {
-        activeDisplayQueue = null;
+      if (displayQueues.get(conversationId) === displayQueue) {
+        displayQueues.delete(conversationId);
       }
     }
   },
@@ -912,22 +563,37 @@ export const useChatStore = create<ChatState>((set, get) => ({
     await get().sendMessage(conversationId, generation.retryContent);
   },
 
-  abortStream: () => {
-    if (abortController) {
-      abortController.abort();
-      abortController = null;
-    }
+  abortStream: (conversationId) => {
+    abortControllers.get(conversationId)?.abort();
+    abortControllers.delete(conversationId);
 
-    // 先冲刷展示队列，避免 abort 丢掉已收到但未上屏的 token（方案 B 需落库半截）
-    activeDisplayQueue?.flushSync();
-    activeDisplayQueue?.cancel();
-    activeDisplayQueue = null;
-    activeStreamConversationId = null;
-    set({ streamingConversationId: null, streamingRunId: null });
+    // 先冲刷展示队列，避免 abort 丢掉已收到但未上屏的 token。
+    const displayQueue = displayQueues.get(conversationId);
+    displayQueue?.flushSync();
+    displayQueue?.cancel();
+    displayQueues.delete(conversationId);
+    clearStreamingIfMatch(set, conversationId);
+    set((state) => {
+      const generation = state.generationByConversation[conversationId];
+      if (!generation || generation.status !== "generating") {
+        return state;
+      }
+
+      return {
+        generationByConversation: {
+          ...state.generationByConversation,
+          [conversationId]: {
+            ...generation,
+            status: "cancelled",
+            failureReason: null,
+          },
+        },
+      };
+    });
   },
 
   regenerateMessage: async (conversationId, assistantMessageId) => {
-    get().abortStream();
+    get().abortStream(conversationId);
 
     const messages = get().messagesByConversation[conversationId] ?? [];
     const assistantIndex = messages.findIndex(

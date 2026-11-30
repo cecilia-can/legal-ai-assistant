@@ -5,6 +5,8 @@ import { EmptyState } from "@/components/ui/EmptyState";
 interface ConversationListProps {
   conversations: Conversation[];
   activeId?: string;
+  /** 后台生成中的会话，用于让用户知道切走后任务仍在运行。 */
+  streamingConversationIds?: Record<string, true>;
   onSelect?: (id: string) => void;
   onDelete?: (id: string) => void;
   deleteDisabled?: boolean;
@@ -23,6 +25,7 @@ function formatTime(date: Date): string {
 export function ConversationList({
   conversations,
   activeId,
+  streamingConversationIds = {},
   onSelect,
   onDelete,
   deleteDisabled = false,
@@ -41,6 +44,7 @@ export function ConversationList({
     <ul className="flex flex-col gap-1 p-2" role="list">
       {conversations.map((conversation) => {
         const isActive = conversation.id === activeId;
+        const isStreaming = Boolean(streamingConversationIds[conversation.id]);
 
         return (
           <li key={conversation.id}>
@@ -57,7 +61,14 @@ export function ConversationList({
                   isActive ? "text-foreground" : "text-foreground"
                 }`}
               >
-                <p className="truncate text-sm font-medium">{conversation.title}</p>
+                <p className="flex items-center gap-1.5 truncate text-sm font-medium">
+                  <span className="truncate">{conversation.title}</span>
+                  {isStreaming ? (
+                    <span className="shrink-0 text-xs font-normal text-primary">
+                      生成中
+                    </span>
+                  ) : null}
+                </p>
                 <p className="mt-1 text-xs text-muted">
                   {formatTime(conversation.updatedAt)}
                 </p>
