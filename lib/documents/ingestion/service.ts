@@ -10,6 +10,8 @@ import { getIngestionConfig } from "./config";
 import { runOcr } from "./ocr";
 import { parseDocumentFile, parsePdfDocument, sourceTypeFromPath } from "./parsers";
 import { attachRenderedPdfPageLocations, renderWordToPdf } from "./render";
+import { annotateContractTemplatePlaceholders } from "./template-placeholders";
+import { normalizeContractPdfTemplateLayout } from "./template-pdf-layout";
 import {
   assertReadableFile,
   sha256File,
@@ -247,6 +249,8 @@ export async function ingestDocument(
       filePath,
       explicitCategory: input.category,
     });
+    normalized = normalizeContractPdfTemplateLayout(normalized, categoryClassification.category);
+    normalized = annotateContractTemplatePlaceholders(normalized, categoryClassification.category);
     normalized.metadata = {
       ...normalized.metadata,
       category: categoryClassification.category,
@@ -264,7 +268,7 @@ export async function ingestDocument(
         status,
         errorMessage: null,
         category: categoryClassification.category,
-        parserVersion: "document-ingestion-v3",
+        parserVersion: "document-ingestion-v4",
         normalizationVersion: normalized.schemaVersion,
         normalizedUri: artifact.relativeUri,
         normalizedContentHash: artifact.contentHash,
@@ -306,7 +310,7 @@ export async function ingestDocument(
       data: {
         status: statusForError(ingestionError),
         errorMessage: ingestionError.message,
-        parserVersion: "document-ingestion-v3",
+        parserVersion: "document-ingestion-v4",
       },
     });
     throw ingestionError;

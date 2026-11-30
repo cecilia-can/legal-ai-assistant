@@ -17,6 +17,7 @@ import type {
   NormalizedDocument,
   NormalizedPage,
   ParserOutput,
+  PdfLayoutFeature,
   PdfPageClassification,
 } from "./types";
 import { NORMALIZED_DOCUMENT_SCHEMA_VERSION } from "./types";
@@ -268,8 +269,10 @@ function normalizeHtmlDocument(
     if (tagName === "table") {
       const rows: string[] = [];
       node.find("tr").each((__, row) => {
-        const cells = $(row).find("th, td").map((___, cell) => cleanInlineText($(cell).text())).get().filter(Boolean);
-        if (cells.length) rows.push(cells.join(" | "));
+        // Preserve cell positions (including blanks) so normalization can
+        // distinguish an unfilled template cell from a missing column.
+        const cells = $(row).find("th, td").map((___, cell) => cleanInlineText($(cell).text())).get();
+        if (cells.some(Boolean)) rows.push(cells.join(" | "));
       });
       const text = rows.join("\n").trim();
       if (text) {
@@ -372,8 +375,8 @@ export async function parseDocxDocument(
     for (const node of nodes) {
       if (node.startsWith("<w:tbl")) {
         const rows = (node.match(/<w:tr\b[\s\S]*?<\/w:tr>/g) ?? []).map((row) =>
-          (row.match(/<w:tc\b[\s\S]*?<\/w:tc>/g) ?? []).map(extractXmlText).filter(Boolean).join(" | "),
-        ).filter(Boolean);
+          (row.match(/<w:tc\b[\s\S]*?<\/w:tc>/g) ?? []).map(extractXmlText),
+        ).filter((cells) => cells.some(Boolean)).map((cells) => cells.join(" | "));
         if (rows.length) {
           tableNumber += 1;
           blocks.push(enrichBlock({ kind: "table", text: rows.join("\n"), locator: `table:${tableNumber}`, paragraphType: "table" }, state));
@@ -423,6 +426,7 @@ interface PdfTextPage {
   pageNumber: number;
   text: string;
   blocks: NormalizedBlock[];
+  layoutFeatures?: PdfLayoutFeature[];
 }
 
 interface PdfTextItem {
@@ -440,6 +444,120 @@ interface PdfTextLine {
   width: number;
   height: number;
   fontName?: string;
+  runs?: Array<{ text: string; x: number; y: number; width: number; height: number }>;
+}
+
+type PdfTransform = [number, number, number, number, number, number];
+
+function numericValues(value: unknown): number[] {
+  if (Array.isArray(value)) return value.filter((item): item is number => typeof item === "number");
+  if (ArrayBuffer.isView(value)) return Array.from(value as unknown as ArrayLike<number>);
+  return [];
+}
+
+function multiplyPdfTransforms(left: PdfTransform, right: PdfTransform): PdfTransform {
+  const [a, b, c, d, e, f] = left;
+  const [A, B, C, D, E, F] = right;
+  return [a * A + c * B, b * A + d * B, a * C + c * D, b * C + d * D, a * E + c * F + e, b * E + d * F + f];
+}
+
+function transformPdfPoint([a, b, c, d, e, f]: PdfTransform, x: number, y: number): [number, number] {
+  return [a * x + c * y + e, b * x + d * y + f];
+}
+
+function transformedBounds(bounds: number[], transform: PdfTransform): [number, number, number, number] | undefined {
+  if (bounds.length < 4 || !bounds.every(Number.isFinite)) return undefined;
+  const [left, bottom, right, top] = bounds;
+  const points = [
+    transformPdfPoint(transform, left!, bottom!),
+    transformPdfPoint(transform, left!, top!),
+    transformPdfPoint(transform, right!, bottom!),
+    transformPdfPoint(transform, right!, top!),
+  ];
+  return [
+    Math.min(...points.map(([x]) => x)),
+    Math.min(...points.map(([, y]) => y)),
+    Math.max(...points.map(([x]) => x)),
+    Math.max(...points.map(([, y]) => y)),
+  ];
+}
+
+function closeEnough(left: number, right: number, tolerance = 1.5) {
+  return Math.abs(left - right) <= tolerance;
+}
+
+/**
+ * Turns conservative ruled-table rectangles into cells. This is deliberately
+ * limited to fully enclosed boxes so decorative rules are never called cells.
+ */
+function tableCellsFromLines(lines: PdfLayoutFeature[]): PdfLayoutFeature[] {
+  const horizontal = lines.filter((line) => line.kind === "horizontal_line");
+  const vertical = lines.filter((line) => line.kind === "vertical_line");
+  const cells: PdfLayoutFeature[] = [];
+  for (let first = 0; first < horizontal.length; first += 1) {
+    for (let second = first + 1; second < horizontal.length; second += 1) {
+      const top = horizontal[first]!;
+      const bottom = horizontal[second]!;
+      const topY = (top.bbox[1] + top.bbox[3]) / 2;
+      const bottomY = (bottom.bbox[1] + bottom.bbox[3]) / 2;
+      const height = Math.abs(topY - bottomY);
+      if (height < 8 || height > 80) continue;
+      const left = Math.max(top.bbox[0], bottom.bbox[0]);
+      const right = Math.min(top.bbox[2], bottom.bbox[2]);
+      if (right - left < 20) continue;
+      const boundaries = vertical
+        .filter((line) => line.bbox[1] <= Math.min(topY, bottomY) + 1.5 && line.bbox[3] >= Math.max(topY, bottomY) - 1.5)
+        .map((line) => (line.bbox[0] + line.bbox[2]) / 2)
+        .filter((x) => x >= left - 1.5 && x <= right + 1.5)
+        .sort((a, b) => a - b);
+      for (let index = 1; index < boundaries.length; index += 1) {
+        const x1 = boundaries[index - 1]!;
+        const x2 = boundaries[index]!;
+        if (x2 - x1 < 12) continue;
+        if (!cells.some((cell) => closeEnough(cell.bbox[0], x1) && closeEnough(cell.bbox[2], x2) && closeEnough(cell.bbox[1], Math.min(topY, bottomY)) && closeEnough(cell.bbox[3], Math.max(topY, bottomY)))) {
+          cells.push({ kind: "table_cell", bbox: [x1, Math.min(topY, bottomY), x2, Math.max(topY, bottomY)], source: "pdf_operator_list" });
+        }
+      }
+    }
+  }
+  return cells;
+}
+
+/** Extracts vector rules from PDF.js operators without rasterising the page. */
+export function pdfLayoutFeaturesFromOperatorList(
+  operators: { fnArray: number[]; argsArray: unknown[] },
+  ops: Record<string, number>,
+): PdfLayoutFeature[] {
+  const save = ops.save;
+  const restore = ops.restore;
+  const transform = ops.transform;
+  const constructPath = ops.constructPath;
+  let current: PdfTransform = [1, 0, 0, 1, 0, 0];
+  const stack: PdfTransform[] = [];
+  const features: PdfLayoutFeature[] = [];
+  for (let index = 0; index < operators.fnArray.length; index += 1) {
+    const operation = operators.fnArray[index];
+    const args = operators.argsArray[index];
+    if (operation === save) {
+      stack.push([...current] as PdfTransform);
+    } else if (operation === restore) {
+      current = stack.pop() ?? current;
+    } else if (operation === transform) {
+      const values = numericValues(args);
+      if (values.length >= 6) current = multiplyPdfTransforms(current, values.slice(0, 6) as PdfTransform);
+    } else if (operation === constructPath && Array.isArray(args)) {
+      const bounds = numericValues(args[2]);
+      const bbox = transformedBounds(bounds, current);
+      if (!bbox) continue;
+      const width = bbox[2] - bbox[0];
+      const height = bbox[3] - bbox[1];
+      if (width >= 20 && height <= 2.5) features.push({ kind: "horizontal_line", bbox, source: "pdf_operator_list" });
+      // Compact form rows often have a height of only 16-18 PDF points.
+      if (height >= 8 && width <= 2.5) features.push({ kind: "vertical_line", bbox, source: "pdf_operator_list" });
+    }
+  }
+  const uniqueLines = features.filter((feature, index) => !features.slice(0, index).some((other) => other.kind === feature.kind && other.bbox.every((value, dimension) => closeEnough(value, feature.bbox[dimension]!))));
+  return [...uniqueLines, ...tableCellsFromLines(uniqueLines)];
 }
 
 const CASE_SECTION_HEADINGS: Record<string, NonNullable<NormalizedBlock["semanticRole"]>> = {
@@ -493,7 +611,11 @@ export function pdfTextItemsToLines(items: unknown[]): PdfTextLine[] {
       }
       const x = Math.min(...ordered.map((fragment) => fragment.x));
       const right = Math.max(...ordered.map((fragment) => fragment.x + fragment.width));
-      return { text: cleanInlineText(text), x, y: row.y, width: Math.max(0, right - x), height: row.height, fontName: ordered[0]?.fontName };
+      return {
+        text: cleanInlineText(text), x, y: row.y, width: Math.max(0, right - x), height: row.height,
+        fontName: ordered[0]?.fontName,
+        runs: ordered.map(({ text: runText, x: runX, y: runY, width: runWidth, height: runHeight }) => ({ text: runText, x: runX, y: runY, width: runWidth, height: runHeight })),
+      };
     })
     .filter((line) => line.text);
 }
@@ -550,12 +672,71 @@ function isPdfListItem(text: string) {
   return /^(?:[（(][一二三四五六七八九十百千万零〇\d]+[）)]|\d+(?:\.\d+)*[、.])/.test(text.replace(/\s+/g, ""));
 }
 
+function isPdfProvisionStart(text: string) {
+  return /^第[一二三四五六七八九十百千万零〇\d]+(?:条|编|章|节|部分)/.test(text.replace(/\s+/g, ""));
+}
+
+function endsPdfSentence(text: string) {
+  return /[。；！？!?]$/.test(text.trim());
+}
+
 function pageLineKey(text: string) {
   return text.replace(/第\s*\d+\s*页/g, "").replace(/\s+/g, "").trim();
 }
 
 function isPageNumberLine(text: string) {
-  return /^第\s*\d+\s*页$/.test(text.trim());
+  return /^(?:第\s*\d+\s*页|[—–－-]?\s*\d{1,4}\s*[—–－-]?)$/.test(text.trim());
+}
+
+function repeatedEdgeRole(index: number, total: number, text: string, repeatedHeaders: Set<string>) {
+  if (!repeatedHeaders.has(pageLineKey(text))) return undefined;
+  if (index < 3) return "header" as const;
+  if (index >= total - 3) return "footer" as const;
+  return "watermark" as const;
+}
+
+function repeatedUnit(text: string) {
+  for (let length = 3; length <= Math.floor(text.length / 2); length += 1) {
+    if (text.length % length !== 0) continue;
+    const unit = text.slice(0, length);
+    if (unit.repeat(text.length / length) === text) return unit;
+  }
+  return undefined;
+}
+
+function repeatedWatermarkKeys(repeatedHeaders: Set<string>) {
+  const keys = new Set<string>();
+  for (const header of repeatedHeaders) {
+    const unit = repeatedUnit(header);
+    if (unit) {
+      keys.add(header);
+      keys.add(unit);
+    }
+  }
+  return [...keys].sort((left, right) => right.length - left.length);
+}
+
+/**
+ * Repeated text near a page edge is often a running header, but legal tables
+ * of contents repeat the exact chapter and section titles used in the body.
+ * A structural heading must therefore remain available to normalization even
+ * when it appears on multiple pages.
+ */
+export function repeatedPdfHeaderKeys(pages: Array<{ lines: Array<Pick<PdfTextLine, "text">> }>) {
+  const counts = new Map<string, number>();
+  for (const page of pages) {
+    // A short final page belongs to both slices. Count each physical line at
+    // most once, otherwise a single final sentence is falsely "repeated".
+    const candidates = [...new Set([...page.lines.slice(0, 3), ...page.lines.slice(-3)])];
+    for (const line of candidates) {
+      // A complete legal sentence may recur at page boundaries. Preserve it as
+      // body text even if it repeats; running text is normally label-like.
+      if (looksLikeHeading(line.text) || isPdfProvisionStart(line.text) || endsPdfSentence(line.text)) continue;
+      const key = pageLineKey(line.text);
+      if (key.length >= 3) counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+  }
+  return new Set([...counts].filter(([, count]) => count >= 2).map(([key]) => key));
 }
 
 export function pdfBlocksFromLines(
@@ -567,13 +748,14 @@ export function pdfBlocksFromLines(
   const blocks: NormalizedBlock[] = [];
   let blockNumber = 0;
   let current: PdfTextLine[] = [];
-  const visibleLines = lines.filter((line) => {
-    const key = pageLineKey(line.text);
-    return !isPageNumberLine(line.text) && !(key.length >= 3 && repeatedHeaders.has(key));
-  });
+  // Page numbers are layout-only and have no source meaning. In contrast,
+  // repeated running headers and footers remain in the normalized artifact so
+  // their classification is auditable; chunking excludes their layoutRole.
+  const visibleLines = lines.filter((line) => !isPageNumberLine(line.text));
   const pageWidth = Math.max(...visibleLines.map((line) => line.x + line.width), 1);
   const bodyHeight = median(visibleLines.map((line) => line.height)) || 10;
   const typicalGap = median(visibleLines.slice(1).map((line, index) => visibleLines[index]!.y - line.y).filter((gap) => gap > 0)) || bodyHeight * 1.2;
+  const watermarkKeys = repeatedWatermarkKeys(repeatedHeaders);
   const flush = () => {
     if (!current.length) return;
     blockNumber += 1;
@@ -589,16 +771,62 @@ export function pdfBlocksFromLines(
       sourcePage: pageNumber,
       paragraphType: isPdfListItem(text) ? "list-item" : "body",
       bbox: [x, y, right, top],
+      layoutTextRuns: current.flatMap((line) => line.runs ?? []),
     }, state));
     current = [];
   };
 
   let previousBodyLine: PdfTextLine | undefined;
   for (let index = 0; index < visibleLines.length; index += 1) {
-    const line = visibleLines[index]!;
+    let line = visibleLines[index]!;
+    const embeddedWatermarks = watermarkKeys.filter((key) => line.text !== key && line.text.includes(key));
+    if (embeddedWatermarks.length) {
+      flush();
+      for (const text of embeddedWatermarks) {
+        blockNumber += 1;
+        blocks.push({ kind: "text", text, locator: `page:${pageNumber}:block:${blockNumber}`, sourcePage: pageNumber, paragraphType: "text", layoutRole: "watermark", bbox: [line.x, line.y, line.x + line.width, line.y + line.height], layoutTextRuns: line.runs ?? [] });
+      }
+      line = { ...line, text: cleanText(embeddedWatermarks.reduce((value, key) => value.replaceAll(key, ""), line.text)) };
+      if (!line.text) {
+        previousBodyLine = undefined;
+        continue;
+      }
+    }
+    const layoutRole = repeatedEdgeRole(index, visibleLines.length, line.text, repeatedHeaders);
+    if (layoutRole) {
+      flush();
+      blockNumber += 1;
+      blocks.push({
+        kind: "text",
+        text: line.text,
+        locator: `page:${pageNumber}:block:${blockNumber}`,
+        sourcePage: pageNumber,
+        paragraphType: "text",
+        layoutRole,
+        bbox: [line.x, line.y, line.x + line.width, line.y + line.height],
+        layoutTextRuns: line.runs ?? [],
+      });
+      previousBodyLine = undefined;
+      continue;
+    }
     const knownSection = knownCaseSection(line.text);
     const confidence = headingScore(line, index, visibleLines, pageWidth, bodyHeight, typicalGap);
-    if (knownSection || confidence >= 3) {
+    const verticalGap = previousBodyLine ? previousBodyLine.y - line.y : 0;
+    const isVisualContinuation = Boolean(
+      current.length && previousBodyLine && !endsPdfSentence(previousBodyLine.text)
+      && verticalGap <= Math.max(typicalGap * 1.35, Math.max(previousBodyLine.height, line.height) * 1.7),
+    );
+    // A visual line can be short, left-aligned, and lack punctuation simply
+    // because the PDF wrapped a paragraph to fit its page width.  Require a
+    // stronger layout signal for an inferred heading; known legal headings
+    // keep their explicit treatment below.
+    const isExplicitHeading = Boolean(knownSection) || looksLikeHeading(line.text);
+    const isInferredLayoutHeading = !isPdfListItem(line.text)
+      && !isPdfProvisionStart(line.text)
+      && !endsPdfSentence(line.text)
+      && !isVisualContinuation
+      && confidence >= 4;
+    if (isExplicitHeading || isInferredLayoutHeading) {
       flush();
       blockNumber += 1;
       const headingText = knownSection?.label ?? line.text;
@@ -611,6 +839,7 @@ export function pdfBlocksFromLines(
         headingConfidence: confidence,
         ...(knownSection ? { semanticRole: knownSection.semanticRole } : {}),
         bbox: [line.x, line.y, line.x + line.width, line.y + line.height],
+        layoutTextRuns: line.runs ?? [],
       }, state));
       if (knownSection?.remainder) {
         current.push({ ...line, text: knownSection.remainder });
@@ -618,7 +847,10 @@ export function pdfBlocksFromLines(
       previousBodyLine = line;
       continue;
     }
-    const verticalGap = previousBodyLine ? previousBodyLine.y - line.y : 0;
+    // A new article/clause/list item starts a distinct logical unit, but its
+    // wrapped continuation lines belong to that same unit.  This avoids both
+    // cross-clause merging and treating every visual line as a heading.
+    if ((isPdfProvisionStart(line.text) || isPdfListItem(line.text)) && current.length) flush();
     // Use the page's measured leading rather than a fixed threshold. This
     // keeps wrapped lines together while separating visually distinct paragraphs.
     if (current.length && verticalGap > Math.max(typicalGap * 1.55, Math.max(previousBodyLine?.height ?? 0, line.height) * 2.2)) flush();
@@ -687,7 +919,7 @@ export async function extractPdfPages(
       throw new DocumentIngestionError("PDF 页数超过 2000 页处理限制，请拆分后导入。", "INVALID_INPUT");
     }
     let extractedCharacters = 0;
-    const extractedPages: Array<{ pageNumber: number; lines: PdfTextLine[] }> = [];
+    const extractedPages: Array<{ pageNumber: number; lines: PdfTextLine[]; layoutFeatures: PdfLayoutFeature[] }> = [];
     const state: StructureState = { sections: [] };
 
     for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
@@ -698,24 +930,24 @@ export async function extractPdfPages(
         await loadingTask.destroy();
         throw new DocumentIngestionError("PDF 提取内容过大，请拆分后导入。", "INVALID_INPUT");
       }
-      extractedPages.push({ pageNumber, lines: pdfTextItemsToLines(content.items) });
+      const operators = await page.getOperatorList();
+      const layoutFeatures = pdfLayoutFeaturesFromOperatorList(
+        operators as unknown as { fnArray: number[]; argsArray: unknown[] },
+        (pdfjs as unknown as { OPS: Record<string, number> }).OPS,
+      );
+      extractedPages.push({ pageNumber, lines: pdfTextItemsToLines(content.items), layoutFeatures });
       page.cleanup();
     }
 
-    const repeatedHeaderCounts = new Map<string, number>();
-    for (const page of extractedPages) {
-      const candidates = [...page.lines.slice(0, 3), ...page.lines.slice(-3)];
-      for (const line of candidates) {
-        const key = pageLineKey(line.text);
-        if (key.length >= 3) repeatedHeaderCounts.set(key, (repeatedHeaderCounts.get(key) ?? 0) + 1);
-      }
-    }
-    const repeatedHeaders = new Set(
-      [...repeatedHeaderCounts].filter(([, count]) => count >= 2).map(([key]) => key),
-    );
+    const repeatedHeaders = repeatedPdfHeaderKeys(extractedPages);
     const pages: PdfTextPage[] = extractedPages.map((page) => {
       const blocks = pdfBlocksFromLines(page.pageNumber, page.lines, repeatedHeaders, state);
-      return { pageNumber: page.pageNumber, text: blocks.map((block) => block.text).join("\n"), blocks };
+      return {
+        pageNumber: page.pageNumber,
+        text: blocks.map((block) => block.text).join("\n"),
+        blocks,
+        ...(page.layoutFeatures.length ? { layoutFeatures: page.layoutFeatures } : {}),
+      };
     });
     markPdfParagraphContinuations(pages);
 
@@ -723,7 +955,7 @@ export async function extractPdfPages(
     return {
       pages,
       classification,
-      imageOnlyPageNumbers: pages
+    imageOnlyPageNumbers: pages
         .filter((page) => page.text.length < MIN_PAGE_TEXT_LENGTH)
         .map((page) => page.pageNumber),
     };
@@ -825,6 +1057,7 @@ export async function parsePdfDocument(
       pageNumber: page.pageNumber,
       text: page.text,
       blocks: page.blocks,
+      ...(page.layoutFeatures?.length ? { layoutFeatures: page.layoutFeatures } : {}),
     })),
     { ...metadata, pdfPageClassification: extracted.classification },
   );

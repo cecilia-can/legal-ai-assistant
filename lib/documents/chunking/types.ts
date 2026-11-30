@@ -1,7 +1,13 @@
-import type { NormalizedBlock, NormalizedDocument } from "../ingestion/types";
+import type { NormalizedBlock, NormalizedDocument, TemplatePlaceholderDescriptor } from "../ingestion/types";
 
-export const CHUNKING_STRATEGY_VERSION = "legal-structure-v2";
+export const CHUNKING_STRATEGY_VERSION = "legal-structure-v12";
 export const DEFAULT_MAX_CHUNK_CHARACTERS = 1_800;
+export const CATEGORY_MAX_CHUNK_CHARACTERS = {
+  statute: 1_200,
+  case: 900,
+  contract: 1_000,
+  general: 1_000,
+} as const;
 
 export type LegalDocumentKind = "statute" | "case" | "contract" | "general";
 export type ChunkingStrategyName = LegalDocumentKind;
@@ -45,6 +51,8 @@ export interface StructureLocator extends SourceRange {
   parentNodeId?: string;
   fragmentIndex?: number;
   fragmentCount?: number;
+  /** Derived metadata for template fields that were not filled in the source. */
+  templatePlaceholders?: TemplatePlaceholderDescriptor[];
 }
 
 export interface StructureNode {
@@ -54,6 +62,7 @@ export interface StructureNode {
   source: SourceRange;
   locator: StructureLocator;
   blocks: NormalizedBlock[];
+  templatePlaceholders?: TemplatePlaceholderDescriptor[];
 }
 
 export interface ChunkCandidate {
@@ -61,6 +70,7 @@ export interface ChunkCandidate {
   sectionPath: string;
   locator: StructureLocator;
   source: SourceRange;
+  templatePlaceholders?: TemplatePlaceholderDescriptor[];
 }
 
 export interface ChunkingConfig {

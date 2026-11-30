@@ -28,6 +28,31 @@ export type NormalizedSemanticRole =
   | "case_reasoning"
   | "case_index";
 
+/** A derived marker for a field deliberately left blank in a contract template. */
+export type TemplatePlaceholderKind = "underline" | "ellipsis" | "fill_line" | "empty_table_cell";
+
+/** Geometry extracted from PDF drawing operators; coordinates use PDF space. */
+export interface PdfLayoutFeature {
+  kind: "horizontal_line" | "vertical_line" | "table_cell";
+  bbox: [number, number, number, number];
+  source: "pdf_operator_list";
+}
+
+export interface TemplatePlaceholderDescriptor {
+  kind: TemplatePlaceholderKind;
+  /** Nearby source label when extraction makes one available; never inferred. */
+  label?: string;
+  /** The extracted placeholder characters, or an empty string for a blank cell. */
+  sourceText: string;
+  /** Character offsets within the block when the source has a text range. */
+  charFrom?: number;
+  charTo?: number;
+  /** PDF geometry for a blank table cell or vector fill line, when available. */
+  sourceBbox?: [number, number, number, number];
+  /** Signals that this is parser-derived metadata rather than contract content. */
+  derived: true;
+}
+
 export interface NormalizedBlock {
   kind: NormalizedBlockKind;
   text: string;
@@ -53,13 +78,25 @@ export interface NormalizedBlock {
   /** True when this block continues a paragraph that began on the preceding PDF page. */
   continuesPreviousParagraph?: boolean;
   bbox?: [number, number, number, number] | null;
+  /** Transient PDF text geometry used while layout normalization reconstructs fields. */
+  layoutTextRuns?: Array<{ text: string; x: number; y: number; width: number; height: number }>;
+  /** Text-layer value before a geometry-verified template-layout correction. */
+  rawText?: string;
   confidence?: number | null;
+  /** Template fields deliberately left unfilled; source text itself is unchanged. */
+  templatePlaceholders?: TemplatePlaceholderDescriptor[];
+  /** Standalone fill-line artifact in a contract template; retained for audit. */
+  templateLayoutArtifact?: "blank_line";
+  /** Repeated running text retained for audit but excluded from retrieval chunks. */
+  layoutRole?: "header" | "footer" | "watermark";
 }
 
 export interface NormalizedPage {
   pageNumber: number | null;
   text: string;
   blocks: NormalizedBlock[];
+  /** Optional vector layout retained for audit and template normalization. */
+  layoutFeatures?: PdfLayoutFeature[];
 }
 
 export interface NormalizedDocument {

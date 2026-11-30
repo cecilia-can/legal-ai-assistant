@@ -23,6 +23,11 @@ function markdown(preview: Awaited<ReturnType<typeof previewDocumentChunks>>) {
   if (preview.chunkSet.qualityIssues) lines.push("", "## 质量提示", "", "```json", JSON.stringify(preview.chunkSet.qualityIssues, null, 2), "```");
   for (const chunk of preview.chunkSet.chunks) {
     lines.push("", `## 切片 ${chunk.ordinal + 1}`, "", `- 页码：${chunk.pageFrom ?? "未知"}–${chunk.pageTo ?? "未知"}`, `- 章节 / 条款：${chunk.sectionPath || "未识别"}`, `- 内容哈希：\`${chunk.contentHash}\``, "", chunk.text);
+    const placeholders = (chunk.locator as { templatePlaceholders?: Array<{ label?: string; kind: string; sourceBbox?: number[] }> } | null)?.templatePlaceholders;
+    if (placeholders?.length) {
+      const names = { underline: "文字下划线", ellipsis: "文字省略号", fill_line: "PDF 绘制填写线", empty_table_cell: "空表格单元格" } as const;
+      lines.push("", `- 模板未填写字段（派生标记）：${[...new Set(placeholders.map((item) => `${item.label ?? "未命名字段"}（${names[item.kind as keyof typeof names] ?? item.kind}）`))].join("、")}`);
+    }
   }
   return `${lines.join("\n")}\n`;
 }
