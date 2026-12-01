@@ -12,7 +12,8 @@ describe("RAG 来源快照", () => {
   it("编号与实际送入上下文的文本一一对应，跳过空切片", () => {
     const context = buildRagContext([{ ...result, text: " " }, result, { ...result, chunkId: "chunk-2", text: "第八十四条 责令退还。" }]);
     expect(context?.sources.map((source) => source.number)).toEqual([1, 2]);
-    expect(context?.sources.map((source) => source.text)).toEqual([result.text, "第八十四条 责令退还。"]);
+    const internalSources = context?.sources.filter((source) => source.kind !== "official") ?? [];
+    expect(internalSources.map((source) => source.text)).toEqual([result.text, "第八十四条 责令退还。"]);
     expect(context?.content).toContain("[来源1] 劳动合同法");
     expect(context?.content).toContain("[来源2] 劳动合同法");
     expect(context?.sourceCount).toBe(2);
@@ -28,6 +29,7 @@ describe("RAG 来源快照", () => {
     }]);
     expect(context?.content).toContain("模板状态：以下字段未填写：违约责任");
     expect(context?.content).toContain("不得据此推断具体金额、比例、日期或责任内容");
-    expect(context?.sources[0].text).toBe(text);
+    const source = context?.sources[0];
+    expect(source?.kind === "official" ? undefined : source?.text).toBe(text);
   });
 });

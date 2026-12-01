@@ -40,9 +40,13 @@ export function classifyDocumentCategory(input: {
   filePath: string;
   explicitCategory?: string;
 }): DocumentCategoryClassification {
-  if (input.explicitCategory?.trim()) {
+  const explicitCategory = input.explicitCategory?.trim();
+  // The upload form historically persisted its default “通用” choice as an
+  // explicit value. Treat that default as no preference so a clear filename
+  // and document body can still activate contract-specific normalization.
+  if (explicitCategory && explicitCategory !== "通用") {
     return {
-      category: input.explicitCategory.trim(),
+      category: explicitCategory,
       confidence: 1,
       signals: ["用户通过 --category 显式指定"],
       needsReview: false,
@@ -72,7 +76,7 @@ export function classifyDocumentCategory(input: {
   if (chapters) addSignal(scores, signals, "法规", Math.min(3, chapters), `命中 ${chapters} 个章节编号`);
 
   if (/合同|协议|模板/.test(filename) || /[\\/]contract[\\/]/i.test(directory)) {
-    addSignal(scores, signals, "合同", 3, "文件名或目录包含合同特征");
+    addSignal(scores, signals, "合同", 7, "文件名或目录包含合同特征");
   }
   const parties = Number(/甲方/.test(text)) + Number(/乙方/.test(text));
   if (parties >= 2) addSignal(scores, signals, "合同", 2, "正文同时包含甲方和乙方");

@@ -14,6 +14,7 @@
     "db:down": "docker compose down",
     "db:reset": "docker compose down -v",
     "ingest:document": "tsx scripts/ingest-document.ts",
+    "renormalize:contract-template": "tsx scripts/renormalize-contract-template.ts",
     "chunk:document": "tsx scripts/chunk-document.ts",
     "embed:documents": "tsx scripts/embed-documents.ts",
     "knowledge:worker": "tsx scripts/run-knowledge-worker.ts",

@@ -6,6 +6,8 @@ const mocks = vi.hoisted(() => ({
   memoryEnabled: vi.fn(), recallEnabled: vi.fn(),
   ragEnabled: vi.fn(), retrieve: vi.fn(), ragContext: vi.fn(),
   retrievalConfig: vi.fn(), verifyEvidence: vi.fn(),
+  classifyIntent: vi.fn(),
+  officialConfig: vi.fn(), officialSearch: vi.fn(), officialStream: vi.fn(),
 }));
 
 vi.mock("@/lib/api/api-response", () => ({ jsonError: (message: string, status: number) => Response.json({ message }, { status }) }));
@@ -16,6 +18,8 @@ vi.mock("@/lib/rag/config", () => ({ isRagEnabled: mocks.ragEnabled, getRetrieva
 vi.mock("@/lib/rag/context", () => ({ buildRagContext: mocks.ragContext }));
 vi.mock("@/lib/rag/retrieval", () => ({ retrieveWithDiagnostics: mocks.retrieve }));
 vi.mock("@/lib/rag/evidence-verifier", () => ({ verifyEvidenceSupport: mocks.verifyEvidence }));
+vi.mock("@/lib/official-law/config", () => ({ getOfficialLawSearchConfig: mocks.officialConfig }));
+vi.mock("@/lib/official-law/search", () => ({ searchOfficialLaw: mocks.officialSearch }));
 vi.mock("@/lib/ai/chatUsageLog", () => ({ logChatCompletion: vi.fn(), logJailbreakBlocked: vi.fn() }));
 vi.mock("@/lib/memory/config", () => ({
   isConversationMemoryEnabled: mocks.memoryEnabled,
@@ -38,8 +42,14 @@ vi.mock("@/lib/services/messageService", () => ({ MessageServiceError: class ext
 vi.mock("@/lib/ai/client", () => ({
   AiConfigError: class extends Error {}, AiServiceError: class extends Error {},
   createChatCompletionStream: mocks.stream,
+  createChatCompletionStreamWithOfficialSources: mocks.officialStream,
   extractDeltaText: (chunk: { choices: { delta: { content: string } }[] }) => chunk.choices[0]?.delta.content ?? "",
   extractUsageFromChunk: () => ({ prompt_tokens: 100, completion_tokens: 4 }),
+}));
+vi.mock("@/lib/ai/intent", () => ({
+  classifyChatIntent: mocks.classifyIntent,
+  clarificationMessage: (intent: { question: string }) => intent.question,
+  routeFromIntent: (intent: { sources: string[] }) => intent.sources.includes("knowledge_base") && intent.sources.includes("official_law") ? "both" : intent.sources.includes("knowledge_base") ? "internal" : intent.sources.includes("official_law") ? "official" : "none",
 }));
 vi.mock("@/lib/ai/tokenizer", () => ({
   countMessagesTokens: (messages: { content: string }[]) => messages.reduce((total, message) => total + message.content.length, 0),
@@ -82,6 +92,9 @@ beforeEach(() => {
   mocks.ragEnabled.mockReturnValue(false);
   mocks.retrievalConfig.mockReturnValue({ evidenceVerifierEnabled: false });
   mocks.verifyEvidence.mockResolvedValue({ decision: "supported" });
+  mocks.classifyIntent.mockResolvedValue({ kind: "unavailable", reason: "model-unavailable" });
+  mocks.officialConfig.mockReturnValue({ enabled: false });
+  mocks.officialSearch.mockResolvedValue({ sources: [], reason: "empty", durationMs: 1 });
   mocks.recallEnabled.mockReturnValue(false);
   mocks.memory.mockResolvedValue(null);
   mocks.enqueue.mockResolvedValue({ queued: false });
@@ -94,13 +107,78 @@ beforeEach(() => {
       yield { choices: [{ delta: { content: "收到" }, finish_reason: "stop" }] };
     },
   }));
+  mocks.officialStream.mockImplementation(async () => ({
+    async *[Symbol.asyncIterator]() {
+      yield { choices: [{ delta: { content: "官方资料回答" }, finish_reason: "stop" }] };
+    },
+  }));
 });
 afterEach(() => vi.unstubAllEnvs());
 
 describe("POST /api/chat memory integration", () => {
+  it("未命中官方路由时不执行官方查询，保持普通模型流", async () => {
+    mocks.history.mockResolvedValue(records(["帮我润色这段话"]));
+    const { body } = await chat();
+    expect(body).toContain("收到");
+    expect(mocks.officialSearch).not.toHaveBeenCalled();
+    expect(mocks.officialStream).not.toHaveBeenCalled();
+    expect(mocks.stream).toHaveBeenCalledTimes(1);
+  });
+
+  it("官方资料存在时仅查询一次，发送来源快照并以受控资料生成", async () => {
+    const officialSource = {
+      kind: "official" as const, number: 1, sourceId: "npc-flk:law-1",
+      documentTitle: "中华人民共和国劳动合同法", issuingAuthority: "全国人大常委会",
+      url: "/api/official-law/download?bbbs=law-1", excerpt: "第十九条 劳动合同期限三个月以上不满一年的，试用期不得超过一个月。",
+      publishedAt: "2012-12-28", effectiveAt: "2013-07-01", effectiveness: "有效",
+    };
+    mocks.history.mockResolvedValue(records(["劳动合同法关于试用期的最新规定是什么？"]));
+    mocks.officialConfig.mockReturnValue({ enabled: true });
+    mocks.officialSearch.mockResolvedValue({ sources: [officialSource], reason: null, durationMs: 12 });
+    const { body } = await chat();
+    expect(mocks.officialSearch).toHaveBeenCalledTimes(1);
+    expect(mocks.officialSearch).toHaveBeenCalledWith("劳动合同法关于试用期的最新规定是什么？");
+    expect(mocks.officialStream).toHaveBeenCalledWith(expect.any(Array), [officialSource], expect.any(Object));
+    expect(body).toContain('"type":"sources"');
+    expect(body).toContain('"kind":"official"');
+    expect(body).toContain("官方资料回答");
+    expect(mocks.complete).toHaveBeenCalledWith({ runId: "run1", content: "官方资料回答", sources: [officialSource] });
+  });
+
+  it("官方工具无可用资料时不发送来源快照，安全回退为普通回答", async () => {
+    mocks.history.mockResolvedValue(records(["劳动合同法关于试用期的最新规定是什么？"]));
+    mocks.officialConfig.mockReturnValue({ enabled: true });
+    mocks.officialSearch.mockResolvedValue({ sources: [], reason: "timeout", durationMs: 8_000 });
+    const { body } = await chat();
+    expect(mocks.officialSearch).toHaveBeenCalledTimes(1);
+    expect(mocks.officialStream).not.toHaveBeenCalled();
+    expect(mocks.stream).toHaveBeenCalledTimes(1);
+    expect(body).not.toContain('"type":"sources"');
+    expect(mocks.complete).toHaveBeenCalledWith({ runId: "run1", content: "收到", sources: [] });
+  });
+
+  it("在文档对照目标不明确时保存并返回澄清问题，不检索或调用回答模型", async () => {
+    mocks.classifyIntent.mockResolvedValue({
+      kind: "classified",
+      intent: {
+        task: "document_comparison", sources: ["knowledge_base", "official_law"],
+        needsClarification: true, missing: ["target_document"], question: "请提供需要对照的知识库文档名称。",
+      },
+    });
+    const { response, body } = await chat();
+    expect(response.status).toBe(200);
+    expect(body).toContain("请提供需要对照的知识库文档名称");
+    expect(mocks.retrieve).not.toHaveBeenCalled();
+    expect(mocks.stream).not.toHaveBeenCalled();
+    expect(mocks.complete).toHaveBeenCalledWith(expect.objectContaining({
+      runId: "run1", content: expect.stringContaining("需要先确认"),
+    }));
+  });
+
   it("将本次检索来源快照与完成的回答一起保存", async () => {
     const source = { number: 1, chunkId: "chunk-1", knowledgeBaseId: "kb-1", documentId: "doc-1", documentTitle: "劳动合同法", sectionPath: "第九条", pageFrom: 1, pageTo: 1, text: "第九条 不得扣押证件。" };
     mocks.ragEnabled.mockReturnValue(true);
+    mocks.history.mockResolvedValue(records(["请根据我的知识库资料分析劳动合同法。"]));
     mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "chunk-1" }], diagnostics: { confidence: { decision: "accepted" } } });
     mocks.ragContext.mockReturnValue({ content: "[来源1] 劳动合同法\n第九条 不得扣押证件。", sourceCount: 1, sources: [source] });
     await chat();
@@ -109,6 +187,7 @@ describe("POST /api/chat memory integration", () => {
 
   it("证据不足时不调用模型且不保存来源", async () => {
     mocks.ragEnabled.mockReturnValue(true);
+    mocks.history.mockResolvedValue(records(["请根据我的知识库资料分析劳动合同法。"]));
     mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "weak" }], diagnostics: { confidence: { decision: "insufficient-evidence", reason: "below-evidence-threshold" } } });
     const { response, body } = await chat();
     expect(response.status).toBe(200);
@@ -120,6 +199,7 @@ describe("POST /api/chat memory integration", () => {
 
   it("启用通用核验后，核验不足时不调用回答模型", async () => {
     mocks.ragEnabled.mockReturnValue(true);
+    mocks.history.mockResolvedValue(records(["请根据我的知识库资料分析劳动合同法。"]));
     mocks.retrievalConfig.mockReturnValue({ evidenceVerifierEnabled: true, evidenceVerifierMaxCandidates: 3, evidenceVerifierMaxCandidateCharacters: 1600 });
     mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "generic", documentTitle: "民法典", sectionPath: "一般规定", text: "申请材料" }], diagnostics: { confidence: { decision: "accepted" } } });
     mocks.verifyEvidence.mockResolvedValue({ decision: "insufficient-evidence", reason: "missing-specialised-rule" });
@@ -134,6 +214,7 @@ describe("POST /api/chat memory integration", () => {
   it("启用通用核验且核验支持时继续正常生成", async () => {
     const source = { number: 1, chunkId: "chunk-1", knowledgeBaseId: "kb-1", documentId: "doc-1", documentTitle: "劳动合同法", sectionPath: "第九条", pageFrom: 1, pageTo: 1, text: "第九条 不得扣押证件。" };
     mocks.ragEnabled.mockReturnValue(true);
+    mocks.history.mockResolvedValue(records(["请根据我的知识库资料分析劳动合同法。"]));
     mocks.retrievalConfig.mockReturnValue({ evidenceVerifierEnabled: true, evidenceVerifierMaxCandidates: 3, evidenceVerifierMaxCandidateCharacters: 1600 });
     mocks.retrieve.mockResolvedValue({ results: [{ chunkId: "chunk-1", documentTitle: "劳动合同法", sectionPath: "第九条", text: "第九条 不得扣押证件。" }], diagnostics: { confidence: { decision: "accepted" } } });
     mocks.ragContext.mockReturnValue({ content: "[来源1] 劳动合同法", sourceCount: 1, sources: [source] });

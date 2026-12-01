@@ -6,12 +6,16 @@ import { logChatCompletion, logJailbreakBlocked } from "@/lib/ai/chatUsageLog";
 import { getMaxInputTokens } from "@/lib/ai/tokenizer";
 import { checkChatRateLimit, recordChatTokenUsage } from "@/lib/ai/rateLimit";
 import { getJailbreakRejectionMessage, isLatestUserJailbreak } from "@/lib/ai/jailbreak";
-import { AiConfigError, AiServiceError, createChatCompletionStream, extractDeltaText, extractUsageFromChunk } from "@/lib/ai/client";
+import { AiConfigError, AiServiceError, createChatCompletionStream, createChatCompletionStreamWithOfficialSources, extractDeltaText, extractUsageFromChunk } from "@/lib/ai/client";
 import { requireApiSession } from "@/lib/auth/require-api-session";
 import { buildRagContext } from "@/lib/rag/context";
 import { getRetrievalConfig, isRagEnabled } from "@/lib/rag/config";
 import { verifyEvidenceSupport } from "@/lib/rag/evidence-verifier";
 import { retrieveWithDiagnostics } from "@/lib/rag/retrieval";
+import { getOfficialLawSearchConfig } from "@/lib/official-law/config";
+import { searchOfficialLaw } from "@/lib/official-law/search";
+import { decideRetrievalRoute } from "@/lib/ai/retrieval-route";
+import { classifyChatIntent, clarificationMessage, routeFromIntent } from "@/lib/ai/intent";
 import { isConversationMemoryEnabled, isConversationMemoryRecallEnabled } from "@/lib/memory/config";
 import { buildConversationRecallContext, retrieveConversationRecall } from "@/lib/memory/recall";
 import { enqueueMemoryCompaction, getConversationMemory, processMemoryCompactionTask } from "@/lib/memory/service";
@@ -25,6 +29,7 @@ const FIRST_TOKEN_TIMEOUT_MS = 15_000;
 const IDLE_STREAM_TIMEOUT_MS = 30_000;
 const TOTAL_STREAM_TIMEOUT_MS = 90_000;
 const INSUFFICIENT_RAG_EVIDENCE_MESSAGE = "当前知识库没有足以支持回答的可靠资料。请补充更具体的法律问题、法条编号或上传相关材料后再试。";
+const CLARIFICATION_PREFIX = "## 需要先确认\n\n";
 
 function parseNonEmptyString(value: unknown): string | undefined {
   if (typeof value !== "string") return undefined;
@@ -114,9 +119,27 @@ export async function POST(request: Request) {
     }, run.id);
   }
 
+  // Classification is advisory and is validated before it affects retrieval.
+  // An unavailable classifier never blocks chat: the existing deterministic
+  // router remains the fail-safe behaviour.
+  const classifiedIntent = await classifyChatIntent(latestUser.content);
+  if (classifiedIntent.kind === "classified" && classifiedIntent.intent.needsClarification) {
+    const clarification = `${CLARIFICATION_PREFIX}${clarificationMessage(classifiedIntent.intent)}\n\n当前系统只支持在知识库中选择已有文档，或直接粘贴相关条款；不会把未指定的文件自动当作对照对象。`;
+    await completeChatRun({ runId: run.id, content: clarification });
+    return sseResponse(async (controller) => {
+      const encoder = new TextEncoder();
+      controller.enqueue(encoder.encode(encodeSseEvent({ type: "token", text: clarification })));
+      controller.enqueue(encoder.encode(encodeSseEvent({ type: "done" })));
+      controller.close();
+    }, run.id);
+  }
+
+  const retrievalRoute = classifiedIntent.kind === "classified"
+    ? routeFromIntent(classifiedIntent.intent)
+    : decideRetrievalRoute(latestUser.content);
   let ragContext: string | undefined;
   let ragSources: ChatSource[] = [];
-  if (isRagEnabled()) {
+  if (isRagEnabled() && (retrievalRoute === "internal" || retrievalRoute === "both")) {
     try {
       const retrievalConfig = getRetrievalConfig();
       const retrieval = await retrieveWithDiagnostics({
@@ -217,7 +240,19 @@ export async function POST(request: Request) {
   const abortFromClient = () => upstreamController.abort();
   request.signal.addEventListener("abort", abortFromClient, { once: true });
   try {
-    upstream = await createChatCompletionStream(modelContext.messages, { signal: upstreamController.signal });
+    const officialConfig = getOfficialLawSearchConfig();
+    if (officialConfig.enabled && (retrievalRoute === "official" || retrievalRoute === "both")) {
+      const official = await searchOfficialLaw(latestUser.content);
+      if (official.sources.length) {
+        const numbered = official.sources.map((source, index) => ({ ...source, number: ragSources.length + index + 1 }));
+        ragSources = [...ragSources, ...numbered];
+        upstream = await createChatCompletionStreamWithOfficialSources(modelContext.messages, numbered, { signal: upstreamController.signal });
+      } else {
+        upstream = await createChatCompletionStream(modelContext.messages, { signal: upstreamController.signal });
+      }
+    } else {
+      upstream = await createChatCompletionStream(modelContext.messages, { signal: upstreamController.signal });
+    }
   } catch (error) {
     clearTimeout(totalTimer);
     if (firstTokenTimer) clearTimeout(firstTokenTimer);
@@ -235,6 +270,7 @@ export async function POST(request: Request) {
     let lastUsage: { prompt_tokens: number; completion_tokens: number } | null = null;
     let finishReason: string | null = null;
     try {
+      if (ragSources.length) controller.enqueue(encoder.encode(encodeSseEvent({ type: "sources", sources: ragSources })));
       for await (const chunk of upstream) {
         if (request.signal.aborted) {
           await finishChatRun({ runId: run.id, status: "cancelled", content: text });

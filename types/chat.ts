@@ -1,6 +1,7 @@
 export type MessageRole = "user" | "assistant" | "system";
 
-export type ChatSource = {
+export type InternalChatSource = {
+  kind?: "internal";
   number: number;
   chunkId: string;
   knowledgeBaseId: string;
@@ -11,6 +12,21 @@ export type ChatSource = {
   pageTo: number | null;
   text: string;
 };
+
+export type OfficialChatSource = {
+  kind: "official";
+  number: number;
+  sourceId: string;
+  documentTitle: string;
+  issuingAuthority: string | null;
+  url: string;
+  excerpt: string;
+  publishedAt: string | null;
+  effectiveAt: string | null;
+  effectiveness: string | null;
+};
+
+export type ChatSource = InternalChatSource | OfficialChatSource;
 
 export interface ChatMessage {
   id: string;
@@ -112,11 +128,17 @@ export type ChatStreamCancelledEvent = {
   type: "cancelled";
 };
 
+export type ChatStreamSourcesEvent = {
+  type: "sources";
+  sources: ChatSource[];
+};
+
 export type ChatStreamEvent =
   | ChatStreamTokenEvent
   | ChatStreamDoneEvent
   | ChatStreamErrorEvent
-  | ChatStreamCancelledEvent;
+  | ChatStreamCancelledEvent
+  | ChatStreamSourcesEvent;
 
 export function isChatStreamEvent(value: unknown): value is ChatStreamEvent {
   if (typeof value !== "object" || value === null) {
@@ -144,6 +166,10 @@ export function isChatStreamEvent(value: unknown): value is ChatStreamEvent {
 
   if (record.type === "cancelled") {
     return true;
+  }
+
+  if (record.type === "sources") {
+    return Array.isArray(record.sources);
   }
 
   return false;

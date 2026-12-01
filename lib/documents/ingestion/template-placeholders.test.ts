@@ -42,4 +42,19 @@ describe("合同模板占位字段规范化", () => {
     const normalized = annotateContractTemplatePlaceholders(documentWith("本条依照……规定执行。"), "合同");
     expect(normalized.pages[0].blocks[0].templatePlaceholders).toBeUndefined();
   });
+
+  it("识别旧版 Word 提取为普通空格的劳动合同字段", () => {
+    const source = "第二条 乙方工作岗位是 ，岗位职责为 。乙方的工作地点为 。\n第三条 执行以下第 种工时制度。\n第六条 工资为 元，于每月 日前支付。";
+    const normalized = annotateContractTemplatePlaceholders(documentWith(source), "合同");
+    const block = normalized.pages[0].blocks[0];
+
+    expect(block.rawText).toBe(source);
+    expect(block.text).toBe("第二条 乙方工作岗位是[待填写]，岗位职责为[待填写]。乙方的工作地点为[待填写]。\n第三条 执行以下第[待填写]种工时制度。\n第六条 工资为[待填写]元，于每月[待填写]日前支付。");
+    expect(block.templatePlaceholders).toEqual(expect.arrayContaining([
+      expect.objectContaining({ kind: "semantic_blank", label: "工作内容或地点", sourceText: " " }),
+      expect.objectContaining({ kind: "semantic_blank", label: "选项", sourceText: " " }),
+      expect.objectContaining({ kind: "semantic_blank", label: "金额", sourceText: " " }),
+      expect.objectContaining({ kind: "semantic_blank", label: "发薪日", sourceText: " " }),
+    ]));
+  });
 });

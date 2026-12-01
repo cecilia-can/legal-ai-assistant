@@ -246,7 +246,9 @@ export async function ingestDocument(
     if (managed) normalized.metadata.originalFilename = managed.originalFilename;
     const categoryClassification = classifyDocumentCategory({
       normalized,
-      filePath,
+      // Uploaded files are stored under UUIDs. Preserve the human filename as
+      // the classification signal, otherwise “劳动合同模板.doc” becomes opaque.
+      filePath: path.join(path.dirname(filePath), managed?.originalFilename ?? input.title ?? path.basename(filePath)),
       explicitCategory: input.category,
     });
     normalized = normalizeContractPdfTemplateLayout(normalized, categoryClassification.category);

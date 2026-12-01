@@ -10,7 +10,6 @@ const db = vi.hoisted(() => ({
 vi.mock("@/lib/db", () => ({ prisma: db }));
 
 import {
-  ChatRunServiceError,
   completeChatRun,
   createOrGetChatRun,
   finishChatRun,
@@ -66,7 +65,7 @@ describe("chatRunService", () => {
 
     await expect(createOrGetChatRun({
       conversationId: "conversation-1", userId: "user-1", content: "下一问", clientRequestId: "request-2",
-    })).rejects.toMatchObject<Partial<ChatRunServiceError>>({ code: "CONFLICT" });
+    })).rejects.toMatchObject({ code: "CONFLICT" });
     expect(db.message.create).not.toHaveBeenCalled();
   });
 

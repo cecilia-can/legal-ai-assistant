@@ -125,6 +125,7 @@ export const MessageContent = memo(function MessageContent({
   sources = [],
 }: MessageContentProps) {
   const [selectedNumber, setSelectedNumber] = useState<number | null>(null);
+  const [sourcesExpanded, setSourcesExpanded] = useState(false);
   const toggleSource = useCallback((number: number) => {
     setSelectedNumber((current) => current === number ? null : number);
   }, []);
@@ -155,17 +156,17 @@ export const MessageContent = memo(function MessageContent({
         {content}
       </ReactMarkdown>
       {sources.length > 0 ? (
-        <div className="mt-4 border-t border-border pt-3 text-sm">
-          <p className="font-medium">本次检索来源</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {sources.map((source) => <button key={source.number} type="button" className="rounded-lg border border-border px-2 py-1 text-left text-xs text-primary hover:bg-background" onClick={() => toggleSource(source.number)} aria-expanded={selectedNumber === source.number} aria-label={`${selectedNumber === source.number ? "收起" : "查看"}来源${source.number}原文`}>[来源{source.number}] {source.documentTitle}</button>)}
+        <div className="mt-4 border-t border-border pt-2 text-xs">
+          <button type="button" className="flex w-full items-center justify-between rounded-md py-1 text-left font-medium hover:text-primary" onClick={() => { setSourcesExpanded((expanded) => !expanded); setSelectedNumber(null); }} aria-expanded={sourcesExpanded}>
+            <span>本次检索来源（{sources.length}）</span><span aria-hidden="true">{sourcesExpanded ? "收起" : "展开"}</span>
+          </button>
+          {sourcesExpanded ? <><div className="mt-2 flex flex-wrap gap-2">
+            {sources.map((source) => <button key={source.number} type="button" className="rounded-lg border border-border px-2 py-1 text-left text-xs text-primary hover:bg-background" onClick={() => toggleSource(source.number)} aria-expanded={selectedNumber === source.number} aria-label={`${selectedNumber === source.number ? "收起" : "查看"}来源${source.number}原文`}>[来源{source.number}] {source.documentTitle}{source.kind === "official" ? "（官方）" : ""}</button>)}
           </div>
           {selectedSource ? <section className="mt-3 rounded-lg border border-border bg-background p-3" aria-label={`来源${selectedSource.number}原文`}>
             <div className="flex items-start justify-between gap-3"><p className="font-medium">[来源{selectedSource.number}] {selectedSource.documentTitle}</p><button type="button" className="shrink-0 text-xs text-primary underline underline-offset-2" onClick={() => setSelectedNumber(null)} aria-label={`收起来源${selectedSource.number}详情`}>收起</button></div>
-            <p className="mt-1 text-xs text-muted">{selectedSource.sectionPath || "未标注章节"} · {selectedSource.pageFrom ? `第 ${selectedSource.pageFrom}${selectedSource.pageTo && selectedSource.pageTo !== selectedSource.pageFrom ? `–${selectedSource.pageTo}` : ""} 页` : "无物理页码"}</p>
-            <pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words text-xs leading-6">{selectedSource.text}</pre>
-            <a className="mt-2 inline-block text-xs text-primary underline" href={`/knowledge-bases/${encodeURIComponent(selectedSource.knowledgeBaseId)}/documents/${encodeURIComponent(selectedSource.documentId)}`}>打开文档详情</a>
-          </section> : null}
+            {selectedSource.kind === "official" ? <><p className="mt-1 text-xs text-muted">{selectedSource.issuingAuthority || "发布机关未知"} · {selectedSource.effectiveness || "效力状态未知"} · {selectedSource.publishedAt || "发布日期未知"}</p><pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words text-xs leading-6">{selectedSource.excerpt}</pre><div className="mt-2 flex gap-3"><a className="text-xs text-primary underline" href={`${selectedSource.url}&mode=preview`} target="_blank" rel="noopener noreferrer">在线预览 PDF</a><a className="text-xs text-primary underline" href={selectedSource.url} target="_blank" rel="noopener noreferrer">下载官方原件</a></div></> : <><p className="mt-1 text-xs text-muted">{selectedSource.sectionPath || "未标注章节"} · {selectedSource.pageFrom ? `第 ${selectedSource.pageFrom}${selectedSource.pageTo && selectedSource.pageTo !== selectedSource.pageFrom ? `–${selectedSource.pageTo}` : ""} 页` : "无物理页码"}</p><pre className="mt-3 max-h-80 overflow-auto whitespace-pre-wrap break-words text-xs leading-6">{selectedSource.text}</pre><a className="mt-2 inline-block text-xs text-primary underline" href={`/knowledge-bases/${encodeURIComponent(selectedSource.knowledgeBaseId)}/documents/${encodeURIComponent(selectedSource.documentId)}`}>打开文档详情</a></>}
+          </section> : null}</> : null}
         </div>
       ) : null}
     </div>

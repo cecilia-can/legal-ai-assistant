@@ -29,7 +29,7 @@ export type NormalizedSemanticRole =
   | "case_index";
 
 /** A derived marker for a field deliberately left blank in a contract template. */
-export type TemplatePlaceholderKind = "underline" | "ellipsis" | "fill_line" | "empty_table_cell";
+export type TemplatePlaceholderKind = "underline" | "ellipsis" | "fill_line" | "empty_table_cell" | "semantic_blank";
 
 /** Geometry extracted from PDF drawing operators; coordinates use PDF space. */
 export interface PdfLayoutFeature {
@@ -42,7 +42,7 @@ export interface TemplatePlaceholderDescriptor {
   kind: TemplatePlaceholderKind;
   /** Nearby source label when extraction makes one available; never inferred. */
   label?: string;
-  /** The extracted placeholder characters, or an empty string for a blank cell. */
+  /** The extracted placeholder characters, or an empty string for a layout/semantic blank. */
   sourceText: string;
   /** Character offsets within the block when the source has a text range. */
   charFrom?: number;

@@ -155,6 +155,10 @@ function appendAssistantChunk(
   });
 }
 
+function setAssistantSources(set: ChatStoreSet, conversationId: string, assistantMessageId: string, sources: ChatMessage["sources"]) {
+  set((state) => ({ messagesByConversation: { ...state.messagesByConversation, [conversationId]: (state.messagesByConversation[conversationId] ?? []).map((message) => message.id === assistantMessageId ? { ...message, sources } : message) } }));
+}
+
 function clearStreamingIfMatch(
   set: (
     partial:
@@ -366,6 +370,11 @@ async function runAssistantStream(
         if (event.type === "token") {
           networkAssistantText += event.text;
           displayQueue.enqueue(event.text);
+          return;
+        }
+
+        if (event.type === "sources") {
+          setAssistantSources(set, conversationId, assistantMessageId, event.sources);
           return;
         }
 
