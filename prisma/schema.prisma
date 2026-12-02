@@ -26,6 +26,7 @@ model User {
   knowledgeBases    KnowledgeBase[]   @relation("KnowledgeBaseOwner")
   uploadedDocuments Document[]        @relation("DocumentUploader")
   embeddingTasks    EmbeddingTask[]   @relation("EmbeddingTaskRequester")
+  cases             Case[]
 }
 
 model Account {
@@ -244,11 +245,90 @@ model Document {
   chunkSets            DocumentChunkSet[]
   chunks               DocumentChunk[]
   processingTasks      DocumentProcessingTask[]
+  caseMaterials        CaseMaterial[]
 
   @@unique([knowledgeBaseId, sourceIdentifier, contentHash])
   @@index([knowledgeBaseId, updatedAt])
   @@index([status, updatedAt])
   @@index([category, updatedAt])
+}
+
+model Case {
+  id        String         @id @default(cuid())
+  userId    String
+  title     String
+  summary   String?        @db.Text
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  user      User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  materials CaseMaterial[]
+  runs      AgentRun[]
+
+  @@index([userId, updatedAt])
+}
+
+model CaseMaterial {
+  id         String   @id @default(cuid())
+  caseId     String
+  documentId String
+  createdAt  DateTime @default(now())
+  case       Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, documentId])
+  @@index([documentId])
+}
+
+model AgentRun {
+  id                String      @id @default(cuid())
+  caseId            String
+  userId            String
+  requestKey        String
+  planVersion       Int         @default(1)
+  plan              Json
+  status            String      @default("pending")
+  failureCode       String?
+  maxSteps          Int
+  maxToolCalls      Int
+  maxDurationMs     Int
+  maxModelTokens    Int
+  usedToolCalls     Int         @default(0)
+  usedModelTokens   Int         @default(0)
+  leaseToken        String?
+  leaseExpiresAt    DateTime?
+  startedAt         DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  case              Case        @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  steps             AgentStep[]
+
+  @@unique([caseId, requestKey])
+  @@index([caseId, status, updatedAt])
+}
+
+model AgentStep {
+  id           String   @id @default(cuid())
+  runId        String
+  ordinal      Int
+  toolName     String
+  status       String   @default("pending")
+  inputDigest  String?
+  result       Json?
+  sourceRefs   Json?
+  failureCode  String?
+  attempts     Int      @default(0)
+  durationMs   Int?
+  leaseToken   String?
+  leaseExpiresAt DateTime?
+  startedAt    DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  run          AgentRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@unique([runId, ordinal])
+  @@index([status, leaseExpiresAt])
 }
 
 model DocumentChunkSet {
